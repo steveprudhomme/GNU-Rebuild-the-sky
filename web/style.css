@@ -22,3 +22,5 @@
 .catalog-options{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 10px;border:1px solid var(--line)}.catalog-options input{width:auto;margin:0}.catalog-options label{font-size:13px}
 
 #help{inset:58px 12px auto auto;background:#172229;color:#edf4f5;border:1px solid #476764;border-radius:8px;padding:12px}#help>*{display:block;margin:6px}#dialogBody a{display:block;color:#a5dfd4;margin:8px 0}
+
+#detail select,#detail button{pointer-events:auto}.astrometry{border-radius:50%;width:36px;height:36px;padding:2px;margin-top:4px}.astrometry[aria-pressed="true"]{background:#275249;border-color:#a5dfd4}

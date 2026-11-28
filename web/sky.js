@@ -306,6 +306,7 @@ function choose(r,recenter=true){
   $("detail").append(timing);
   if(state.polaris)$("detail").append(translate(" · Cercle or : position Hipparcos"));
   document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===r.name));
+  showAstrometryControl(r);
   if(recenter)center();
 }
 function list(){
@@ -337,10 +338,7 @@ function inverseRotation(m,v){
 function edgeSide(a,b,p){
   return (a[1]*b[2]-a[2]*b[1])*p[0]+(a[2]*b[0]-a[0]*b[2])*p[1]+(a[0]*b[1]-a[1]*b[0])*p[2];
 }
-function pickPhoto(ray){
-  if(!opacity)return;
-  const n=state.grid;
-  const hits=state.rows.filter(photo=>{
+function inPhoto(photo,ray,n){
     if(Math.hypot(...ray.map((v,i)=>v-photo.center[i]))>photo.radius+1e-7)return false;
     const v=photo.vertices;
     function inside(a,b,c){
@@ -352,7 +350,11 @@ function pickPhoto(ray){
       if(inside(v[i],v[i+1],v[i+n+1])||inside(v[i+1],v[i+n+2],v[i+n+1]))return true;
     }
     return false;
-  });
+  }
+function pickPhoto(ray){
+  if(!opacity)return;
+  const n=state.grid;
+  const hits=state.rows.filter(photo=>inPhoto(photo,ray,n));
   // Promouvoir la prise la plus en arrière permet de parcourir toutes les superpositions.
   if(hits.length)choose(hits[0],false);
 }
@@ -568,6 +570,40 @@ function drawStars(world,field,height){
   }
 }
 
+let fieldStars;
+async function loadFieldStars(){
+  const response=await fetch("field-stars.json");
+  if(!response.ok)throw Error("field-stars.json");
+  return (await response.json()).map(([name,ra,dec])=>({name,center:direction(ra,dec)}));
+}
+function showAstrometryControl(photo){
+  const button=document.createElement("button");
+  button.className="astrometry";button.textContent="📏";
+  button.title=translate("Astrométrie");
+  button.setAttribute("aria-label",translate("Astrométrie")+" · "+photo.name);
+  button.setAttribute("aria-pressed",String(Boolean(photo.showAnnotations)));
+  $("detail").append(button);
+  button.onclick=async()=>{
+    button.disabled=true;
+    try{
+      if(!photo.annotations){
+        fieldStars ??= loadFieldStars();
+        const stars=await fieldStars;
+        photo.annotations=[...catalogues.messier,...catalogues.ngc,...catalogues.caldwell,...stars]
+          .filter(obj=>inPhoto(photo,obj.center,state.grid));
+        if(!photo.annotations.length){
+          const [x,y,z]=photo.center;
+          const ra=(Math.atan2(z,x)/rad+360)%360,dec=Math.asin(y)/rad;
+          photo.annotations=[{center:photo.center,name:ra.toFixed(2)+"° "+dec.toFixed(2)+"°"}];
+        }
+      }
+      photo.showAnnotations=!photo.showAnnotations;
+      button.setAttribute("aria-pressed",String(photo.showAnnotations));
+    }catch{
+      fieldStars=null;$("notice").textContent=translate("Annotations indisponibles.");
+    }finally{button.disabled=false;}
+  };
+}
 const catalogues = {messier: [], ngc: [], caldwell: []};
 let selectedObjects = [], listLimit = 120;
 let pointScale, labelMesh, labelTexture, labelCanvas, labelKey;
@@ -599,6 +635,13 @@ function drawLabels(matrix,height){
     points.push(x,y,z,i%16,Math.floor(i/16));
   }
   // Place each coordinate near the middle of the visible part of its line.
+  if(opacity>0){
+    for(const photo of state.rows){
+      if(photo.showAnnotations && visible(photo,matrix)){
+        for(const obj of photo.annotations)add(obj);
+      }
+    }
+  }
   const dec=Math.atan2(matrix[7],Math.hypot(matrix[3],matrix[11]))/rad;
   const ra=Math.atan2(matrix[11],matrix[3])/rad;
   if($("meridians").checked){

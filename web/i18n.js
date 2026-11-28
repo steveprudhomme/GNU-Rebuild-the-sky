@@ -1,4 +1,5 @@
 const english = new Map([
+  ["Astrométrie","Astrometry"], ["Annotations indisponibles.","Annotations unavailable."],
   ["Aide","Help"], ["À propos","About"],
   ["Auteur","Author"], ["Année","Year"],
   ["Logiciel original : GPL-3.0-only.","Original software: GPL-3.0-only."],
