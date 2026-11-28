@@ -378,6 +378,10 @@ $("vr").onclick=async()=>{
   let session;
   try{
     if(!navigator.xr || !(await navigator.xr.isSessionSupported("immersive-vr"))){
+      if(location.protocol==="https:"){
+        dialog(translate("Ouvrir dans le casque"),[translate("Dans le navigateur Meta Quest, ouvrez cette page et choisissez Mode VR."),location.href]);
+        return;
+      }
       dialog(translate("Ouvrir dans le casque"),[translate("Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque."),translate("Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et active Mode VR.")]);return;
     }
     session=await navigator.xr.requestSession("immersive-vr");

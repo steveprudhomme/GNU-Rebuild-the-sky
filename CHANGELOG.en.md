@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Added
+
+- Online sky demo with eight Seestar images, linked from both READMEs.
+
 ### Changed
 
 - Clarified contribution roles, reporting channels and the steps for importing a first observation. Offline checks now cover links, guide translations, release histories and the resource inventory.

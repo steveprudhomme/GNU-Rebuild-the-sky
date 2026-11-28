@@ -1,4 +1,5 @@
 const english = new Map([
+  ["Dans le navigateur Meta Quest, ouvrez cette page et choisissez Mode VR.","Open this page in Meta Quest Browser and select VR mode."],
   ["Calques","Layers"],
   ["Calques célestes","Sky layers"],
   ["Fond de référence","Reference sky"],
@@ -89,7 +90,11 @@ const english = new Map([
 
 const languageKey = "rebuild-the-sky-language";
 const picker = document.getElementById("language");
-const language = localStorage.getItem(languageKey) === "en" ? "en" : "fr";
+const pageUrl = new URL(location.href);
+const requestedLanguage = pageUrl.searchParams.get("lang");
+const language = ["fr", "en"].includes(requestedLanguage)
+  ? requestedLanguage
+  : (localStorage.getItem(languageKey) === "en" ? "en" : "fr");
 export function t(value) {
   return language === "en" ? english.get(value) ?? value : value;
 }
@@ -98,6 +103,10 @@ document.documentElement.lang = language === "en" ? "en-CA" : "fr-CA";
 picker.value = language;
 picker.addEventListener("change", () => {
   localStorage.setItem(languageKey, picker.value);
+  if (pageUrl.searchParams.has("lang")) {
+    pageUrl.searchParams.set("lang", picker.value);
+    history.replaceState(null, "", pageUrl);
+  }
   location.reload();
 });
 if (language === "en") {

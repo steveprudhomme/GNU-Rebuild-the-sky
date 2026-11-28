@@ -4,6 +4,10 @@
 
 ## À venir
 
+### Ajouté
+
+- Démonstration en ligne avec huit images du Seestar, accessible depuis les deux README.
+
 ### Modifié
 
 - Clarification des rôles de contribution, des canaux de signalement et de la première importation. Les vérifications hors ligne couvrent les liens, les guides bilingues, les versions et l’inventaire des ressources.

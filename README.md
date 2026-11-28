@@ -6,6 +6,10 @@
 
 GNU Rebuild The Sky replace vos photos du ciel profond sur une voûte 3D en respectant le champ et l’orientation de chaque prise du Seestar S50. Explore the sky on screen or in a Meta Quest headset, find your way with Polaris and the Messier catalogue, and adjust photo opacity to see how your observations overlap against the detailed sky background.
 
+## Explorer la démo en ligne
+
+[Ouvrez l’atlas céleste interactif](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) dans votre navigateur. Explorez huit photographies prises par Steve Prud’Homme avec son Seestar S50. Partez de Polaris, puis choisissez M 31 pour comparer deux prises. Dans le navigateur Meta Quest, ouvrez le même lien et choisissez **Mode VR**.
+
 ## Démarrer
 
 Sous Windows, installez Python 3.11 ou plus récent et double-cliquez sur **Lancer.cmd**. Par défaut, le programme lit `E:\MyWorks`. Pour choisir un autre dossier, utilisez la ligne de commande.

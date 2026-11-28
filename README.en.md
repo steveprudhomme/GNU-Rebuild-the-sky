@@ -6,6 +6,10 @@
 
 Rebuild the part of the sky you photographed with a Seestar S50. The atlas uses each image’s sky coordinates, scale and orientation. Explore on a screen or in a VR headset.
 
+## Explore the online demo
+
+[Open the interactive sky atlas](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=en) in your browser. Explore eight Seestar S50 photographs by Steve Prud’Homme. Start at Polaris, then select M 31 to compare two exposures. In Meta Quest Browser, open the same link and select **VR mode**.
+
 ## Start on Windows
 
 Install Python 3.11 or later. Double-click **Lancer.cmd** to import your final images from `E:\MyWorks`. For a different folder, run the following commands from the project directory.

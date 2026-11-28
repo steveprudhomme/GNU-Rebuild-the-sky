@@ -9,7 +9,7 @@
 | `objets.json` et `web/messier.json` | Identifiants, classifications et positions dérivés des tables Messier, NGC, IC, Caldwell et des listes NexStar de la collection source. |
 | Plaques DSS2 | Digitized Sky Survey, STScI/NASA. Composition et tuilage HiPS par le CDS. Consultation à la demande depuis le miroir ESA. |
 
-L’indication GPL du logiciel porte sur le code original. Pour réutiliser séparément une ressource tierce, consulter les indications du producteur. Les prises personnelles et les copies de plaques DSS2 ne font pas partie du dépôt.
+L’indication GPL du logiciel porte sur le code original. Pour réutiliser séparément une ressource tierce, consulter les indications du producteur. Le dossier `demo/atlas` contient huit photos de démonstration de Steve Prud’Homme. Il conserve les droits sur ces images. Les autres prises personnelles et les copies des plaques DSS2 restent en dehors du dépôt.
 
 [Crédits Stellarium, sections 3 et 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2, propriétés et crédits](https://cdn.skies.esac.esa.int/DSSColor/properties)
 
