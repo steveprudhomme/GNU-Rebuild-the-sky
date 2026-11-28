@@ -8,7 +8,7 @@ GNU Rebuild The Sky replace vos photos du ciel profond sur une voûte 3D en resp
 
 ## Explorer la démo en ligne
 
-[Ouvrez l’atlas céleste interactif](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) dans votre navigateur. Explorez huit photographies prises par Steve Prud’Homme avec son Seestar S50. Partez de Polaris, puis choisissez M 31 pour comparer deux prises. Dans le navigateur Meta Quest, ouvrez le même lien et choisissez **Mode VR**.
+[Ouvrez l’atlas céleste interactif](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) dans votre navigateur. Explorez les 136 photographies de l’atlas, réparties entre 92 cibles et prises par Steve Prud’Homme avec son Seestar S50. Partez de Polaris, puis choisissez M 31 pour comparer deux prises. Dans le navigateur Meta Quest, ouvrez le même lien et choisissez **Mode VR**.
 
 ## Démarrer
 

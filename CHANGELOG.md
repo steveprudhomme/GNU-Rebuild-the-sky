@@ -6,7 +6,7 @@
 
 ### Ajouté
 
-- Démonstration en ligne avec huit images du Seestar, accessible depuis les deux README.
+- Démonstration en ligne avec les 136 prises du Seestar couvrant 92 cibles, accessible depuis les deux README.
 
 ### Modifié
 

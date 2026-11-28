@@ -6,7 +6,7 @@
 
 ### Added
 
-- Online sky demo with eight Seestar images, linked from both READMEs.
+- Online sky demo with all 136 Seestar images across 92 targets, linked from both READMEs.
 
 ### Changed
 

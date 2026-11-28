@@ -9,7 +9,7 @@
 | `objets.json` and `web/messier.json` | Identifiers, classifications and positions derived from the source collection’s Messier, NGC, IC, Caldwell and NexStar lists. |
 | DSS2 plates | Digitized Sky Survey, STScI/NASA. CDS produced the colour composite and HiPS tiles. The browser requests tiles from ESA. |
 
-GPL-3.0-only covers original software. Consult each provider’s terms before reusing its data separately. The repository includes eight demonstration photos by Steve Prud’Homme in `demo/atlas`. He retains the rights to these images. Other personal photos and cached DSS2 plates are excluded.
+GPL-3.0-only covers original software. Consult each provider’s terms before reusing its data separately. The repository includes all 136 atlas photographs by Steve Prud’Homme in `demo/atlas`. He retains the rights to these images. Other personal photos and cached DSS2 plates are excluded.
 
 [Stellarium credits, sections 3 and 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2 properties and credits](https://cdn.skies.esac.esa.int/DSSColor/properties)
 
