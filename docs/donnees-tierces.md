@@ -16,3 +16,5 @@ L’indication GPL du logiciel porte sur le code original. Pour réutiliser sép
 [Crédits Stellarium, sections 3 et 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2, propriétés et crédits](https://cdn.skies.esac.esa.int/DSSColor/properties)
 
 Pour reproduire les tuiles depuis les fichiers de Stellarium, exécuter `python scripts/build_reference.py "C:/Program Files/Stellarium"`. Utiliser `--output` pour comparer les résultats dans un dossier distinct.
+
+Les positions NGC et Caldwell proviennent des tables NGCObjects.xls et CaldwellObjects.xls de MyWorks. L’ascension droite est convertie des heures en degrés. Le navigateur charge chaque fichier JSON une fois par visite.

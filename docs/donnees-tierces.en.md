@@ -16,3 +16,5 @@ GPL-3.0-only covers original software. Consult each provider’s terms before re
 [Stellarium credits, sections 3 and 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2 properties and credits](https://cdn.skies.esac.esa.int/DSSColor/properties)
 
 To reproduce the bundled tiles, run `python scripts/build_reference.py "C:/Program Files/Stellarium"`. Use `--output` to compare results in a separate folder.
+
+NGC and Caldwell positions come from the MyWorks tables NGCObjects.xls and CaldwellObjects.xls. Right ascension is converted from hours to degrees. The browser downloads each JSON file once per visit.

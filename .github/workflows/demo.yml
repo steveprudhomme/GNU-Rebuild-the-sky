@@ -26,7 +26,7 @@ jobs:
       - name: Préparer le site / Assemble site
         run: |
           mkdir public
-          cp -r web/manual web/stars web/index.html web/style.css web/i18n.js web/sky.js web/messier.json public/
+          cp -r web/manual web/stars web/index.html web/style.css web/i18n.js web/sky.js web/messier.json web/ngc.json web/caldwell.json public/
           cp -r demo/atlas public/atlas
       - uses: actions/upload-pages-artifact@v3
         with:
