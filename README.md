@@ -4,7 +4,7 @@
 
 [![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
-Reconstituez la portion du ciel photographiée avec votre Seestar S50. L’atlas projette les prises finales selon leurs coordonnées astrométriques et permet de comparer les champs qui se chevauchent sur écran ou en réalité virtuelle.
+GNU Rebuild The Sky replace vos photos du ciel profond sur une voûte 3D en respectant le champ et l’orientation de chaque prise du Seestar S50. Explore the sky on screen or in a Meta Quest headset, find your way with Polaris and the Messier catalogue, and adjust photo opacity to see how your observations overlap against the detailed sky background.
 
 ## Démarrer
 
