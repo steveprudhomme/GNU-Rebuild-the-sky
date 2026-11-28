@@ -718,7 +718,7 @@ async function start(){
       if(!response.ok)throw Error(name);
       catalogues[name]=(await response.json()).map(obj=>({...obj,
         center:direction(obj.ra,obj.dec),radius:.8*rad,
-        search:(obj.name+" "+translate(obj.kind)+" "+obj.alias).toLowerCase().replace(/\\s/g,"")
+        search:(obj.name+" "+translate(obj.kind)+" "+obj.alias).toLowerCase().replace(/\s/g,"")
       }));
     }catch{
       $("show-"+name).disabled=true;

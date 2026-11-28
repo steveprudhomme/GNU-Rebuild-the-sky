@@ -1,5 +1,6 @@
 """Atlas local Seestar. Les dossiers sources sont ouverts en lecture seulement."""
 import argparse
+import math
 import hashlib
 import json
 import unicodedata
@@ -100,9 +101,19 @@ def make_texture(jpg, fit, dest, size):
 
 def exposure_info(header, stem):
     match = re.match(r"Stacked_(\d+)_.+?_([\d.]+)s(?:_|$)", stem, re.I)
-    seconds = float(header.get("EXPTIME") or header.get("EXPOSURE") or (match[2] if match else 0))
-    count = int(header.get("STACKCNT") or (match[1] if match else 0))
-    total = float(header.get("TOTALEXP") or count * seconds)
+    def positive(*values):
+        for value in values:
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(number) and number > 0:
+                return number
+        return 0
+
+    seconds = positive(header.get("EXPTIME"), header.get("EXPOSURE"), match[2] if match else None)
+    count = positive(header.get("STACKCNT"), match[1] if match else None)
+    total = positive(header.get("TOTALEXP"), count * seconds)
     return dict(exposure=total, singleExposure=seconds or None)
 
 
