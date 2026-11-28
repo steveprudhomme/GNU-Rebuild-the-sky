@@ -8,6 +8,17 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | --- | --- | --- |
 | Prochaine itération | Valider le parcours WebXR sur casque physique | Entrée et sortie VR, pointage d’une prise superposée et orientation de l’horizon |
 | Moyen terme | Consolider la prise en charge des variantes de fichiers Seestar | Jeux d’essai synthétiques couvrant rotations, distorsions et solutions WCS externes |
-| À explorer | Étendre la sélection des catalogues célestes | Proposition publique précisant la provenance des coordonnées et le coût de chargement |
+| Catalogues prévus | Ajouter NGC et Caldwell aux côtés de Messier | Documenter la source des coordonnées et mesurer le temps de chargement |
+
+## Améliorations prévues dans l’atlas
+
+| Fonction | Résultat à vérifier |
+| --- | --- |
+| Temps de pose | Sous le nom de l’objet et la date, afficher la durée totale de la photo et la durée d’une pose. Exemple pour 270 poses de 10 secondes : « 45 min au total · 10 s par pose ». Si une durée manque, l’indiquer. |
+| Catalogues NGC et Caldwell | Rechercher et centrer un objet par son identifiant dans chacun des deux catalogues. |
+| Choix de plusieurs catalogues | Dans **Catalogue**, proposer une case à cocher pour Messier, NGC et Caldwell. Cocher NGC et Caldwell affiche les deux. Décocher NGC laisse Caldwell visible. |
+| Commandes dans **Calques** | Regrouper **Méridiens**, **Parallèles**, **Horizon** et **Opacité des photos S50** dans ce menu. Retirer les trois premiers boutons de la barre du haut et déplacer le curseur d’opacité depuis la liste des photos. |
+| Aide et crédits | Un bouton **?**, nommé **Aide** pour les lecteurs d’écran, ouvre **Manuel**, **Licences** et **À propos**. **Licences** explique la licence du logiciel et les conditions des photos et des cartes. **À propos** indique l’auteur Steve Prud’Homme, la version et l’année. |
+| Astrométrie de chaque image | Ajouter à chaque photo un bouton **Astrométrie** dont l’icône représente une règle dans un cercle. L’activer superpose les repères et les noms des objets à leur position sur cette photo, comme sur Astrometry.net. Le désactiver masque ses annotations. |
 
 Les jalons suivent les fonctionnalités validées. La portée actuelle est la reconstruction du ciel profond et stellaire photographié avec le Seestar S50.
