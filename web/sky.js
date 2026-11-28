@@ -586,6 +586,15 @@ function drawLabels(matrix,height){
     names.push(obj.name);
     points.push(x,y,z,i%16,Math.floor(i/16));
   }
+  // Place each coordinate near the middle of the visible part of its line.
+  const dec=Math.atan2(matrix[7],Math.hypot(matrix[3],matrix[11]))/rad;
+  const ra=Math.atan2(matrix[11],matrix[3])/rad;
+  if($("meridians").checked){
+    for(let a=0;a<360;a+=15)add({name:a+"°",center:direction(a,Math.max(-89.9,Math.min(89.9,dec)))});
+  }
+  if($("parallels").checked){
+    for(let d=-80;d<=80;d+=10)add({name:(d>0?"+":"")+d+"°",center:direction(ra,d)});
+  }
   for(const obj of selectedObjects)add(obj);
   if(!names.length)return;
   gl.bindTexture(gl.TEXTURE_2D,labelTexture);
