@@ -1,4 +1,5 @@
 const english = new Map([
+  [" au total · "," total · "], [" par pose"," per exposure"],
   ["Manuel","Handbook"],
   ["Dans le navigateur Meta Quest, ouvrez cette page et choisissez Mode VR.","Open this page in Meta Quest Browser and select VR mode."],
   ["Calques","Layers"],

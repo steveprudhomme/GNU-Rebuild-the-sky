@@ -98,6 +98,14 @@ def make_texture(jpg, fit, dest, size):
         Image.fromarray((255*data).astype("uint8")).save(dest,format="JPEG",quality=94)
 
 
+def exposure_info(header, stem):
+    match = re.match(r"Stacked_(\d+)_.+?_([\d.]+)s(?:_|$)", stem, re.I)
+    seconds = float(header.get("EXPTIME") or header.get("EXPOSURE") or (match[2] if match else 0))
+    count = int(header.get("STACKCNT") or (match[1] if match else 0))
+    total = float(header.get("TOTALEXP") or count * seconds)
+    return dict(exposure=total, singleExposure=seconds or None)
+
+
 def build(root, lang="fr"):
     if not root.is_dir():
         if lang == "en":
@@ -158,7 +166,7 @@ def build(root, lang="fr"):
                         image.save(thumb)
                 rows.append(dict(name=obj[0],kind=obj[1],date=str(h.get("DATE-OBS",""))[:10],
                                  source=str(source.relative_to(root)),tex=dest.name,vertices=verts,
-                                 exposure=float(h.get("TOTALEXP",0) or 0)))
+                                 **exposure_info(h,stem)))
             except Exception as exc:
                 errors.append(dict(source=str(source.relative_to(root)),reason=str(exc)))
     rows.sort(key=lambda r:(r["name"],r["exposure"],r["date"]))

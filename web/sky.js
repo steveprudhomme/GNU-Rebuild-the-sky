@@ -282,11 +282,16 @@ function choose(r,recenter=true){
   if(all.length>1){
     const sel=document.createElement("select");sel.setAttribute("aria-label",translate("Choisir une observation"));
     for(const photo of all){
-      const opt=new Option((photo.date||translate("Date inconnue"))+" · "+Math.round(photo.exposure)+" s",photo.tex);
+      const opt=new Option((photo.date||translate("Date inconnue"))+" · "+(photo.exposure ? Math.round(photo.exposure)+" s" : "—"),photo.tex);
       opt.selected=photo===r;sel.add(opt);
     }
     sel.onchange=()=>choose(all.find(o=>o.tex===sel.value));$("detail").append(sel);
   }else $("detail").append(" · "+(r.date||translate("Date inconnue")));
+  const timing=document.createElement("div");
+  const minutes=Math.floor(r.exposure/60), seconds=Math.round(r.exposure%60);
+  const total=r.exposure ? [minutes && minutes+" min",seconds && seconds+" s"].filter(Boolean).join(" ") : "—";
+  timing.textContent=total+translate(" au total · ")+(r.singleExposure ? r.singleExposure+" s" : "—")+translate(" par pose");
+  $("detail").append(timing);
   if(state.polaris)$("detail").append(translate(" · Cercle or : position Hipparcos"));
   document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===r.name));
   if(recenter)center();
