@@ -57,7 +57,7 @@ function initGL(n){
   elements=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix));indicesCount=ix.length;
   photoAlpha=gl.getUniformLocation(pg,"photoAlpha");
   pointScale=gl.getUniformLocation(pg,'pointScale');
-  initLayers(n);prepareDiffuse();prepareStars();prepareMessier();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+  initLayers(n);prepareDiffuse();prepareStars();prepareLabels();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
   const line=[];
   for(let i=0;i<720;i++){const angle=i*Math.PI/360;line.push(Math.sin(angle),0,Math.cos(angle),0,0);}
   ring=buffer(gl.ARRAY_BUFFER,new Float32Array(line));
@@ -250,7 +250,7 @@ function draw(view,projection,earth,height){
     if(layer.control.checked){bind(layer.mesh);gl.drawArrays(gl.LINES,0,layer.count);}
   }
   if(state.polaris){gl.uniform1i(solid,5);bind(polarRing);gl.drawArrays(gl.LINE_LOOP,0,64);}
-  drawMessier(height);
+  drawLabels(world,height);
   if(state.horizon){
     gl.uniformMatrix4fv(mat,false,local);gl.uniform1i(solid,1);bind(ring);
     gl.drawArrays(gl.LINE_LOOP,0,720);
@@ -299,7 +299,7 @@ function choose(r,recenter=true){
 function list(){
   const q=$("search").value.trim().toLocaleLowerCase().replace(/\s/g,"");
   $("list").replaceChildren();
-  if($("catalog-mode").value==="messier"){listMessier(q);return;}
+  if($("show-photos").checked){
   for(const [name,photos] of state.groups){
     const r=photos[photos.length-1];
     if(!(name+" "+translate(r.kind)).toLocaleLowerCase().replace(/\s/g,"").includes(q))continue;
@@ -310,6 +310,8 @@ function list(){
     label.append(small);b.append(img,label);b.onclick=()=>choose(r);b.classList.toggle("active",state.current?.name===name);
     $("list").append(b);
   }
+  }
+  appendCatalogueRows(q);
   if(!$("list").children.length)$("list").textContent=translate("Aucune cible correspondante.");
 }
 $("photo-opacity").oninput=e=>{
@@ -554,56 +556,85 @@ function drawStars(world,field,height){
   }
 }
 
-let messier=[],messierMesh,messierLabels,pointScale;
-function prepareMessier(){
-  const img=document.createElement("canvas");img.width=1024;img.height=512;
-  const ctx=img.getContext("2d"),points=[];
-  ctx.font="bold 15px sans-serif";ctx.textAlign="center";ctx.lineWidth=2;
-  for(const [i,obj] of messier.entries()){
-    const x=(i%16)*64+32,y=Math.floor(i/16)*64+32;
-    ctx.strokeStyle="#edc480";ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.stroke();
-    ctx.strokeStyle="#14171a";ctx.lineWidth=3;ctx.strokeText(obj.name,x,y+23);
-    ctx.fillStyle="#f6d197";ctx.fillText(obj.name,x,y+23);ctx.lineWidth=2;
-    obj.center=direction(obj.ra,obj.dec);obj.radius=.8*rad;
-    points.push(...obj.center,i%16,Math.floor(i/16));
-  }
-  messierMesh=buffer(gl.ARRAY_BUFFER,new Float32Array(points));
-  messierLabels=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,messierLabels);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+const catalogues = {messier: [], ngc: [], caldwell: []};
+let selectedObjects = [], listLimit = 120;
+let pointScale, labelMesh, labelTexture, labelCanvas, labelKey;
+function prepareLabels(){
+  labelCanvas=document.createElement("canvas");
+  labelCanvas.width=1024; labelCanvas.height=512;
+  labelMesh=gl.createBuffer();
+  labelTexture=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,labelTexture);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
 }
-function drawMessier(height){
-  if($("catalog-mode").value!=="messier")return;
-  gl.uniform1i(solid,7);gl.uniform1f(pointScale,Math.min(2,Math.max(1,height/800)));
-  bind(messierMesh);gl.bindTexture(gl.TEXTURE_2D,messierLabels);
+function drawLabels(matrix,height){
+  const occupied=new Set(), points=[], names=[];
+  const scale=Math.min(2,Math.max(1,height/800));
+  const width=state.session ? height : canvas.width;
+  function add(obj){
+    if(names.length>=128)return;
+    const [x,y,z]=obj.center;
+    const project=i=>matrix[i]*x+matrix[i+4]*y+matrix[i+8]*z+matrix[i+12];
+    const w=project(3);
+    if(w<=0)return;
+    const u=project(0)/w,v=project(1)/w;
+    if(Math.abs(u)>1 || Math.abs(v)>1)return;
+    const cell=Math.floor((u+1)*width/(110*scale))+","+Math.floor((v+1)*height/(75*scale));
+    if(occupied.has(cell))return;
+    occupied.add(cell);
+    const i=names.length;
+    names.push(obj.name);
+    points.push(x,y,z,i%16,Math.floor(i/16));
+  }
+  for(const obj of selectedObjects)add(obj);
+  if(!names.length)return;
+  gl.bindTexture(gl.TEXTURE_2D,labelTexture);
+  const key=JSON.stringify(names);
+  if(key!==labelKey){
+    labelKey=key;
+    const ctx=labelCanvas.getContext("2d");
+    ctx.clearRect(0,0,1024,512);
+    ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+    names.forEach((name,i)=>{
+      const x=(i%16)*64+32,y=Math.floor(i/16)*64+32;
+      ctx.strokeStyle="#edc480";ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.stroke();
+      ctx.strokeStyle="#14171a";ctx.lineWidth=3;ctx.strokeText(name,x,y+22,61);
+      ctx.fillStyle="#ffe19e";ctx.fillText(name,x,y+22,61);
+    });
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,labelCanvas);
+  }
+  bind(labelMesh);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points),gl.DYNAMIC_DRAW);
+  gl.uniform1i(solid,7);gl.uniform1f(pointScale,scale);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  gl.drawArrays(gl.POINTS,0,messier.length);gl.disable(gl.BLEND);
+  gl.drawArrays(gl.POINTS,0,names.length);gl.disable(gl.BLEND);
 }
-function listMessier(query){
-  const list=$("list");
-  for(const obj of messier){
-    const photos=messierPhotos(obj);
-    if(!(obj.name+" "+translate(obj.kind)+" "+obj.alias).toLocaleLowerCase().replace(/\s/g,"").includes(query))continue;
+function appendCatalogueRows(query){
+  let shown=0;
+  for(const obj of selectedObjects){
+    if(!obj.search.includes(query))continue;
+    if(shown++===listLimit){
+      const more=document.createElement("button");
+      more.textContent=translate("Afficher la suite");
+      more.onclick=()=>{listLimit+=120;list();};
+      $("list").append(more);break;
+    }
     const b=document.createElement("button");b.className="row";b.dataset.name=obj.name;
-    b.classList.toggle("active",state.current?.name===obj.name);
+    b.classList.toggle("active",state.current===obj);
     const label=document.createElement("span"),desc=document.createElement("small");
-    label.textContent=obj.name;desc.textContent=translate(obj.kind)+" · "+(photos.length?photos.length+(photos.length===1?translate(" prise S50"):translate(" prises S50")):translate("Repère du catalogue"));
+    label.textContent=obj.name;
+    const photos=state.groups.get(obj.name) || state.groups.get(obj.alias.match(/NGC\s*\d+/i)?.[0]);
+    desc.textContent=translate(obj.kind)+" · "+(photos?.length || translate("Repère du catalogue"));
     label.append(desc);b.append(label);
     b.onclick=()=>{
-      if(photos.length){choose(photos[photos.length-1]);return;}
+      if(photos?.length){choose(photos[photos.length-1]);return;}
       state.polaris=false;state.current=obj;$("target").textContent=obj.name;
-      $("detail").textContent=translate(obj.kind)+translate(" · Repère du catalogue");center();listMessierActive(obj.name);
+      $("detail").textContent=translate(obj.kind)+translate(" · Repère du catalogue");
+      center();list();
     };
-    list.append(b);
+    $("list").append(b);
   }
-  if(!list.children.length)list.textContent=translate("Aucun objet Messier correspondant.");
-}
-function listMessierActive(name){
-  document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===name));
-}
-function messierPhotos(obj){
-  const alias=obj.alias.match(/\bNGC\s*(\d+)/i);
-  return state.groups.get(obj.name) || (alias && state.groups.get("NGC "+alias[1])) || [];
 }
 
 async function start(){
@@ -616,22 +647,30 @@ async function start(){
   state.groups=new Map([...state.groups].sort((a,b)=>a[0].localeCompare(b[0],document.documentElement.lang,{numeric:true})));
   $("count").textContent=state.groups.size+translate(" cibles · ")+state.rows.length+" photos";
   $("report").onclick=()=>dialog(translate("Rapport d’importation"),[observations,data.filtered+translate(" prises écartées après le filtrage des dossiers."),data.errors.length+translate(" prises admises sans projection."),...data.errors.map(e=>e.source+" — "+translate(e.reason))]);
-  const catalogue=await fetch("messier.json");
-  if(!catalogue.ok)throw Error(translate("Catalogue Messier indisponible."));
-  messier=await catalogue.json();
   const observations=$("count").textContent;
-  $("catalog-mode").onchange=()=>{
-    const active=$("catalog-mode").value==="messier";
-    $("list").setAttribute("aria-label",active?translate("Objets du catalogue Messier"):translate("Cibles photographiées"));
-    $("catalog-title").textContent=active?translate("Catalogue Messier"):translate("Mes observations");
-    $("count").textContent=active?translate("110 objets · M 1 à M 110"):observations;
-    $("search").value="";
-    if(!active && state.current && messier.includes(state.current)){
-      const first=state.groups.get("Polaris") || state.groups.values().next().value;
-      if(first)choose(first[first.length-1]);
+  await Promise.all(Object.keys(catalogues).map(async name=>{
+    try{
+      const response=await fetch(name+".json");
+      if(!response.ok)throw Error(name);
+      catalogues[name]=(await response.json()).map(obj=>({...obj,
+        center:direction(obj.ra,obj.dec),radius:.8*rad,
+        search:(obj.name+" "+translate(obj.kind)+" "+obj.alias).toLowerCase().replace(/\\s/g,"")
+      }));
+    }catch{
+      $("show-"+name).disabled=true;
+      $("notice").textContent=translate("Catalogue indisponible")+" · "+name;
     }
+  }));
+  function updateSelection(){
+    listLimit=120;
+    selectedObjects=Object.entries(catalogues).filter(([key])=>$("show-"+key).checked).flatMap(([,rows])=>rows);
+    $("catalog-title").textContent=selectedObjects.length?translate("Catalogue"):translate("Mes observations");
+    $("count").textContent=[$("show-photos").checked?observations:"",selectedObjects.length?selectedObjects.length+" "+translate("objets"):""].filter(Boolean).join(" · ");
+    $("list").setAttribute("aria-label",translate("Catalogue"));
     list();
-  };
+  }
+  for(const key of ["photos",...Object.keys(catalogues)])$("show-"+key).onchange=updateSelection;
+  $("search").oninput=()=>{listLimit=120;list();};
   initGL(data.grid);list();zoom(60);
   const initial=state.groups.get("Polaris") || state.groups.values().next().value;
   if(initial)choose(initial[initial.length-1]);else $("notice").textContent=translate("Aucune photographie admissible avec une solution WCS.");

@@ -18,3 +18,5 @@
 @media(max-width:640px){header{position:relative}#language{position:absolute;right:6px;top:3px;font-size:12px}}
 
 #manual-link{color:#a5dfd4;font:600 14px/1.4 system-ui,sans-serif;padding:4px;text-decoration:underline;text-underline-offset:.2em}#manual-link:focus-visible{outline:3px solid white;outline-offset:2px}
+
+.catalog-options{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 10px;border:1px solid var(--line)}.catalog-options input{width:auto;margin:0}.catalog-options label{font-size:13px}
