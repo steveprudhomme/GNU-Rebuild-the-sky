@@ -1,0 +1,26 @@
+# GNU Rebuild The Sky
+
+[Français](README.md)
+
+Rebuild the part of the sky you photographed with a Seestar S50. The atlas uses each image’s sky coordinates, scale and orientation. Explore on a screen or in a VR headset.
+
+## Start on Windows
+
+Install Python 3.11 or later. Double-click **Lancer.cmd** to import your final images from `E:\MyWorks`. For a different folder, run the following commands from the project directory.
+
+```sh
+python -m pip install -r requirements.txt
+python atlas.py --source "F:/MyWorks" --lang en
+```
+
+Open http://localhost:8765. Select **English** in the header. The browser remembers your choice. Choose a target, then adjust **S50 photo opacity** to compare overlapping images. Open **Catalogue** to explore all 110 Messier objects. Online DSS2 imagery uses an Internet connection. You can disable it in **Layers**.
+
+## Documentation
+
+- [User guide and Meta Quest setup](docs/utilisation.en.md)
+- [Architecture](docs/architecture.en.md) and [data credits](docs/donnees-tierces.en.md)
+- [Contribution guide](CONTRIBUTING.en.md) and [writing standards](docs/redaction/README.en.md)
+- [Release notes](CHANGELOG.en.md), [roadmap](ROADMAP.en.md) and [maintainers](MAINTAINERS.en.md)
+- [Code of conduct](CODE_OF_CONDUCT.en.md) and [security reports](SECURITY.en.md)
+
+The original code uses GPL-3.0-only. Imported photographs belong to their rights holders. The VERSION file gives the current release number. [Full licence](LICENSE.md)

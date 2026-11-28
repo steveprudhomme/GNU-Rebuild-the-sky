@@ -1,4 +1,4 @@
-"""Reconstruire les tuiles de référence depuis une installation de Stellarium."""
+"""Reconstruire les tuiles de référence depuis une installation de Stellarium. / Build reference tiles from Stellarium."""
 import argparse
 from pathlib import Path
 
@@ -14,7 +14,7 @@ def build_stars(stellarium, output):
     groups = []
     files = sorted((stellarium / "stars/hip_gaia3").glob("stars_[0-3]_0v*.cat"))
     if len(files) != 4:
-        raise ValueError("Quatre catalogues Stellarium hip_gaia3 de type Star1 sont requis.")
+        raise ValueError("Quatre catalogues Stellarium hip_gaia3 de type Star1 sont requis. / Four Stellarium hip_gaia3 Star1 catalogues are required.")
     for path in files:
         data = path.read_bytes()
         level = int.from_bytes(data[16:20], "little")
@@ -22,7 +22,7 @@ def build_stars(stellarium, output):
         stars = np.frombuffer(data, dtype=records, offset=offset)
         xyz = stars["xyz"].astype(float) / 2e9
         if not np.allclose(np.linalg.norm(xyz, axis=1), 1, atol=1e-5):
-            raise ValueError(f"Coordonnées stellaires invalides dans {path.name}")
+            raise ValueError(f"Coordonnées stellaires invalides / Invalid star coordinates: {path.name}")
         groups.append(np.column_stack((xyz[:, 0], xyz[:, 2], xyz[:, 1], stars["mag"] / 1000)))
     stars = np.vstack(groups)
     ra = np.degrees(np.arctan2(stars[:, 2], stars[:, 0])) % 360
@@ -45,7 +45,7 @@ def main():
     with Image.open(args.stellarium / "textures/milkyway.png") as image:
         sky = image.convert("L")
     if sky.size != (2048, 1024):
-        raise ValueError("Le panorama attendu mesure 2048 × 1024 pixels.")
+        raise ValueError("Le panorama attendu mesure 2048 × 1024 pixels. / Expected panorama size: 2048 × 1024 pixels.")
     preview = sky.copy()
     preview.thumbnail((1024, 512))
     preview.point(lambda x: min(255, 8 + 1.7 * x)).save(args.output / "panorama.jpg", quality=92)

@@ -1,4 +1,4 @@
-name: Vérifications
+name: Vérifications / Checks
 on: [push, pull_request]
 permissions:
   contents: read

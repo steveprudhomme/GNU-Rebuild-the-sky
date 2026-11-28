@@ -1,0 +1,16 @@
+# Data credits
+
+[Français](donnees-tierces.md)
+
+| Resource | Source and use |
+| --- | --- |
+| Local panorama, preview and JPEG tiles in `web/stars` | Axel Mellinger, University of Potsdam, distributed with Stellarium. Converted to greyscale and tiled. Stellarium records permission to modify and redistribute the image with attribution. |
+| Star tiles in `web/stars/*.bin` | Positions and magnitudes from four Hipparcos–Gaia catalogues shipped with Stellarium. Credit to ESA’s Hipparcos and Gaia missions, Gaia DPAC and the Stellarium compilation team. |
+| `objets.json` and `web/messier.json` | Identifiers, classifications and positions derived from the source collection’s Messier, NGC, IC, Caldwell and NexStar lists. |
+| DSS2 plates | Digitized Sky Survey, STScI/NASA. CDS produced the colour composite and HiPS tiles. The browser requests tiles from ESA. |
+
+GPL-3.0-only covers original software. Consult each provider’s terms before reusing its data separately. Personal photos and cached DSS2 plates are excluded from the repository.
+
+[Stellarium credits, sections 3 and 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2 properties and credits](https://cdn.skies.esac.esa.int/DSSColor/properties)
+
+To reproduce the bundled tiles, run `python scripts/build_reference.py "C:/Program Files/Stellarium"`. Use `--output` to compare results in a separate folder.

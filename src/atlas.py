@@ -98,8 +98,10 @@ def make_texture(jpg, fit, dest, size):
         Image.fromarray((255*data).astype("uint8")).save(dest,format="JPEG",quality=94)
 
 
-def build(root):
+def build(root, lang="fr"):
     if not root.is_dir():
+        if lang == "en":
+            raise SystemExit(f"Folder not found: {root}")
         raise SystemExit(f"Dossier introuvable : {root}")
     OUT.mkdir(parents=True,exist_ok=True)
     solved = {}
@@ -164,18 +166,22 @@ def build(root):
     tmp = OUT/"catalog.tmp"
     tmp.write_text(json.dumps(catalog,ensure_ascii=False,allow_nan=False,separators=(",",":")),"utf8")
     tmp.replace(OUT/"catalog.json")
+    if lang == "en":
+        print(f"{len(rows)} photos projected, {len({r['name'] for r in rows})} targets, {len(errors)} photos to review.", flush=True)
+        return
     print(f"{len(rows)} photos projetées, {len(set(r['name'] for r in rows))} cibles, {len(errors)} photos à vérifier.",flush=True)
 
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--source",type=Path,default=Path("E:/MyWorks"))
-    parser.add_argument("--index-only",action="store_true")
-    parser.add_argument("--no-browser",action="store_true")
-    parser.add_argument("--port",type=int,default=8765)
+    parser.add_argument("--source",type=Path,default=Path("E:/MyWorks"),help="Dossier des observations / Observation folder")
+    parser.add_argument("--index-only",help="Indexer puis quitter / Build the index and exit",action="store_true")
+    parser.add_argument("--no-browser",help="Garder le navigateur fermé / Skip opening a browser",action="store_true")
+    parser.add_argument("--port",help="Port du serveur local / Local server port",type=int,default=8765)
     parser.add_argument("--version", action="version", version=(BASE / "VERSION").read_text("utf8").strip())
+    parser.add_argument("--lang", choices=("fr", "en"), default="fr", help="Langue de la console / Console language")
     args=parser.parse_args()
-    build(args.source.resolve())
+    build(args.source.resolve(), args.lang)
     if not args.index_only:
         url=f"http://localhost:{args.port}/"
         try:
@@ -183,6 +189,8 @@ def main():
         except OSError:
             with urlopen(url,timeout=2) as response:
                 if b"<title>GNU Rebuild The Sky</title>" not in response.read(1024):
+                    if args.lang == "en":
+                        raise SystemExit(f"Port {args.port} is in use. Choose another with --port.")
                     raise SystemExit(f"Port {args.port} déjà utilisé. Choisir un autre port avec --port.")
             if not args.no_browser:
                 webbrowser.open(url)

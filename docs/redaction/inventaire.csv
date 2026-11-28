@@ -1,0 +1,15 @@
+﻿dossier,fichier,titre,url,format
+01_WCAG,WCAG_2_2_FR.html,WCAG 2.2 - traduction française,https://www.w3.org/Translations/WCAG22-fr-20260922/,html
+01_WCAG,WCAG_3_1_5_Explications_EN.html,Critère 3.1.5 - explications,https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html,html
+02_Canada,CAN_ASC_3_1_2025.docx,Norme langage clair canadienne - Word,https://accessibilite.canada.ca/sites/default/files/2025-10/norme-langageclair-3_1-2025-nnc.docx,docx
+02_Canada,CAN_ASC_3_1_2025.html,Norme langage clair canadienne - HTML,https://accessibilite.canada.ca/normes-et-guides-techniques/base-de-donnees-des-normes-et-des-guides-techniques/can-asc-312025-langage-clair?mode=full-html,html
+03_Quebec/Primaire,Programme_primaire.pdf,Programme primaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/programmes/PFEQ-francais-langue-enseignement-primaire.pdf,pdf
+03_Quebec/Primaire,Progression_primaire.pdf,Progression primaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/progressions-apprentissages/PFEQ-progression-apprentissages-francais-langue-enseignement-primaire.pdf,pdf
+03_Quebec/Primaire,Evaluation_primaire.pdf,Cadre évaluation primaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/cadres-evaluation/primaire/francais/PFEQ-cadre-evaluation-francais-langue-enseignement-primaire.pdf,pdf
+03_Quebec/Primaire,Programme_primaire_2027_2028.pdf,Programme actualisé 2027-2028 primaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/primaire/programmes/PFEQ-Programme-francais-langue-enseignement-primaire.pdf,pdf
+03_Quebec/Secondaire,Programme_secondaire_cycle1.pdf,Programme secondaire premier cycle,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-francais-langue-enseignement-premier-cycle-secondaire.pdf,pdf
+03_Quebec/Secondaire,Programme_secondaire_cycle2.pdf,Programme secondaire deuxième cycle,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-francais-langue-enseignement-deuxieme-cycle-secondaire.pdf,pdf
+03_Quebec/Secondaire,Progression_secondaire.pdf,Progression secondaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/progressions-apprentissages/PFEQ-progression-apprentissages-francais-langue-enseignement-secondaire.pdf,pdf
+03_Quebec/Secondaire,Evaluation_secondaire.pdf,Cadre évaluation secondaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/cadres-evaluation/secondaire/francais/PFEQ-cadre-evaluation-francais-langue-enseigement-secondaire.pdf,pdf
+03_Quebec/Secondaire,Programme_secondaire_2027_2028.pdf,Programme actualisé 2027-2028 secondaire,https://cdn-contenu.quebec.ca/cdn-contenu/education/pfeq/secondaire/programmes/PFEQ-Programme-francais-langue-enseignement-secondaire.pdf,pdf
+04_Francais_technique,simple_french_GitHub.zip,Projet ouvert Simple French (non officiel),https://github.com/quantumsheep/simple-french/archive/refs/heads/main.zip,zip

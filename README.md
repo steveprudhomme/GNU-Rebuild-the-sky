@@ -1,5 +1,7 @@
 # GNU Rebuild The Sky
 
+[English](README.en.md)
+
 [![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-The-Sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-The-Sky/actions/workflows/ci.yml)
 
 Reconstituez la portion du ciel photographiée avec votre Seestar S50. L’atlas projette les prises finales selon leurs coordonnées astrométriques et permet de comparer les champs qui se chevauchent sur écran ou en réalité virtuelle.
@@ -13,9 +15,11 @@ python -m pip install -r requirements.txt
 python atlas.py --source "F:/MyWorks"
 ```
 
-Ouvrez http://localhost:8765 et choisissez une observation. Le curseur d’opacité et les clics sur les zones communes permettent de comparer les prises. Le menu Catalogue donne accès aux 110 objets Messier. Le fond photographique DSS2 utilise Internet et peut être désactivé dans Calques.
+Ouvrez http://localhost:8765. Choisissez Français ou English dans l’en-tête, puis sélectionnez une observation. Le navigateur mémorise la langue. Le curseur d’opacité et les clics sur les zones communes permettent de comparer les prises. Le menu Catalogue donne accès aux 110 objets Messier. Le fond photographique DSS2 utilise Internet et peut être désactivé dans Calques.
 
 ## Documentation
+
+- [Règles de rédaction et ressources](docs/redaction/README.md)
 
 - [Utilisation, commandes et connexion du Meta Quest](docs/utilisation.md)
 - [Architecture, données et chaîne de rendu](docs/architecture.md)
@@ -25,4 +29,4 @@ Ouvrez http://localhost:8765 et choisissez une observation. Le curseur d’opaci
 
 ## Licence
 
-Le code original est distribué sous **GPL-3.0-only**. Le fichier VERSION contient la version courante. Les données astronomiques et images de référence sont attribuées séparément. Les photographies importées appartiennent à leurs titulaires. [Licence intégrale](LICENSE.md) · [Crédits et données tierces](docs/donnees-tierces.md)
+Le code original est distribué sous **GPL-3.0-only**. Le fichier VERSION contient la version courante. Les données astronomiques et images de référence sont attribuées séparément. Les photographies importées appartiennent à leurs titulaires. [Présentation française de la licence](LICENSE.fr.md) · [Licence intégrale](LICENSE.md) · [Crédits et données tierces](docs/donnees-tierces.md)

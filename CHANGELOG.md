@@ -1,8 +1,17 @@
 # Journal des modifications
 
+[English](CHANGELOG.en.md)
+
 ## À venir
 
 Consigner ici les changements destinés aux utilisateurs sous Ajouté, Modifié, Obsolète, Retiré, Corrigé ou Sécurité.
+
+## 0.2.0 — 2026-11-28
+
+### Ajouté
+
+- Interface, types de cibles, rapport d’importation et instructions du casque en français et en anglais. Le navigateur garde la langue choisie.
+- Option de console `--lang en`, documentation bilingue et ressources de rédaction.
 
 ## 0.1.0 — 2026-11-28
 

@@ -1,3 +1,4 @@
+import {t as translate} from "./i18n.js";
 const $ = id => document.getElementById(id);
 const canvas = $("sky"), rad = Math.PI/180;
 const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
@@ -106,7 +107,7 @@ function initLayers(grid){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
     gl.generateMipmap(gl.TEXTURE_2D);
   };
-  im.onerror=()=>{$("notice").textContent="Le fond de référence est indisponible.";};
+  im.onerror=()=>{$("notice").textContent=translate("Le fond de référence est indisponible.");};
   im.src="stars/panorama.jpg";
   for(const id of ["meridians","parallels"]){
     const control=$(id), toggle=$("toggle-"+id);
@@ -183,7 +184,7 @@ function drawBackground(world){
 $("brightness").oninput=e=>{background.strength=e.target.valueAsNumber/100;$("level").textContent=e.target.value+" %";};
 $("polaris").onclick=()=>{
   const photos=state.groups?.get("Polaris");
-  if(!photos){dialog("Polaris",["Aucune observation de Polaris dans cet atlas."]);return;}
+  if(!photos){dialog("Polaris",[translate("Aucune observation de Polaris dans cet atlas.")]);return;}
   choose(photos[photos.length-1]);
   $("layers").hidePopover();
 };
@@ -203,7 +204,7 @@ function requestTexture(row,small=false){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
     row[slot]=t;row.used=performance.now();
   };
-  im.onerror=()=>{pending--;row.failed=true;$("notice").textContent="Une photographie est illisible.";};
+  im.onerror=()=>{pending--;row.failed=true;$("notice").textContent=translate("Une photographie est illisible.");};
   im.src="atlas/"+(small?row.tex.replace(".jpg","-sm.jpg"):row.tex);
 }
 function bind(b){
@@ -276,17 +277,17 @@ function choose(r,recenter=true){
   const index=state.rows.indexOf(r);
   if(index>=0){state.rows.splice(index,1);state.rows.push(r);}
 
-  state.polaris=r.name==="Polaris";state.current=r;$("target").textContent=r.name;$("detail").textContent=r.kind;
+  state.polaris=r.name==="Polaris";state.current=r;$("target").textContent=r.name;$("detail").textContent=translate(r.kind);
   const all=state.groups.get(r.name);
   if(all.length>1){
-    const sel=document.createElement("select");sel.setAttribute("aria-label","Choisir une observation");
+    const sel=document.createElement("select");sel.setAttribute("aria-label",translate("Choisir une observation"));
     for(const photo of all){
-      const opt=new Option((photo.date||"Date inconnue")+" · "+Math.round(photo.exposure)+" s",photo.tex);
+      const opt=new Option((photo.date||translate("Date inconnue"))+" · "+Math.round(photo.exposure)+" s",photo.tex);
       opt.selected=photo===r;sel.add(opt);
     }
     sel.onchange=()=>choose(all.find(o=>o.tex===sel.value));$("detail").append(sel);
-  }else $("detail").append(" · "+(r.date||"Date inconnue"));
-  if(state.polaris)$("detail").append(" · Cercle or : position Hipparcos");
+  }else $("detail").append(" · "+(r.date||translate("Date inconnue")));
+  if(state.polaris)$("detail").append(translate(" · Cercle or : position Hipparcos"));
   document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===r.name));
   if(recenter)center();
 }
@@ -296,15 +297,15 @@ function list(){
   if($("catalog-mode").value==="messier"){listMessier(q);return;}
   for(const [name,photos] of state.groups){
     const r=photos[photos.length-1];
-    if(!(name+" "+r.kind).toLocaleLowerCase().replace(/\s/g,"").includes(q))continue;
+    if(!(name+" "+translate(r.kind)).toLocaleLowerCase().replace(/\s/g,"").includes(q))continue;
     const b=document.createElement("button");b.className="row";b.dataset.name=name;
     const img=document.createElement("img");img.src="atlas/"+r.tex.replace(".jpg","-sm.jpg");img.alt="";img.loading="lazy";
     const label=document.createElement("span");label.textContent=name;
-    const small=document.createElement("small");small.textContent=r.kind+" · "+photos.length+(photos.length>1?" prises":" prise");
+    const small=document.createElement("small");small.textContent=translate(r.kind)+" · "+photos.length+(photos.length>1?translate(" prises"):translate(" prise"));
     label.append(small);b.append(img,label);b.onclick=()=>choose(r);b.classList.toggle("active",state.current?.name===name);
     $("list").append(b);
   }
-  if(!$("list").children.length)$("list").textContent="Aucune cible correspondante.";
+  if(!$("list").children.length)$("list").textContent=translate("Aucune cible correspondante.");
 }
 $("photo-opacity").oninput=e=>{
   opacity=e.target.valueAsNumber/100;
@@ -377,7 +378,7 @@ $("vr").onclick=async()=>{
   let session;
   try{
     if(!navigator.xr || !(await navigator.xr.isSessionSupported("immersive-vr"))){
-      dialog("Ouvrir dans le casque",["Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque.","Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et active Mode VR."]);return;
+      dialog(translate("Ouvrir dans le casque"),[translate("Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque."),translate("Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et active Mode VR.")]);return;
     }
     session=await navigator.xr.requestSession("immersive-vr");
     await gl.makeXRCompatible();
@@ -402,7 +403,7 @@ $("vr").onclick=async()=>{
       }
     }
     session.requestAnimationFrame(frame);
-  }catch(e){if(session)await session.end().catch(()=>{});dialog("Mode VR indisponible",[e.message]);}
+  }catch(e){if(session)await session.end().catch(()=>{});dialog(translate("Mode VR indisponible"),[e.message]);}
 };
 // Tuiles HEALPix NESTED du relevé photographique DSS2, en coordonnées équatoriales.
 const surveyCache=new Map();
@@ -443,7 +444,7 @@ function surveyLoad(tile){
 let surveyIndices;
 function drawSurvey(world,field,height){
   if(!$("survey").checked || background.strength<=0 || field>40){
-    const label=$("survey").checked?"Plaques DSS2 au zoom (champ de 40° ou moins)":"Fond local";
+    const label=$("survey").checked?translate("Plaques DSS2 au zoom (champ de 40° ou moins)"):translate("Fond local");
     if($("survey-status").textContent!==label)$("survey-status").textContent=label;
     return;
   }
@@ -486,7 +487,7 @@ function drawSurvey(world,field,height){
       surveyCache.delete(key);
     }
   }
-  const status=surveyRetry>now?"DSS2 indisponible · fond local actif":tiles.some(t=>t.tex)?"DSS2 · plaques photographiques":"Chargement des plaques DSS2…";
+  const status=surveyRetry>now?translate("DSS2 indisponible · fond local actif"):tiles.some(t=>t.tex)?translate("DSS2 · plaques photographiques"):translate("Chargement des plaques DSS2…");
   if($("survey-status").textContent!==status)$("survey-status").textContent=status;
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.uniform1i(solid,0);
 }
@@ -514,7 +515,7 @@ async function loadStars(tile){
     const response=await fetch(tile.file);
     if(!response.ok)throw Error(response.status);
     const data=new Float32Array(await response.arrayBuffer());
-    if(!data.length || data.length%4)throw Error("Tuile incomplète");
+    if(!data.length || data.length%4)throw Error(translate("Tuile incomplète"));
     tile.mesh=buffer(gl.ARRAY_BUFFER,data);tile.count=data.length/4;
   }catch{tile.retry=performance.now()+30000;}
   finally{tile.loading=false;inFlight--;}
@@ -573,20 +574,20 @@ function listMessier(query){
   const list=$("list");
   for(const obj of messier){
     const photos=messierPhotos(obj);
-    if(!(obj.name+" "+obj.kind+" "+obj.alias).toLocaleLowerCase().replace(/\s/g,"").includes(query))continue;
+    if(!(obj.name+" "+translate(obj.kind)+" "+obj.alias).toLocaleLowerCase().replace(/\s/g,"").includes(query))continue;
     const b=document.createElement("button");b.className="row";b.dataset.name=obj.name;
     b.classList.toggle("active",state.current?.name===obj.name);
     const label=document.createElement("span"),desc=document.createElement("small");
-    label.textContent=obj.name;desc.textContent=obj.kind+" · "+(photos.length?photos.length+(photos.length===1?" prise S50":" prises S50"):"Repère du catalogue");
+    label.textContent=obj.name;desc.textContent=translate(obj.kind)+" · "+(photos.length?photos.length+(photos.length===1?translate(" prise S50"):translate(" prises S50")):translate("Repère du catalogue"));
     label.append(desc);b.append(label);
     b.onclick=()=>{
       if(photos.length){choose(photos[photos.length-1]);return;}
       state.polaris=false;state.current=obj;$("target").textContent=obj.name;
-      $("detail").textContent=obj.kind+" · Repère du catalogue";center();listMessierActive(obj.name);
+      $("detail").textContent=translate(obj.kind)+translate(" · Repère du catalogue");center();listMessierActive(obj.name);
     };
     list.append(b);
   }
-  if(!list.children.length)list.textContent="Aucun objet Messier correspondant.";
+  if(!list.children.length)list.textContent=translate("Aucun objet Messier correspondant.");
 }
 function listMessierActive(name){
   document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===name));
@@ -597,24 +598,24 @@ function messierPhotos(obj){
 }
 
 async function start(){
-  if(!gl)throw Error("WebGL est indisponible. Active l’accélération graphique dans le navigateur.");
+  if(!gl)throw Error(translate("WebGL est indisponible. Active l’accélération graphique dans le navigateur."));
   const res=await fetch("atlas/catalog.json",{cache:"no-store"});
-  if(!res.ok)throw Error("Lance Lancer.cmd pour importer les photos.");
+  if(!res.ok)throw Error(translate("Lance Lancer.cmd pour importer les photos."));
   const data=await res.json();state.rows=data.photos;
   state.groups=new Map();
   for(const r of state.rows){if(!state.groups.has(r.name))state.groups.set(r.name,[]);state.groups.get(r.name).push(r);}
-  state.groups=new Map([...state.groups].sort((a,b)=>a[0].localeCompare(b[0],"fr",{numeric:true})));
-  $("count").textContent=state.groups.size+" cibles · "+state.rows.length+" photos";
-  $("report").onclick=()=>dialog("Rapport d’importation",[observations,data.filtered+" prises écartées après le filtrage des dossiers.",data.errors.length+" prises admises sans projection.",...data.errors.map(e=>e.source+" — "+e.reason)]);
+  state.groups=new Map([...state.groups].sort((a,b)=>a[0].localeCompare(b[0],document.documentElement.lang,{numeric:true})));
+  $("count").textContent=state.groups.size+translate(" cibles · ")+state.rows.length+" photos";
+  $("report").onclick=()=>dialog(translate("Rapport d’importation"),[observations,data.filtered+translate(" prises écartées après le filtrage des dossiers."),data.errors.length+translate(" prises admises sans projection."),...data.errors.map(e=>e.source+" — "+translate(e.reason))]);
   const catalogue=await fetch("messier.json");
-  if(!catalogue.ok)throw Error("Catalogue Messier indisponible.");
+  if(!catalogue.ok)throw Error(translate("Catalogue Messier indisponible."));
   messier=await catalogue.json();
   const observations=$("count").textContent;
   $("catalog-mode").onchange=()=>{
     const active=$("catalog-mode").value==="messier";
-    $("list").setAttribute("aria-label",active?"Objets du catalogue Messier":"Cibles photographiées");
-    $("catalog-title").textContent=active?"Catalogue Messier":"Mes observations";
-    $("count").textContent=active?"110 objets · M 1 à M 110":observations;
+    $("list").setAttribute("aria-label",active?translate("Objets du catalogue Messier"):translate("Cibles photographiées"));
+    $("catalog-title").textContent=active?translate("Catalogue Messier"):translate("Mes observations");
+    $("count").textContent=active?translate("110 objets · M 1 à M 110"):observations;
     $("search").value="";
     if(!active && state.current && messier.includes(state.current)){
       const first=state.groups.get("Polaris") || state.groups.values().next().value;
@@ -624,7 +625,7 @@ async function start(){
   };
   initGL(data.grid);list();zoom(60);
   const initial=state.groups.get("Polaris") || state.groups.values().next().value;
-  if(initial)choose(initial[initial.length-1]);else $("notice").textContent="Aucune photographie admissible avec une solution WCS.";
+  if(initial)choose(initial[initial.length-1]);else $("notice").textContent=translate("Aucune photographie admissible avec une solution WCS.");
   requestAnimationFrame(desktop);
 }
 start().catch(e=>{$("notice").textContent=e.message;});

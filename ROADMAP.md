@@ -1,5 +1,7 @@
 # Feuille de route
 
+[English](ROADMAP.en.md)
+
 | Horizon | Résultat recherché | Vérification |
 | --- | --- | --- |
 | Prochaine itération | Valider le parcours WebXR sur casque physique | Entrée et sortie VR, pointage d’une prise superposée et orientation de l’horizon |

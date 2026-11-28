@@ -1,12 +1,16 @@
 # Guide d’utilisation
 
+Choisissez **Français** ou **English** dans l’en-tête. Le changement recharge la page. Le navigateur mémorise votre choix. Pour les messages de la console en anglais, ajoutez l’option `--lang en`.
+
+[English](utilisation.en.md)
+
 Double-cliquer sur **Lancer.cmd**. Le premier démarrage utilise Python 3.11 ou plus récent et installe les dépendances manquantes. Le lanceur indexe E:\MyWorks et ouvre http://localhost:8765 sur le PC. Garder le serveur ouvert pendant la visite. Relancer après l’ajout de photos, puis actualiser la page. Pour un autre disque, lancer par exemple `Lancer.cmd --source "F:\MyWorks"`.
 
 ## Explorer
 
 Sélectionner une cible pour cadrer ses photos. Glisser pour tourner la voûte et utiliser la molette ou les boutons + et − pour changer le champ angulaire. Les flèches fonctionnent lorsque la voûte a le focus. Recentrer ramène à la prise choisie. Pour une cible photographiée plusieurs fois, le menu de date et de durée permet de choisir la prise affichée au premier plan. Les autres champs apparaissent à leur propre position.
 
-L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % pour retrouver les zones non photographiées en noir.
+L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % et désactiver les photographies HD DSS2 pour retrouver les zones non photographiées en noir.
 
 ## Meta Quest
 

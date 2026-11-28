@@ -1,0 +1,24 @@
+# Changelog
+
+[Français](CHANGELOG.md)
+
+## Unreleased
+
+Record user-facing changes under Added, Changed, Deprecated, Removed, Fixed or Security.
+
+## 0.2.0 — 2026-11-28
+
+### Added
+
+- French and English interface, observation types, import report and headset instructions. The browser remembers the selected language.
+- English console output with `--lang en`, bilingual project documentation and a collection of writing resources.
+
+## 0.1.0 — 2026-11-28
+
+### Added
+
+- WCS projection for final Seestar S50 images with stellar and deep-sky target filtering.
+- Interactive sky on screen and in WebXR, a local horizon for Laval and an equatorial grid.
+- Offline star background and progressive DSS2 plate loading when zoomed in.
+- Messier catalogue, Polaris marker, selection of overlapping observations and photo opacity controls.
+- Windows launchers, reproducible tests and continuous integration.

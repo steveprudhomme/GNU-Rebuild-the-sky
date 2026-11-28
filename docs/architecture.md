@@ -1,11 +1,13 @@
 # Architecture
 
+[English](architecture.en.md)
+
 | Emplacement | Responsabilité |
 | --- | --- |
 | `atlas.py` | Point d’entrée compatible avec les lanceurs existants |
 | `src/atlas.py` | Scan, filtrage, association JPEG/FITS, projection WCS, serveur local |
 | `solutions/` | Solution astrométrique identifiée par l’empreinte de l’image correspondante |
-| `web/` | Interface française, projection WebGL, contrôles et session WebXR |
+| `web/` | Interface bilingue, projection WebGL, contrôles et session WebXR |
 | `web/stars/` | Secteurs stellaires et panorama distribués avec l’application |
 | `web/atlas/` | Index et textures générés à partir de la collection personnelle |
 | `tests/` | Vérifications sans collection privée ni service extérieur |

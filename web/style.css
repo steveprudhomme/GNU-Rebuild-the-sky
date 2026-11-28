@@ -13,3 +13,6 @@
 
 .photo-opacity{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 16px 0;font-size:13px}.photo-opacity output{color:var(--aqua)}.photo-opacity input{grid-column:1/-1;padding:0;margin:0;accent-color:var(--aqua)}
 @media(max-width:720px){.photo-opacity{display:flex;align-items:center;gap:8px;padding:3px 10px;font-size:12px}.photo-opacity input{width:70px;flex:1}}
+
+#language{width:auto;max-width:7em;font:inherit;padding:3px}
+@media(max-width:640px){header{position:relative}#language{position:absolute;right:6px;top:3px;font-size:12px}}

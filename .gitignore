@@ -14,3 +14,8 @@ web/ciel-reference.jpg
 *.key
 .DS_Store
 Thumbs.db
+
+# Copies locales des publications / Local publisher copies
+/docs/redaction/**/*.pdf
+/docs/redaction/**/*.docx
+/docs/redaction/**/*.html

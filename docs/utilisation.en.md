@@ -1,0 +1,56 @@
+# Explore your sky
+
+[Français](utilisation.md)
+
+## Import observations
+
+Install Python 3.11 or later. Double-click **Lancer.cmd**. The launcher installs missing dependencies, scans `E:\MyWorks` and opens the atlas at http://localhost:8765. Keep the server open. After adding photos, run the launcher again and refresh the page. To use another drive and receive English console messages, run `Lancer.cmd --source "F:\MyWorks" --lang en`.
+
+Select **English** or **Français** in the header. This reloads the atlas and saves the language for this browser.
+
+## Move and compare images
+
+Choose a target to see its images. Drag the sky to turn. Use the wheel or the + and − buttons to zoom. The arrow keys turn the sky when the canvas has keyboard focus. **Centre on target** returns to your selection.
+
+For multiple exposures, choose a date and duration to bring one forward. You can also click or tap an image without moving the view. Click again in the same area to cycle through the images. In VR, point the controller and select. **S50 photo opacity** controls every exposure from 0% (hidden) to 100% (opaque).
+
+**Horizon** shows the zero-altitude line for Laval (45.57° N, 73.68° W) at the computer’s current time. The calculation omits atmospheric refraction and precession to the date of observation. You can explore below the horizon. For black sky outside your images, open **Layers**, turn the reference brightness down to zero and disable online DSS2 imagery.
+
+## Find Polaris and use the sky grid
+
+When a Polaris exposure is available, the atlas opens on the star. **Find Polaris** shows the S50 exposure with a gold circle at the Hipparcos position (HIP 11767). The meridians meet at the J2000 celestial pole. You can see the offset from Polaris.
+
+Use **Meridians** and **Parallels** in the header to display either grid on screen or in VR. Meridians mark one-hour intervals of right ascension. Parallels mark ten-degree intervals of declination.
+
+## Browse the Messier catalogue
+
+Under **Catalogue**, select **Messier · 110 objects**. Search by Messier number or NGC identifier. Select an object to centre it. If you photographed the object, the list shows its S50 exposures. Otherwise the atlas centres on the catalogue coordinates from the MyWorks MessierObjects table. Select **My observations** to return to your photos and hide the catalogue markers.
+
+## Use a Meta Quest
+
+1. Start the atlas on the PC. Install Android SDK Platform-Tools. Add the folder containing `adb.exe` to PATH if necessary.
+2. Enable developer mode on the headset. Connect a USB data cable and allow debugging in the headset.
+3. On the PC, run **Connecter-Quest.cmd**. It forwards the default port with `adb reverse tcp:8765 tcp:8765`.
+4. In Meta Quest Browser, open http://localhost:8765. Choose a target and select **VR mode**. Your forward direction uses the selected azimuth. Look up or down according to the altitude shown on the page. The sky preserves angular sizes. Exit the immersive session through the headset menu to change targets.
+
+[Meta USB connection guide](https://developers.meta.com/vr/documentation/web/browser-remote-debugging/)
+
+## How the atlas places images
+
+The scanner pairs each final JPEG with the FITS file of the same name. It skips sub-exposures, thumbnails, exported galleries and videos. It reads the OBJECT field and the stacked file name. The bundled catalogue uses Messier, NGC, IC, Caldwell and stellar lists from MyWorks. It also recognises LDN, Sh2, HD, HIP and SAO identifiers. Stars, multiple-star systems and asterisms qualify. The filter uses the declared target and excludes unknown targets and Solar System objects.
+
+A World Coordinate System (WCS) solution maps image pixels to sky coordinates. The atlas reads it from the FITS header, a matching `.wcs` file or the local gallery under `site/data/solved`. Astropy projects each exposure onto a six-by-six grid of cells. This preserves orientation, scale and SIP distortion. The JPEG-to-FITS row order follows the mapping measured for this Seestar collection. The importer renders final FITS images that have no JPEG. The import report lists exposures without a solution. Image processing takes place locally. The index and textures go into `web/atlas`.
+
+The `solutions` folder includes a calibration for one NGC 6888 JPEG, identified by its SHA-256 hash. It uses stars from another solved image in the same session. Across 185 independent check stars, the median offset was 0.51 pixel. The 95th percentile was at most 0.94 pixel. These figures measure relative alignment between the two exposures.
+
+## Reference sky and progressive loading
+
+The blue-grey background covers both hemispheres. Turquoise outlines identify S50 photos. The brightness slider controls the reference background.
+
+The atlas first displays a preview of Axel Mellinger’s panorama (University of Potsdam), distributed with Stellarium. It then loads the visible parts at the original resolution of 2048 × 1024 pixels. The bundled Hipparcos–Gaia catalogue contains 586,525 entries in 728 small files, grouped by direction and magnitude. The browser draws stars at screen resolution. Zoom in to load fainter stars. The browser releases unused star tiles after 15 seconds. These data work offline after installation.
+
+[Panorama credits, section 4.4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [Stellarium star catalogue format](https://github.com/Stellarium/stellarium/blob/master/guide/app_star_catalogue.tex)
+
+In **Layers**, enable **Online high-resolution DSS2 images** to show Digitized Sky Survey plates. At a field of 40° or less, the browser requests visible 512 × 512 pixel equatorial HiPS tiles from the ESA mirror. Zoom and viewport height determine the detail level. Up to three plate downloads run at once. Tiles appear beneath the S50 images as they arrive. The finest resolution is approximately 0.8 arcsecond per pixel. The mirror receives requests for the sky areas you visit. The local sky stays visible while tiles load or when the mirror is unavailable.
+
+[DSS2 properties and credits](https://cdn.skies.esac.esa.int/DSSColor/properties) · [IVOA HiPS standard](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)

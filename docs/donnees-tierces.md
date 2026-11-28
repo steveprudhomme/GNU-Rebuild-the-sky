@@ -1,5 +1,7 @@
 # Provenance des données
 
+[English](donnees-tierces.en.md)
+
 | Ressource | Provenance et usage |
 | --- | --- |
 | Panorama local, aperçu et tuiles JPEG de `web/stars` | Panorama d’Axel Mellinger, Université de Potsdam, distribué avec Stellarium. Adapté en niveaux de gris et découpé en tuiles. Stellarium indique une autorisation de modification et de redistribution avec attribution de l’image originale. |
