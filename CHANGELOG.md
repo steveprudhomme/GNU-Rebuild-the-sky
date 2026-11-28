@@ -2,9 +2,13 @@
 
 [English](CHANGELOG.en.md)
 
+Cherchez le numéro de votre version ci-dessous. Les changements récents apparaissent en premier. La section « À venir » annonce ceux d’une prochaine version.
+
 ## À venir
 
 ### Ajouté
+
+- Un manuel pour débuter s’ouvre depuis l’atlas. Les guides expliquent les idées techniques avec des mots courants.
 
 - Démonstration en ligne avec les 136 prises du Seestar couvrant 92 cibles, accessible depuis les deux README.
 

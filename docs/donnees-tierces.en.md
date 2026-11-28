@@ -2,6 +2,8 @@
 
 [Français](donnees-tierces.md)
 
+Steve took the telescope photos. Other teams made the sky map behind them. The table names the people and organisations to credit when you use their work.
+
 | Resource | Source and use |
 | --- | --- |
 | Local panorama, preview and JPEG tiles in `web/stars` | Axel Mellinger, University of Potsdam, distributed with Stellarium. Converted to greyscale and tiled. Stellarium records permission to modify and redistribute the image with attribution. |

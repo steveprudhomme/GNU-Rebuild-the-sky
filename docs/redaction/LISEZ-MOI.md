@@ -2,6 +2,8 @@
 
 [English](LISEZ-MOI.en.md)
 
+Ce kit aide à trouver des guides de rédaction. Chaque raccourci ouvre la page d’un éditeur. L’inventaire donne la liste des fichiers. Gardez les documents téléchargés ensemble pour les lire hors ligne.
+
 **Édition : 17 novembre 2026**
 
 ## Contenu du ZIP

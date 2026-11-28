@@ -2,6 +2,8 @@
 
 [Français](utilisation.md)
 
+New to the atlas? Try the handbook first. Come back here to import your own photos, connect a headset by USB or learn how the atlas places images. [Read the handbook for beginners](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html)
+
 ## Import observations
 
 1. Install Python 3.11 or later on the PC.
@@ -33,10 +35,22 @@ Under **Catalogue**, select **Messier · 110 objects**. Search by Messier number
 
 ## Use a Meta Quest
 
-1. Start the atlas on the PC. Install Android SDK Platform-Tools. Add the folder containing `adb.exe` to PATH if necessary.
-2. Enable developer mode on the headset. Connect a USB data cable and allow debugging in the headset.
-3. On the PC, run **Connecter-Quest.cmd**. It forwards the default port with `adb reverse tcp:8765 tcp:8765`.
-4. In Meta Quest Browser, open http://localhost:8765. Choose a target and select **VR mode**. Your forward direction uses the selected azimuth. Look up or down according to the altitude shown on the page. The sky preserves angular sizes. Exit the immersive session through the headset menu to change targets.
+For the public atlas, open its address in Meta Quest Browser. Choose a target. Choose **VR mode**.
+
+To use the photos on your PC, connect the headset by USB.
+
+1. Start the atlas on your PC.
+2. Install Android SDK Platform-Tools on your PC.
+3. If the PC cannot find `adb.exe`, add its folder to PATH.
+4. Enable developer mode on the headset.
+5. Connect a USB data cable.
+6. Allow debugging when the headset asks.
+7. On the PC, run **Connecter-Quest.cmd**.
+8. In Meta Quest Browser, open http://localhost:8765.
+9. Choose a target.
+10. Choose **VR mode**.
+
+The connection script forwards port 8765 with `adb reverse tcp:8765 tcp:8765`. Your forward direction follows the selected azimuth (direction along the horizon). Look up or down to the altitude shown on the page. The sky keeps its angular scale. To choose a different target, exit the immersive view through the headset menu.
 
 [Meta USB connection guide](https://developers.meta.com/vr/documentation/web/browser-remote-debugging/)
 

@@ -2,6 +2,8 @@
 
 [English](architecture.en.md)
 
+Comment une photo trouve-t-elle sa place sur la carte ? Le programme lit ses coordonnées. Ces nombres donnent son adresse dans le ciel. Le navigateur utilise cette adresse pour dessiner la photo. Le tableau indique quel dossier sert à chaque étape.
+
 | Emplacement | Responsabilité |
 | --- | --- |
 | `atlas.py` | Point d’entrée compatible avec les lanceurs existants |

@@ -2,6 +2,8 @@
 
 [Français](architecture.md)
 
+How does a photo land on the map? The program reads the photo’s sky coordinates. Think of these numbers as its address in the sky. The browser uses that address to draw it. The table shows where each part of this work happens.
+
 | Location | Purpose |
 | --- | --- |
 | `atlas.py` | Entry point for existing launchers |

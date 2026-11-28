@@ -2,6 +2,8 @@
 
 [Français](README.md)
 
+Want to try the telescope photos? Choose **Handbook** at the top of the atlas. Start with the activity about Polaris. [Read the handbook for beginners](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html)
+
 [![Verification checks](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
 Rebuild the part of the sky you photographed with a Seestar S50. The atlas uses each image’s sky coordinates, scale and orientation. Explore on a screen or in a VR headset.

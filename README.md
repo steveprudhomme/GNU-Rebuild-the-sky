@@ -2,6 +2,8 @@
 
 [English](README.en.md)
 
+Pour découvrir les photos du télescope, choisissez **Manuel** en haut de l’atlas. Commencez par l’activité sur Polaris. [Lire le manuel pour débuter](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html)
+
 [![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
 GNU Rebuild The Sky replace vos photos du ciel profond sur une voûte 3D en respectant le champ et l’orientation de chaque prise du Seestar S50. Explore the sky on screen or in a Meta Quest headset, find your way with Polaris and the Messier catalogue, and adjust photo opacity to see how your observations overlap against the detailed sky background.

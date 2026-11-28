@@ -11,7 +11,7 @@ Quel problème rencontrez-vous pendant l’importation ou l’exploration ?
 
 ## Proposition
 
-Décrire le comportement souhaité, les alternatives et un exemple permettant de le vérifier.
+Que voulez-vous faire ? Avez-vous essayé une autre méthode ? Donnez un exemple du résultat attendu.
 
 ## Astronomy use case
 
@@ -19,4 +19,4 @@ What problem arises when you import or explore the sky?
 
 ## Proposed change
 
-Describe the desired behaviour, alternatives and a verifiable example.
+What do you want to do? Which other method did you try? Give one example of the result you expect.

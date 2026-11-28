@@ -2,6 +2,8 @@
 
 [Français](CODE_OF_CONDUCT.md)
 
+Everyone should feel welcome here. If someone insults you or shares your private information, you can ask for help. The steps below explain how to contact the team privately.
+
 The project adopts the [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). The following procedures apply to reports about this project.
 
 Observers, reporters and code contributors deserve a respectful environment regardless of their experience, identity or equipment. Explain technical decisions, welcome disagreement and credit contributions.

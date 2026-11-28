@@ -2,6 +2,8 @@
 
 [English](utilisation.en.md)
 
+Vous découvrez l’atlas ? Commencez par le manuel. Revenez ici pour importer vos photos, brancher un casque par câble USB ou comprendre comment le logiciel place les images. [Lire le manuel pour débuter](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html)
+
 ## Importer ses observations
 
 1. Installez Python 3.11 ou plus récent sur le PC.
@@ -20,12 +22,24 @@ Le curseur **Opacité des photos S50**, sous la liste, règle toutes les prises 
 
 L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % et désactiver les photographies HD DSS2 pour retrouver les zones non photographiées en noir.
 
-## Meta Quest
+## Explorer avec un Meta Quest
 
-1. Démarrer l’application sur le PC. Installer les Android SDK Platform-Tools et ajouter le dossier contenant adb.exe au PATH si nécessaire.
-2. Activer le mode développeur du Quest, brancher un câble USB de données et autoriser le débogage dans le casque.
-3. Exécuter **Connecter-Quest.cmd** sur le PC. Il transfère le port 8765 avec `adb reverse tcp:8765 tcp:8765`.
-4. Ouvrir http://localhost:8765 dans **Meta Quest Browser**, sélectionner la cible et toucher **Mode VR**. La direction avant reprend l’azimut sélectionné. Lever ou baisser la tête selon l’altitude affichée sur la page. La voûte conserve les tailles angulaires réelles. Quitter la session immersive par le menu du casque pour changer de cible.
+Pour l’atlas public, ouvrez son adresse dans le navigateur du casque. Choisissez une cible. Choisissez **Mode VR**.
+
+Pour utiliser les photos sur votre PC, reliez le casque par câble USB.
+
+1. Démarrez l’atlas sur votre PC.
+2. Installez Android SDK Platform-Tools sur le PC.
+3. Si le PC ne trouve pas `adb.exe`, ajoutez son dossier au PATH.
+4. Activez le mode développeur du casque.
+5. Branchez un câble USB de données.
+6. Autorisez le débogage quand le casque le demande.
+7. Sur le PC, lancez **Connecter-Quest.cmd**.
+8. Dans le navigateur du casque, ouvrez http://localhost:8765.
+9. Choisissez une cible.
+10. Choisissez **Mode VR**.
+
+Le script relie le port 8765 avec `adb reverse tcp:8765 tcp:8765`. Devant vous se trouve l’azimut choisi (la direction le long de l’horizon). Levez ou baissez la tête selon la hauteur indiquée. La voûte garde les tailles angulaires. Pour changer de cible, quittez la vue immersive par le menu du casque.
 
 [Aide officielle Meta sur la connexion USB](https://developers.meta.com/vr/documentation/web/browser-remote-debugging/)
 

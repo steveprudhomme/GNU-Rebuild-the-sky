@@ -2,6 +2,16 @@
 
 [Français](README.md)
 
+## Write for early secondary school
+
+Use WCAG 2.2 Level AA as the accessibility target. Also use criterion 3.1.5 (Level AAA) for reading level. Apply this to guides, release notes, contribution forms and help inside the atlas.
+
+Start with what the reader wants to do. Show one action per step. Name the result the reader can check. For a technical section, give an everyday explanation before the details. Keep original licence and reference texts intact and explain their purpose in project guides.
+
+For web pages, set the language, use headings in order and describe meaningful images. Give links names that make sense on their own. Test keyboard focus, text contrast and reading on a narrow screen. Ask a beginning reader to follow a task and explain the result in their own words.
+
+[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Reading level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html)
+
 Use these rules for the interface, guides, error messages and release notes.
 
 1. Start with the reader’s task and expected result. Number procedural steps. Give one action per step.
@@ -27,3 +37,22 @@ After cloning, run `powershell -File docs/redaction/Telecharger_ressources.ps1` 
 2. For an image, describe the information a reader needs to complete the step. Give each link a meaningful name.
 3. Run `python scripts/check.py` from the project root. It checks local links, language pairs, release numbers and the reference inventory offline.
 4. Record any step that requires a physical headset in the pull request and state whether you tested it.
+
+## Use controlled terms in all project documentation
+
+Apply these rules to the handbook, both READMEs, technical guides, release notes, project policies, GitHub forms and on-screen help. Use ASD-STE100 Issue 9 as a writing reference for English. Use the French technical writing kit for French.
+
+Use one verb for one action. Use **open** for a menu and **choose** for an item in that menu. Start an instruction with a verb. If an action has a condition, give the condition first. Aim for at most 20 words in a procedure sentence and 25 in a description. Keep a command or interface label exactly as it appears on screen.
+
+| Term in this project | Meaning |
+| --- | --- |
+| Target | The star or other sky object you want to see. |
+| Photo | An image from the telescope. |
+| Reference sky | The map behind the photos. |
+| Field of view | The area of sky visible on the screen. |
+| Opacity | How much of the background a photo hides. |
+| WCS | The numbers that connect a point in a photo to a position in the sky. |
+
+Example instruction: “Under **Catalogue**, choose **My observations**.” Review technical terms against the project glossary. A sentence-length check alone cannot determine compliance with the STE dictionary or all WCAG criteria.
+
+[ASD-STE100, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)

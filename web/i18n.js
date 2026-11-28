@@ -1,4 +1,5 @@
 const english = new Map([
+  ["Manuel","Handbook"],
   ["Dans le navigateur Meta Quest, ouvrez cette page et choisissez Mode VR.","Open this page in Meta Quest Browser and select VR mode."],
   ["Calques","Layers"],
   ["Calques célestes","Sky layers"],
@@ -100,6 +101,7 @@ export function t(value) {
 }
 
 document.documentElement.lang = language === "en" ? "en-CA" : "fr-CA";
+document.getElementById("manual-link").href = "manual/" + language + ".html";
 picker.value = language;
 picker.addEventListener("change", () => {
   localStorage.setItem(languageKey, picker.value);

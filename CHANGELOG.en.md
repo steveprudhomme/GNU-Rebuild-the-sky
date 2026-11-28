@@ -2,9 +2,13 @@
 
 [Français](CHANGELOG.md)
 
+Look for your version number below. The newest changes come first. Unreleased changes will appear in a future version.
+
 ## Unreleased
 
 ### Added
+
+- A beginner’s handbook opens from the atlas. Technical guides now introduce the main idea in everyday language.
 
 - Online sky demo with all 136 Seestar images across 92 targets, linked from both READMEs.
 

@@ -2,6 +2,8 @@
 
 [Français](MAINTAINERS.md)
 
+A maintainer looks after the project. When someone proposes a change, a maintainer checks it and decides whether to include it.
+
 Steve Prud’Homme is the original author and lead maintainer. He reviews technical changes, moderates discussions and publishes releases. [GitHub profile](https://github.com/steveprudhomme)
 
 Regular contributors can request a role in a governance issue. Describe the scope (documentation, astrometry, interface or general maintenance) and give examples of reviews. The maintainer records the decision and grants access for that role. Decisions consider contribution quality, review experience and respect for other participants.

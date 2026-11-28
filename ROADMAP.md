@@ -2,6 +2,8 @@
 
 [English](ROADMAP.en.md)
 
+Cette page présente les améliorations prévues. Chaque ligne indique un objectif et une façon de vérifier le résultat.
+
 | Horizon | Résultat recherché | Vérification |
 | --- | --- | --- |
 | Prochaine itération | Valider le parcours WebXR sur casque physique | Entrée et sortie VR, pointage d’une prise superposée et orientation de l’horizon |

@@ -11,7 +11,7 @@ Version du logiciel, système, navigateur, modèle de casque si applicable.
 
 ## Reproduction
 
-Préciser les étapes, la cible et le format du fichier. Joindre de préférence une donnée synthétique.
+Quelle cible avez-vous choisie ? Quel fichier avez-vous ouvert ? Numérotez les étapes. Si possible, joignez un fichier d’essai créé pour montrer le problème.
 
 ## Résultat attendu et résultat observé
 
@@ -19,7 +19,7 @@ Indiquer les messages du rapport d’importation ou de la console en retirant le
 
 ## Environment and steps to reproduce
 
-Give the version, OS, browser and headset model. List the steps, target and file format. Use synthetic data when possible.
+Name your operating system, software version, browser and headset. Which target did you choose? Which file did you open? Number the steps. If possible, attach a test file that shows the problem.
 
 ## Expected and observed results
 

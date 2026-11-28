@@ -2,6 +2,8 @@
 
 [English](donnees-tierces.en.md)
 
+Steve a pris les photos au télescope. D’autres équipes ont créé la carte qui apparaît derrière elles. Le tableau indique qui citer lorsque vous utilisez leur travail.
+
 | Ressource | Provenance et usage |
 | --- | --- |
 | Panorama local, aperçu et tuiles JPEG de `web/stars` | Panorama d’Axel Mellinger, Université de Potsdam, distribué avec Stellarium. Adapté en niveaux de gris et découpé en tuiles. Stellarium indique une autorisation de modification et de redistribution avec attribution de l’image originale. |

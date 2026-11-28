@@ -2,6 +2,16 @@
 
 [English](README.en.md)
 
+## Écrire pour le début du secondaire
+
+Visez le niveau AA des WCAG 2.2 pour l’accessibilité. Appliquez aussi le critère 3.1.5 (niveau AAA) au niveau de lecture. Cette règle couvre les guides, les notes de version, les formulaires de contribution et l’aide dans l’atlas.
+
+Commencez par ce que la personne veut faire. Donnez une action par étape. Indiquez le résultat à vérifier. Avant un passage technique, expliquez l’idée avec des mots courants. Conservez le texte original des licences et des références. Expliquez leur rôle dans les guides du projet.
+
+Pour les pages Web, indiquez la langue et classez les titres dans l’ordre. Décrivez les images utiles. Donnez aux liens des noms compréhensibles sans le texte voisin. Vérifiez le clavier, le contraste et la lecture sur un écran étroit. Demandez à un lecteur débutant de suivre une activité et de décrire son résultat avec ses mots.
+
+[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Niveau de lecture](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html)
+
 Appliquez ces règles à l’interface, aux guides, aux messages d’erreur et aux notes de version.
 
 1. Commencez par la tâche du lecteur. Donnez le résultat attendu. Dans une procédure, numérotez les étapes et donnez une action par étape.
@@ -29,3 +39,22 @@ Après un clonage, exécutez `powershell -File docs/redaction/Telecharger_ressou
 2. Pour chaque illustration, décrivez l’information nécessaire pour réaliser l’étape. Donnez à chaque lien un nom explicite.
 3. Depuis la racine du projet, lancez `python scripts/check.py`. La commande vérifie hors ligne les liens locaux, les traductions associées, les versions et l’inventaire.
 4. Dans la demande de fusion, indiquez les étapes qui exigent un casque et précisez celles que vous avez testées.
+
+## Employer des termes stables dans toute la documentation
+
+Appliquez ces règles au manuel, aux deux README, aux guides techniques, aux notes de version et aux règles du projet. Appliquez-les aussi aux formulaires GitHub et à l’aide dans l’application. Pour l’anglais, utilisez l’ASD-STE100, édition 9, comme référence de rédaction. Pour le français, utilisez le kit de français technique.
+
+Choisissez un verbe pour chaque action. Utilisez **ouvrir** pour un menu et **choisir** pour une option de ce menu. Commencez une instruction par un verbe. Si une condition détermine l’action, indiquez cette condition en premier. Visez 20 mots au maximum par phrase de procédure et 25 par phrase explicative. Reprenez les commandes et les libellés tels qu’ils apparaissent à l’écran.
+
+| Terme du projet | Sens |
+| --- | --- |
+| Cible | Étoile ou autre objet que l’on veut observer. |
+| Photo | Image prise par le télescope. |
+| Fond de référence | Carte du ciel derrière les photos. |
+| Champ de vision | Partie du ciel visible à l’écran. |
+| Opacité | Mesure dans laquelle une photo cache le fond. |
+| WCS | Nombres qui relient un point d’une photo à une position dans le ciel. |
+
+Exemple de consigne : « Dans **Catalogue**, choisis **Mes observations**. » Vérifiez les termes techniques avec le vocabulaire du projet. La longueur des phrases ne suffit pas à vérifier le dictionnaire STE ou tous les critères WCAG.
+
+[ASD-STE100, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)

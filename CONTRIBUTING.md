@@ -2,6 +2,8 @@
 
 [English](CONTRIBUTING.en.md)
 
+Vous pouvez aider en signalant une étape difficile du manuel. Un ticket décrit un problème ou une idée. Un commit enregistre des changements. Une demande de fusion invite l’équipe à les vérifier.
+
 Pour commencer, reproduisez un bogue, précisez une instruction d’installation ou ajoutez un test avec un FITS synthétique. Les tickets portant l’étiquette `good first issue` sont destinés aux premières contributions. Discutez d’abord dans un ticket des changements de format d’index, de projection ou d’interface publique.
 
 ## Faire une première contribution
@@ -26,7 +28,7 @@ La commande vérifie le Python, la syntaxe JavaScript, les tests et la cohérenc
 
 ## Proposer une modification
 
-Faites des commits atomiques. Chaque contributeur signe ses propres commits avec `git commit -s` après avoir lu le [Developer Certificate of Origin 1.1](https://developercertificate.org/). La mention Signed-off-by atteste votre droit de soumettre la contribution. Décrivez le résultat, les tests et les limites dans la pull request. Avant fusion, la personne responsable examine le changement et la CI doit réussir.
+Enregistrez chaque changement dans un commit distinct. Chaque contributeur signe ses propres commits avec `git commit -s` après avoir lu le [Developer Certificate of Origin 1.1](https://developercertificate.org/). La mention Signed-off-by atteste votre droit de soumettre la contribution. Décrivez le résultat, les tests et les limites dans la pull request. Avant la fusion, le responsable vérifie le changement. Les tests automatiques doivent réussir.
 
 ## Versions
 

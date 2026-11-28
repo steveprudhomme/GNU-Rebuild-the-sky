@@ -2,6 +2,8 @@
 
 [Français](ROADMAP.md)
 
+This page shows what the team wants to improve. Each row describes one goal and a way to check it.
+
 | Time frame | Goal | Verification |
 | --- | --- | --- |
 | Next iteration | Validate WebXR on a physical headset | Enter and exit VR, select overlapping exposures and check horizon orientation |

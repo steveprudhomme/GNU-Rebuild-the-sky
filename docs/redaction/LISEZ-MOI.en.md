@@ -2,6 +2,8 @@
 
 [Français](LISEZ-MOI.md)
 
+Use this kit to find writing guides. Each shortcut opens a publisher’s page. The inventory lists the files. Keep the downloaded documents together so you can read them offline.
+
 Kit edition of 17 November 2026.
 
 The original ZIP contains a Windows PowerShell downloader, CSV and JSON inventories, and an Internet shortcut for each source. Its four folders cover WCAG 2.2 and reading level, Canada’s plain language standard (HTML and Word), Québec language education (elementary and secondary, including the 2027–2028 programmes) and the independent Simple French project.
