@@ -32,6 +32,22 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.2.0",translate("Année")+" · 2026"]);
+$("licenses").onclick=()=>{
+  dialog(translate("Licences"),[
+    translate("Logiciel original : GPL-3.0-only."),
+    translate("Photographies du Seestar : Steve Prud’Homme conserve ses droits."),
+    translate("Panorama : Axel Mellinger, distribué avec Stellarium. Étoiles : Hipparcos–Gaia et Stellarium."),
+    translate("Cartes DSS2 : STScI/NASA, traitement CDS, diffusion ESA.")
+  ]);
+  const repository="https://github.com/steveprudhomme/GNU-Rebuild-the-sky/blob/main/";
+  const english=document.documentElement.lang.startsWith("en");
+  for(const [text,file] of [["Lire la licence du logiciel","LICENSE.md"],["Sources et conditions des données","docs/donnees-tierces"+(english?".en":"")+".md"]]){
+    const link=document.createElement("a");
+    link.href=repository+file;link.textContent=translate(text);
+    $("dialogBody").append(link);
+  }
+};
 function shader(type,source){
   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));

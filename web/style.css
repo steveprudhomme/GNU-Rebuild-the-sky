@@ -20,3 +20,5 @@
 #manual-link{color:#a5dfd4;font:600 14px/1.4 system-ui,sans-serif;padding:4px;text-decoration:underline;text-underline-offset:.2em}#manual-link:focus-visible{outline:3px solid white;outline-offset:2px}
 
 .catalog-options{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 10px;border:1px solid var(--line)}.catalog-options input{width:auto;margin:0}.catalog-options label{font-size:13px}
+
+#help{inset:58px 12px auto auto;background:#172229;color:#edf4f5;border:1px solid #476764;border-radius:8px;padding:12px}#help>*{display:block;margin:6px}#dialogBody a{display:block;color:#a5dfd4;margin:8px 0}

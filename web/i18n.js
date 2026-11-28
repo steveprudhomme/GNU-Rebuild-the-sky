@@ -1,4 +1,11 @@
 const english = new Map([
+  ["Aide","Help"], ["À propos","About"],
+  ["Auteur","Author"], ["Année","Year"],
+  ["Logiciel original : GPL-3.0-only.","Original software: GPL-3.0-only."],
+  ["Photographies du Seestar : Steve Prud’Homme conserve ses droits.","Seestar photos: Steve Prud’Homme retains the rights."],
+  ["Panorama : Axel Mellinger, distribué avec Stellarium. Étoiles : Hipparcos–Gaia et Stellarium.","Panorama: Axel Mellinger, distributed with Stellarium. Stars: Hipparcos–Gaia and Stellarium."],
+  ["Cartes DSS2 : STScI/NASA, traitement CDS, diffusion ESA.","DSS2 maps: STScI/NASA, processed by CDS and served by ESA."],
+  ["Lire la licence du logiciel","Read the software licence"], ["Sources et conditions des données","Data sources and terms"],
   ["Afficher la suite","Show more"], ["Catalogue indisponible","Catalogue unavailable"], ["objets","objects"], ["Objet du catalogue","Catalogue object"],
   [" au total · "," total · "], [" par pose"," per exposure"],
   ["Manuel","Handbook"],
