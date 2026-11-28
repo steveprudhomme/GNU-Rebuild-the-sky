@@ -110,10 +110,6 @@ function initLayers(grid){
   im.onerror=()=>{$("notice").textContent=translate("Le fond de référence est indisponible.");};
   im.src="stars/panorama.jpg";
   for(const id of ["meridians","parallels"]){
-    const control=$(id), toggle=$("toggle-"+id);
-    toggle.onclick=()=>control.click();
-    control.onchange=()=>toggle.setAttribute("aria-pressed",String(control.checked));
-    control.onchange();
     const pts=[];
     function segment(a,b){pts.push(...a,0,0,...b,0,0);}
     if(id==="meridians"){
@@ -379,7 +375,7 @@ canvas.onkeydown=e=>{
   if(e.key==='+')zoom(state.fov/1.4);if(e.key==='-')zoom(state.fov*1.4);
 };
 $("center").onclick=center;$("plus").onclick=()=>zoom(state.fov/1.5);$("minus").onclick=()=>zoom(state.fov*1.5);
-$("horizon").onclick=()=>{state.horizon=!state.horizon;$("horizon").setAttribute("aria-pressed",state.horizon);};
+$("horizon").onchange=()=>{state.horizon=$("horizon").checked;};
 $("search").oninput=list;
 $("vr").onclick=async()=>{
   let session;
