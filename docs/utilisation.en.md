@@ -4,7 +4,12 @@
 
 ## Import observations
 
-Install Python 3.11 or later. Double-click **Lancer.cmd**. The launcher installs missing dependencies, scans `E:\MyWorks` and opens the atlas at http://localhost:8765. Keep the server open. After adding photos, run the launcher again and refresh the page. To use another drive and receive English console messages, run `Lancer.cmd --source "F:\MyWorks" --lang en`.
+1. Install Python 3.11 or later on the PC.
+2. Double-click **Lancer.cmd**. It installs missing dependencies and scans `E:\MyWorks`.
+3. When the atlas opens at http://localhost:8765, choose a target under **My observations**. Keep the server window open.
+4. After adding photos, run the launcher again and refresh the page.
+
+For a different drive and English console messages, run `Lancer.cmd --source "F:\MyWorks" --lang en`.
 
 Select **English** or **Français** in the header. This reloads the atlas and saves the language for this browser.
 

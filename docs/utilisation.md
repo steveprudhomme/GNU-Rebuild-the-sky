@@ -1,14 +1,22 @@
 # Guide d’utilisation
 
-Choisissez **Français** ou **English** dans l’en-tête. Le changement recharge la page. Le navigateur mémorise votre choix. Pour les messages de la console en anglais, ajoutez l’option `--lang en`.
-
 [English](utilisation.en.md)
 
-Double-cliquer sur **Lancer.cmd**. Le premier démarrage utilise Python 3.11 ou plus récent et installe les dépendances manquantes. Le lanceur indexe E:\MyWorks et ouvre http://localhost:8765 sur le PC. Garder le serveur ouvert pendant la visite. Relancer après l’ajout de photos, puis actualiser la page. Pour un autre disque, lancer par exemple `Lancer.cmd --source "F:\MyWorks"`.
+## Importer ses observations
+
+1. Installez Python 3.11 ou plus récent sur le PC.
+2. Double-cliquez sur **Lancer.cmd**. Le lanceur installe les dépendances manquantes et parcourt `E:\MyWorks`.
+3. Lorsque l’atlas s’ouvre à http://localhost:8765, choisissez une cible sous **Mes observations**. Gardez la fenêtre du serveur ouverte.
+4. Après un ajout de photos, relancez le programme et actualisez la page.
+
+Pour utiliser un autre disque, exécutez `Lancer.cmd --source "F:\MyWorks"`. Pour les messages de console en anglais, ajoutez `--lang en`.
+Choisissez **Français** ou **English** dans l’en-tête. Le changement recharge la page. Le navigateur mémorise votre choix.
 
 ## Explorer
 
 Sélectionner une cible pour cadrer ses photos. Glisser pour tourner la voûte et utiliser la molette ou les boutons + et − pour changer le champ angulaire. Les flèches fonctionnent lorsque la voûte a le focus. Recentrer ramène à la prise choisie. Pour une cible photographiée plusieurs fois, le menu de date et de durée permet de choisir la prise affichée au premier plan. Les autres champs apparaissent à leur propre position.
+
+Le curseur **Opacité des photos S50**, sous la liste, règle toutes les prises de 0 % (masquées) à 100 % (opaques). Cliquer ou toucher une photo sur la voûte la place au premier plan en conservant le cadrage. Dans une zone commune, des clics successifs font défiler les prises superposées. Glisser continue à faire tourner le ciel. En VR, viser la photo et utiliser la sélection de la manette.
 
 L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % et désactiver les photographies HD DSS2 pour retrouver les zones non photographiées en noir.
 
@@ -23,9 +31,9 @@ L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O
 
 ## Importation et géométrie
 
-Le scanner associe chaque JPEG final au FITS du même nom. Les dossiers de sous-poses, vignettes, galeries exportées et vidéos sont écartés. L’identité de la cible est recherchée dans le champ OBJECT et le nom de l’empilement. Le catalogue embarqué reprend les types des tables Messier, NGC, IC, Caldwell et des listes stellaires présentes dans MyWorks. Il admet aussi les identifiants LDN, Sh2, HD, HIP et SAO. Les étoiles, systèmes multiples et astérismes sont admis. Une cible inconnue est écartée. La sélection porte sur la cible déclarée de la prise.
+Le logiciel associe chaque image JPEG finale au fichier astronomique FITS du même nom. Les dossiers de sous-poses, vignettes, galeries exportées et vidéos sont écartés. L’identité de la cible est recherchée dans le champ OBJECT et le nom de l’empilement. Le catalogue embarqué reprend les types des tables Messier, NGC, IC, Caldwell et des listes stellaires présentes dans MyWorks. Il admet aussi les identifiants LDN, Sh2, HD, HIP et SAO. Les étoiles, systèmes multiples et astérismes sont admis. Une cible inconnue est écartée. La sélection porte sur la cible déclarée de la prise.
 
-Les coordonnées célestes proviennent du WCS du FITS, d’un fichier de même nom avec extension .wcs ou d’une solution de la galerie locale dans site/data/solved. La projection utilise Astropy et un maillage de 6 × 6 cellules par photo pour représenter l’orientation, l’échelle et les distorsions SIP. La correspondance entre lignes JPEG et lignes FITS suit celle mesurée sur les fichiers Seestar de ce répertoire. Un FITS final sans JPEG reçoit un rendu de visualisation. Une prise sans solution apparaît au rapport d’importation.
+Le système de coordonnées WCS relie chaque pixel à une position dans le ciel. Le logiciel cherche cette solution dans le FITS, puis dans un fichier `.wcs` associé ou dans `site/data/solved`. La projection utilise Astropy et un maillage de 6 × 6 cellules par photo pour représenter l’orientation, l’échelle et les distorsions SIP. La correspondance entre lignes JPEG et lignes FITS suit celle mesurée sur les fichiers Seestar de ce répertoire. Un FITS final sans JPEG reçoit un rendu de visualisation. Une prise sans solution apparaît au rapport d’importation.
 
 Le dossier solutions contient le recalage d’une prise de NGC 6888, identifié par l’empreinte SHA-256 du JPEG. Son champ a été recalé sur les étoiles d’une autre prise résolue de la même session. Sur 185 étoiles de contrôle indépendantes de l’ajustement final, l’écart médian est de 0,51 pixel et le 95e centile de 0,94 pixel ou moins. Cette mesure caractérise l’accord relatif des deux prises.
 
@@ -52,6 +60,3 @@ Dans **Calques**, **Photographies HD DSS2 en ligne** active les images du Digiti
 Pour une utilisation entièrement hors ligne, décocher cette option. Le panorama local et les étoiles s’affichent aussi pendant le téléchargement ou lorsque le serveur DSS2 est indisponible. Le navigateur ne transmet au serveur de tuiles que les requêtes pour les secteurs consultés.
 
 [Propriétés, crédits et origine des plaques DSS2](https://cdn.skies.esac.esa.int/DSSColor/properties) · [Standard HiPS de l’IVOA](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)
-
-
-Le curseur **Opacité des photos S50**, sous la liste, règle toutes les prises de 0 % (masquées) à 100 % (opaques). Cliquer ou toucher une photo sur la voûte la place au premier plan en conservant le cadrage. Dans une zone commune, des clics successifs font défiler les prises superposées. Glisser continue à faire tourner le ciel. En VR, viser la photo et utiliser la sélection de la manette.

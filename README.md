@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-The-Sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-The-Sky/actions/workflows/ci.yml)
+[![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
 Reconstituez la portion du ciel photographiée avec votre Seestar S50. L’atlas projette les prises finales selon leurs coordonnées astrométriques et permet de comparer les champs qui se chevauchent sur écran ou en réalité virtuelle.
 
@@ -30,3 +30,7 @@ Ouvrez http://localhost:8765. Choisissez Français ou English dans l’en-tête,
 ## Licence
 
 Le code original est distribué sous **GPL-3.0-only**. Le fichier VERSION contient la version courante. Les données astronomiques et images de référence sont attribuées séparément. Les photographies importées appartiennent à leurs titulaires. [Présentation française de la licence](LICENSE.fr.md) · [Licence intégrale](LICENSE.md) · [Crédits et données tierces](docs/donnees-tierces.md)
+
+## Aide et signalements
+
+Pour une question sur l’importation ou l’atlas, ouvrez un [ticket du projet](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues). Indiquez la version du logiciel et le nom de la commande ou le message d’importation. Pour un signalement confidentiel, suivez la [procédure de sécurité](SECURITY.md).

@@ -20,3 +20,10 @@ Use these rules for the interface, guides, error messages and release notes.
 All 14 source files for this edition were recovered from a previously downloaded local copy. [SHA256SUMS](SHA256SUMS) lists their fingerprints. The [inventory](inventaire.csv) gives publisher URLs. Each publication retains its original language and distribution terms. Local publication copies are excluded from Git.
 
 After cloning, run `powershell -File docs/redaction/Telecharger_ressources.ps1` from the project root. If a download fails, open its shortcut. See the [kit guide](LISEZ-MOI.en.md) for the formats and sources outside the kit.
+
+## Review a translation
+
+1. Follow the procedure from a fresh copy. Compare the control names, paths, units and expected results in both guides.
+2. For an image, describe the information a reader needs to complete the step. Give each link a meaningful name.
+3. Run `python scripts/check.py` from the project root. It checks local links, language pairs, release numbers and the reference inventory offline.
+4. Record any step that requires a physical headset in the pull request and state whether you tested it.

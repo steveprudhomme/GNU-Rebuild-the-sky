@@ -4,7 +4,9 @@
 
 ## Unreleased
 
-Record user-facing changes under Added, Changed, Deprecated, Removed, Fixed or Security.
+### Changed
+
+- Clarified contribution roles, reporting channels and the steps for importing a first observation. Offline checks now cover links, guide translations, release histories and the resource inventory.
 
 ## 0.2.0 — 2026-11-28
 

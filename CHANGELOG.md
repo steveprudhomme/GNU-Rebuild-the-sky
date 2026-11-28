@@ -4,7 +4,9 @@
 
 ## À venir
 
-Consigner ici les changements destinés aux utilisateurs sous Ajouté, Modifié, Obsolète, Retiré, Corrigé ou Sécurité.
+### Modifié
+
+- Clarification des rôles de contribution, des canaux de signalement et de la première importation. Les vérifications hors ligne couvrent les liens, les guides bilingues, les versions et l’inventaire des ressources.
 
 ## 0.2.0 — 2026-11-28
 

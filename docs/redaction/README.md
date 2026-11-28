@@ -22,3 +22,10 @@ Appliquez ces règles à l’interface, aux guides, aux messages d’erreur et a
 Les 14 fichiers sources de cette édition ont été récupérés dans une copie locale du kit déjà téléchargée. Le fichier [SHA256SUMS](SHA256SUMS) contient leurs empreintes. L’[inventaire](inventaire.csv) fournit les adresses des éditeurs. Les publications restent dans leur langue d’origine. Leur distribution relève des conditions de chaque éditeur. Les copies locales sont exclues de Git.
 
 Après un clonage, exécutez `powershell -File docs/redaction/Telecharger_ressources.ps1` depuis la racine. En cas d’échec, utilisez le raccourci du document. Le [guide du kit](LISEZ-MOI.md) décrit les formats et les sources hors périmètre.
+
+## Réviser une traduction
+
+1. Suivez la procédure depuis une nouvelle copie. Comparez les commandes, les chemins, les unités et les résultats attendus dans les deux guides.
+2. Pour chaque illustration, décrivez l’information nécessaire pour réaliser l’étape. Donnez à chaque lien un nom explicite.
+3. Depuis la racine du projet, lancez `python scripts/check.py`. La commande vérifie hors ligne les liens locaux, les traductions associées, les versions et l’inventaire.
+4. Dans la demande de fusion, indiquez les étapes qui exigent un casque et précisez celles que vous avez testées.

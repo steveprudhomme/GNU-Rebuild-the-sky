@@ -2,6 +2,8 @@
 
 [Français](README.md)
 
+[![Verification checks](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
+
 Rebuild the part of the sky you photographed with a Seestar S50. The atlas uses each image’s sky coordinates, scale and orientation. Explore on a screen or in a VR headset.
 
 ## Start on Windows
@@ -24,3 +26,7 @@ Open http://localhost:8765. Select **English** in the header. The browser rememb
 - [Code of conduct](CODE_OF_CONDUCT.en.md) and [security reports](SECURITY.en.md)
 
 The original code uses GPL-3.0-only. Imported photographs belong to their rights holders. The VERSION file gives the current release number. [Full licence](LICENSE.md)
+
+## Help and feedback
+
+For questions about importing images or using the atlas, open a [project issue](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues). Include the software version and the name of the control or import message. For confidential reports, follow the [security policy](SECURITY.en.md).

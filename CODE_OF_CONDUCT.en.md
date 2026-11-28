@@ -2,6 +2,8 @@
 
 [Français](CODE_OF_CONDUCT.md)
 
+The project adopts the [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). The following procedures apply to reports about this project.
+
 Observers, reporters and code contributors deserve a respectful environment regardless of their experience, identity or equipment. Explain technical decisions, welcome disagreement and credit contributions.
 
 Harassment, insults, threats and disclosure of private information violate this code. It covers issues, reviews and interactions where someone represents the project.

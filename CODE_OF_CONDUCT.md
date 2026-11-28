@@ -2,6 +2,8 @@
 
 [English](CODE_OF_CONDUCT.en.md)
 
+Le projet adopte le [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). Les procédures ci-dessous s’appliquent aux signalements concernant le projet.
+
 Les personnes qui observent, signalent un problème ou contribuent au code doivent pouvoir participer dans un climat respectueux, quels que soient leur expérience, leur identité ou leur équipement. Expliquer les choix techniques, accepter la contradiction et créditer les contributions.
 
 Le harcèlement, les insultes, les menaces et la publication d’informations privées constituent des manquements. Cette règle couvre les tickets, les revues et les échanges où une personne représente le projet.

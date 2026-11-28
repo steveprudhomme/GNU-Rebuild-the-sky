@@ -3,6 +3,26 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  signoff:
+    name: Attestation des contributions / DCO sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vérifier les nouveaux commits / Check incoming commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for commit in $(git rev-list "$BASE_SHA..$HEAD_SHA"); do
+            if ! git show -s --format='%(trailers:key=Signed-off-by,valueonly)' "$commit" | grep -Eq '^[^<>]+ <[^<>[:space:]]+@[^<>[:space:]]+>$'; then
+              echo "::error::Signed-off-by manquant / Missing Signed-off-by ($commit)"
+              exit 1
+            fi
+          done
   check:
     runs-on: ubuntu-latest
     strategy:
