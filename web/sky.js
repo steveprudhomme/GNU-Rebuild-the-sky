@@ -1,0 +1,630 @@
+const $ = id => document.getElementById(id);
+const canvas = $("sky"), rad = Math.PI/180;
+const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
+const state = {az:0,alt:0,fov:2.2,horizon:true,session:null,rows:[],current:null};
+const dot = (a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+function basis(rows) {
+  return new Float32Array([rows[0][0],rows[1][0],rows[2][0],0,rows[0][1],rows[1][1],rows[2][1],0,rows[0][2],rows[1][2],rows[2][2],0,0,0,0,1]);
+}
+function mul(a,b){
+  const out=new Float32Array(16);
+  for(let i=0;i<4;i++) for(let j=0;j<4;j++)
+    for(let k=0;k<4;k++) out[4*i+j]+=a[4*k+j]*b[4*i+k];
+  return out;
+}
+function localAxes(){
+  const days=Date.now()/86400000 - 10957.5;
+  const t=(280.46061837+360.98564736629*days-73.68)*rad, l=45.57*rad;
+  const c=Math.cos(t),s=Math.sin(t),cl=Math.cos(l),sl=Math.sin(l);
+  return [[-s,0,c],[cl*c,sl,cl*s],[sl*c,-cl,sl*s]];
+}
+function camera(az,alt){
+  const c=Math.cos(az),s=Math.sin(az),h=Math.cos(alt),v=Math.sin(alt);
+  return basis([[c,0,s],[-s*v,h,c*v],[-s*h,-v,c*h]]);
+}
+function perspective(aspect){
+  const f=1/Math.tan(state.fov*rad/2);
+  return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,-1.002,-1,0,0,-0.02002,0]);
+}
+function dialog(title,lines){
+  $("dialogTitle").textContent=title;
+  $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
+  $("dialog").showModal();
+}
+function shader(type,source){
+  const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  return sh;
+}
+let pg,pos,uv,mat,solid,elements,ring,indicesCount,photoAlpha;
+let opacity=1;
+function buffer(target,data){
+  const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,data,gl.STATIC_DRAW);return b;
+}
+function initGL(n){
+  pg=gl.createProgram();
+  gl.attachShader(pg,shader(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec2 t;uniform mat4 m;uniform mediump int mode;uniform float pointScale;varying vec2 v;void main(){v=t;gl_PointSize=mode==7?50.*pointScale:pointScale*clamp(5.8-.43*t.x,1.2,7.);gl_Position=m*vec4(p,1.);}'));
+  gl.attachShader(pg,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D photo;uniform mediump int mode;uniform float strength;uniform float photoAlpha;void main(){if(mode==8){float light=dot(texture2D(photo,v).rgb,vec3(.299,.587,.114));gl_FragColor=vec4((vec3(.025,.045,.065)+vec3(.63,.82,1.)*light)*strength,1.);}else if(mode==7){gl_FragColor=texture2D(photo,(v+gl_PointCoord)/vec2(16.,8.));}else if(mode==6){float dist=2.*length(gl_PointCoord-.5);float a=(1.-smoothstep(.1,1.,dist))*clamp(1.6-.11*v.x,.23,1.);gl_FragColor=vec4(vec3(.62,.79,.97)*strength,a);}else if(mode==0){gl_FragColor=vec4(texture2D(photo,v).rgb,photoAlpha);}else if(mode==2){float b=texture2D(photo,v).r;gl_FragColor=vec4((vec3(.025,.045,.065)+vec3(.54,.72,.91)*b)*strength,1.);}else if(mode==3){gl_FragColor=vec4(.24,.43,.55,1.);}else if(mode==4){gl_FragColor=vec4(.30,.68,.61,photoAlpha);}else if(mode==5){gl_FragColor=vec4(1.,.76,.33,1.);}else{gl_FragColor=vec4(.29,.49,.48,1.);}}'));
+  gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg));
+  gl.useProgram(pg);pos=gl.getAttribLocation(pg,'p');uv=gl.getAttribLocation(pg,'t');
+  mat=gl.getUniformLocation(pg,'m');solid=gl.getUniformLocation(pg,'mode');
+  gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(uv);
+  const ix=[];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=y*(n+1)+x;ix.push(i,i+1,i+n+1,i+1,i+n+2,i+n+1);
+  }
+  elements=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix));indicesCount=ix.length;
+  photoAlpha=gl.getUniformLocation(pg,"photoAlpha");
+  pointScale=gl.getUniformLocation(pg,'pointScale');
+  initLayers(n);prepareDiffuse();prepareStars();prepareMessier();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+  const line=[];
+  for(let i=0;i<720;i++){const angle=i*Math.PI/360;line.push(Math.sin(angle),0,Math.cos(angle),0,0);}
+  ring=buffer(gl.ARRAY_BUFFER,new Float32Array(line));
+  for(const r of state.rows){
+    const arr=[];
+    r.vertices.forEach((p,i)=>arr.push(...p,(i%(n+1))/n,Math.floor(i/(n+1))/n));
+    r.center=r.vertices[Math.floor(r.vertices.length/2)];
+    r.radius=Math.max(...r.vertices.map(p=>Math.hypot(...p.map((x,i)=>x-r.center[i]))));
+    r.mesh=buffer(gl.ARRAY_BUFFER,new Float32Array(arr));
+  }
+}
+
+const background={strength:.55}, grids=[];
+let outline,polarRing;
+function direction(ra,dec){
+  const d=dec*rad,a=ra*rad;
+  return [Math.cos(d)*Math.cos(a),Math.sin(d),Math.cos(d)*Math.sin(a)];
+}
+const polarRa=37.94614689, polarDec=89.26413805;
+function initLayers(grid){
+  state.grid=grid;
+  const edge=[];
+  for(let i=0;i<grid;i++)edge.push(i);
+  for(let i=0;i<grid;i++)edge.push(i*(grid+1)+grid);
+  for(let i=grid;i>0;i--)edge.push(grid*(grid+1)+i);
+  for(let i=grid;i>0;i--)edge.push(i*(grid+1));
+  outline=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(edge));
+  const verts=[],ix=[],nx=144,ny=72;
+  for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
+    verts.push(...direction(90-360*x/nx,90-180*y/ny),x/nx,y/ny);
+    if(x<nx && y<ny){
+      const i=y*(nx+1)+x;
+      ix.push(i,i+1,i+nx+1,i+1,i+nx+2,i+nx+1);
+    }
+  }
+  background.mesh=buffer(gl.ARRAY_BUFFER,new Float32Array(verts));
+  background.index=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix));background.count=ix.length;
+  background.uniform=gl.getUniformLocation(pg,'strength');
+  const im=new Image();
+  im.onload=()=>{
+    let source=im;
+    const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    if(im.width>max){source=document.createElement("canvas");source.width=max;source.height=max/2;source.getContext("2d").drawImage(im,0,0,max,max/2);}
+    background.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,background.texture);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  };
+  im.onerror=()=>{$("notice").textContent="Le fond de référence est indisponible.";};
+  im.src="stars/panorama.jpg";
+  for(const id of ["meridians","parallels"]){
+    const control=$(id), toggle=$("toggle-"+id);
+    toggle.onclick=()=>control.click();
+    control.onchange=()=>toggle.setAttribute("aria-pressed",String(control.checked));
+    control.onchange();
+    const pts=[];
+    function segment(a,b){pts.push(...a,0,0,...b,0,0);}
+    if(id==="meridians"){
+      for(let a=0;a<360;a+=15)for(let d=-90;d<90;d+=2)segment(direction(a,d),direction(a,d+2));
+    }else{
+      for(let d=-80;d<=80;d+=10)for(let a=0;a<360;a+=2)segment(direction(a,d),direction(a+2,d));
+    }
+    grids.push({control:$(id),mesh:buffer(gl.ARRAY_BUFFER,new Float32Array(pts)),count:pts.length/5});
+  }
+  const circle=[],p=direction(polarRa,polarDec),east=direction(polarRa+90,0),north=direction(polarRa,polarDec+90);
+  for(let i=0;i<64;i++){
+    const t=i*Math.PI/32, radius=.025*rad;
+    circle.push(...p.map((v,j)=>v*Math.cos(radius)+(east[j]*Math.cos(t)+north[j]*Math.sin(t))*Math.sin(radius)),0,0);
+  }
+  polarRing=buffer(gl.ARRAY_BUFFER,new Float32Array(circle));
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+}
+const diffuseTiles=[];
+function prepareDiffuse(){
+  const n=24,indices=[];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=y*(n+1)+x;indices.push(i,i+1,i+n+1,i+1,i+n+2,i+n+1);
+  }
+  background.patchIndices=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices));
+  background.patchCount=indices.length;
+  for(let y=0;y<2;y++)for(let x=0;x<4;x++){
+    const verts=[];
+    for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+      const u=i/n,v=j/n;
+      verts.push(...direction(90-(x+u)*90,90-(y+v)*90),u,v);
+    }
+    diffuseTiles.push({center:direction(45-x*90,45-y*90),radius:1.01,
+      mesh:buffer(gl.ARRAY_BUFFER,new Float32Array(verts)),file:"stars/diffuse-"+x+"-"+y+".jpg"});
+  }
+}
+function drawDiffuse(world){
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,background.patchIndices);
+  for(const tile of diffuseTiles){
+    if(!visible(tile,world))continue;
+    if(tile.texture){
+      bind(tile.mesh);gl.bindTexture(gl.TEXTURE_2D,tile.texture);
+      gl.drawElements(gl.TRIANGLES,background.patchCount,gl.UNSIGNED_SHORT,0);continue;
+    }
+    if(tile.loading||inFlight>=4||tile.retry>performance.now())continue;
+    tile.loading=true;inFlight++;
+    const image=new Image();
+    image.onload=()=>{
+      tile.loading=false;inFlight--;
+      tile.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tile.texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    };
+    image.onerror=()=>{inFlight--;tile.loading=false;tile.retry=performance.now()+30000;};
+    image.src=tile.file;
+  }
+}
+
+function drawBackground(world){
+  if(!background.texture || background.strength<=0)return;
+  bind(background.mesh);gl.uniform1i(solid,2);gl.uniform1f(background.uniform,background.strength);
+  gl.bindTexture(gl.TEXTURE_2D,background.texture);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,background.index);
+  gl.drawElements(gl.TRIANGLES,background.count,gl.UNSIGNED_SHORT,0);
+  drawDiffuse(world);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.uniform1i(solid,0);
+}
+$("brightness").oninput=e=>{background.strength=e.target.valueAsNumber/100;$("level").textContent=e.target.value+" %";};
+$("polaris").onclick=()=>{
+  const photos=state.groups?.get("Polaris");
+  if(!photos){dialog("Polaris",["Aucune observation de Polaris dans cet atlas."]);return;}
+  choose(photos[photos.length-1]);
+  $("layers").hidePopover();
+};
+
+let pending=0;
+function requestTexture(row,small=false){
+  const slot=small?"preview":"texture";
+  if(row.loading||row.failed||pending>=3)return;
+  row.loading=true;pending++;
+  const im=new Image();
+  im.onload=()=>{
+    pending--;row.loading=false;
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+    row[slot]=t;row.used=performance.now();
+  };
+  im.onerror=()=>{pending--;row.failed=true;$("notice").textContent="Une photographie est illisible.";};
+  im.src="atlas/"+(small?row.tex.replace(".jpg","-sm.jpg"):row.tex);
+}
+function bind(b){
+  gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,20,12);
+}
+function visible(r,m){
+  const p=r.center;
+  const coord=i=>m[i]*p[0]+m[i+4]*p[1]+m[i+8]*p[2]+m[i+12];
+  const w=coord(3);
+  if(w < -r.radius)return false;
+  return [0,1].every(i=>Math.abs(coord(i))<=w+r.radius*(1+Math.hypot(m[i],m[i+4],m[i+8])));
+}
+function draw(view,projection,earth,height){
+  const local=mul(projection,view), world=mul(local,earth);
+  gl.uniformMatrix4fv(mat,false,world);gl.uniform1i(solid,0);
+  drawBackground(world);
+  const field=2*Math.atan(1/projection[5])/rad;
+  drawStars(world,field,height);
+  drawSurvey(world,field,height);
+  const rows=opacity>0 ? state.rows.filter(r=>visible(r,world)) : [];
+  gl.uniform1f(photoAlpha,opacity);
+  if(opacity<1){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
+  for(const r of rows){
+    const small=Boolean(state.session) || r.radius/rad*2*canvas.height/state.fov<60;
+    const texture=small?(r.preview||r.texture):r.texture;
+    if(!texture){requestTexture(r,small);continue;}
+    bind(r.mesh);gl.bindTexture(gl.TEXTURE_2D,texture);gl.drawElements(gl.TRIANGLES,indicesCount,gl.UNSIGNED_SHORT,0);
+    if(background.strength>0 && background.texture){
+      gl.uniform1i(solid,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,outline);
+      gl.drawElements(gl.LINE_LOOP,4*state.grid,gl.UNSIGNED_SHORT,0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.uniform1i(solid,0);
+    }
+    if(texture===r.texture)r.used=performance.now();
+  }
+  gl.disable(gl.BLEND);
+  for(const r of state.rows){
+    if(r.texture && performance.now()-(r.used??performance.now())>2500){
+      gl.deleteTexture(r.texture);r.texture=null;
+    }
+  }
+  gl.uniform1i(solid,3);
+  for(const layer of grids){
+    if(layer.control.checked){bind(layer.mesh);gl.drawArrays(gl.LINES,0,layer.count);}
+  }
+  if(state.polaris){gl.uniform1i(solid,5);bind(polarRing);gl.drawArrays(gl.LINE_LOOP,0,64);}
+  drawMessier(height);
+  if(state.horizon){
+    gl.uniformMatrix4fv(mat,false,local);gl.uniform1i(solid,1);bind(ring);
+    gl.drawArrays(gl.LINE_LOOP,0,720);
+  }
+}
+function desktop(){
+  if(state.session)return;
+  const scale=Math.min(devicePixelRatio,2),w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+  draw(camera(state.az,state.alt),perspective(w/h),basis(localAxes()),h);
+  $("bearing").textContent="Az "+((state.az/rad%360+360)%360).toFixed(1)+"°   Alt "+(state.alt/rad).toFixed(1)+"°";
+  requestAnimationFrame(desktop);
+}
+function center(){
+  if(!state.current)return;
+  const target=state.polaris ? direction(polarRa,polarDec) : state.current.center;
+  const xyz=localAxes().map(a=>dot(a,target));
+  state.az=Math.atan2(xyz[0],-xyz[2]);state.alt=Math.asin(Math.min(1,Math.max(-1,xyz[1])));
+  zoom(Math.max(.4,state.current.radius/rad*2.7));
+}
+function zoom(f){state.fov=Math.max(.08,Math.min(120,f));$("angle").textContent=state.fov.toFixed(1)+"°";}
+function choose(r,recenter=true){
+  const index=state.rows.indexOf(r);
+  if(index>=0){state.rows.splice(index,1);state.rows.push(r);}
+
+  state.polaris=r.name==="Polaris";state.current=r;$("target").textContent=r.name;$("detail").textContent=r.kind;
+  const all=state.groups.get(r.name);
+  if(all.length>1){
+    const sel=document.createElement("select");sel.setAttribute("aria-label","Choisir une observation");
+    for(const photo of all){
+      const opt=new Option((photo.date||"Date inconnue")+" · "+Math.round(photo.exposure)+" s",photo.tex);
+      opt.selected=photo===r;sel.add(opt);
+    }
+    sel.onchange=()=>choose(all.find(o=>o.tex===sel.value));$("detail").append(sel);
+  }else $("detail").append(" · "+(r.date||"Date inconnue"));
+  if(state.polaris)$("detail").append(" · Cercle or : position Hipparcos");
+  document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===r.name));
+  if(recenter)center();
+}
+function list(){
+  const q=$("search").value.trim().toLocaleLowerCase().replace(/\s/g,"");
+  $("list").replaceChildren();
+  if($("catalog-mode").value==="messier"){listMessier(q);return;}
+  for(const [name,photos] of state.groups){
+    const r=photos[photos.length-1];
+    if(!(name+" "+r.kind).toLocaleLowerCase().replace(/\s/g,"").includes(q))continue;
+    const b=document.createElement("button");b.className="row";b.dataset.name=name;
+    const img=document.createElement("img");img.src="atlas/"+r.tex.replace(".jpg","-sm.jpg");img.alt="";img.loading="lazy";
+    const label=document.createElement("span");label.textContent=name;
+    const small=document.createElement("small");small.textContent=r.kind+" · "+photos.length+(photos.length>1?" prises":" prise");
+    label.append(small);b.append(img,label);b.onclick=()=>choose(r);b.classList.toggle("active",state.current?.name===name);
+    $("list").append(b);
+  }
+  if(!$("list").children.length)$("list").textContent="Aucune cible correspondante.";
+}
+$("photo-opacity").oninput=e=>{
+  opacity=e.target.valueAsNumber/100;
+  $("photo-percent").textContent=e.target.value+" %";
+};
+// Convertir une direction de la caméra vers le repère équatorial.
+function inverseRotation(m,v){
+  return [0,4,8].map(i=>m[i]*v[0]+m[i+1]*v[1]+m[i+2]*v[2]);
+}
+function edgeSide(a,b,p){
+  return (a[1]*b[2]-a[2]*b[1])*p[0]+(a[2]*b[0]-a[0]*b[2])*p[1]+(a[0]*b[1]-a[1]*b[0])*p[2];
+}
+function pickPhoto(ray){
+  if(!opacity)return;
+  const n=state.grid;
+  const hits=state.rows.filter(photo=>{
+    if(Math.hypot(...ray.map((v,i)=>v-photo.center[i]))>photo.radius+1e-7)return false;
+    const v=photo.vertices;
+    function inside(a,b,c){
+      const sides=[edgeSide(a,b,ray),edgeSide(b,c,ray),edgeSide(c,a,ray)];
+      return sides.every(s=>s>=-1e-12)||sides.every(s=>s<=1e-12);
+    }
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const i=y*(n+1)+x;
+      if(inside(v[i],v[i+1],v[i+n+1])||inside(v[i+1],v[i+n+2],v[i+n+1]))return true;
+    }
+    return false;
+  });
+  // Promouvoir la prise la plus en arrière permet de parcourir toutes les superpositions.
+  if(hits.length)choose(hits[0],false);
+}
+let drag=null;
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};
+};
+canvas.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+  drag.moved=true;
+  const factor=state.fov*rad/canvas.clientHeight;
+  state.az-=(e.clientX-drag.lastX)*factor/Math.max(.12,Math.cos(state.alt));
+  state.alt=Math.max(-Math.PI/2,Math.min(Math.PI/2,state.alt+(e.clientY-drag.lastY)*factor));
+  drag.lastX=e.clientX;drag.lastY=e.clientY;
+};
+canvas.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved){
+    const box=canvas.getBoundingClientRect(),scale=Math.tan(state.fov*rad/2);
+    const v=[(2*(e.clientX-box.left)-box.width)/box.height*scale,(1-2*(e.clientY-box.top)/box.height)*scale,-1];
+    const norm=Math.hypot(...v);
+    pickPhoto(inverseRotation(mul(camera(state.az,state.alt),basis(localAxes())),v.map(a=>a/norm)));
+  }
+  drag=null;
+};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null;};
+canvas.onwheel=e=>{e.preventDefault();zoom(state.fov*Math.exp(Math.sign(e.deltaY)*.15));};
+canvas.onkeydown=e=>{
+  const step=state.fov*rad/12;
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-'].includes(e.key))return;
+  e.preventDefault();if(e.key==='ArrowLeft')state.az-=step;if(e.key==='ArrowRight')state.az+=step;
+  if(e.key==='ArrowUp')state.alt=Math.min(Math.PI/2,state.alt+step);if(e.key==='ArrowDown')state.alt=Math.max(-Math.PI/2,state.alt-step);
+  if(e.key==='+')zoom(state.fov/1.4);if(e.key==='-')zoom(state.fov*1.4);
+};
+$("center").onclick=center;$("plus").onclick=()=>zoom(state.fov/1.5);$("minus").onclick=()=>zoom(state.fov*1.5);
+$("horizon").onclick=()=>{state.horizon=!state.horizon;$("horizon").setAttribute("aria-pressed",state.horizon);};
+$("search").oninput=list;
+$("vr").onclick=async()=>{
+  let session;
+  try{
+    if(!navigator.xr || !(await navigator.xr.isSessionSupported("immersive-vr"))){
+      dialog("Ouvrir dans le casque",["Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque.","Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et active Mode VR."]);return;
+    }
+    session=await navigator.xr.requestSession("immersive-vr");
+    await gl.makeXRCompatible();
+    const layer=new XRWebGLLayer(session,gl);session.updateRenderState({baseLayer:layer});
+    const ref=await session.requestReferenceSpace("local"), heading=state.az;
+    state.session=session;
+    session.addEventListener("select",e=>{
+      const pose=e.frame.getPose(e.inputSource.targetRaySpace,ref);
+      if(!pose)return;
+      const m=pose.transform.matrix;
+      pickPhoto(inverseRotation(mul(camera(heading,0),basis(localAxes())),[-m[8],-m[9],-m[10]]));
+    });
+    session.addEventListener("end",()=>{state.session=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);requestAnimationFrame(desktop);},{once:true});
+    function frame(t,fr){
+      session.requestAnimationFrame(frame);const pose=fr.getViewerPose(ref);if(!pose)return;
+      gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clear(gl.COLOR_BUFFER_BIT);
+      const earth=basis(localAxes());
+      for(const eye of pose.views){
+        const vp=layer.getViewport(eye);gl.viewport(vp.x,vp.y,vp.width,vp.height);
+        const view=new Float32Array(eye.transform.inverse.matrix);view[12]=view[13]=view[14]=0;
+        draw(mul(view,camera(heading,0)),eye.projectionMatrix,earth,vp.height);
+      }
+    }
+    session.requestAnimationFrame(frame);
+  }catch(e){if(session)await session.end().catch(()=>{});dialog("Mode VR indisponible",[e.message]);}
+};
+// Tuiles HEALPix NESTED du relevé photographique DSS2, en coordonnées équatoriales.
+const surveyCache=new Map();
+const surveyFaces=[1,3,5,7,0,2,4,6,1,3,5,7];
+const surveyBase="https://cdn.skies.esac.esa.int/DSSColor";
+let surveyPending=0,surveyRetry=0;
+function healpixPoint(face,x,y){
+  const ring=2+Math.floor(face/4)-x-y;
+  const cap=Math.min(ring,4-ring,1);
+  const z=ring<1?1-cap*cap/3:ring>3?cap*cap/3-1:(2-ring)*2/3;
+  const phi=(surveyFaces[face]+(cap>1e-12?(x-y)/cap:0))*Math.PI/4;
+  const r=Math.sqrt(Math.max(0,1-z*z));
+  return [r*Math.cos(phi),z,r*Math.sin(phi)];
+}
+function surveyGeometry(tile){
+  const pts=[],n=8;
+  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+    const u=i/n,v=j/n;
+    pts.push(...healpixPoint(tile.face,tile.x+v*tile.step,tile.y+u*tile.step),u,v);
+  }
+  return buffer(gl.ARRAY_BUFFER,new Float32Array(pts));
+}
+function surveyLoad(tile){
+  surveyPending++;tile.loading=true;
+  const image=new Image();image.crossOrigin="anonymous";
+  image.onload=()=>{
+    surveyPending--;tile.loading=false;
+    tile.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tile.tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+    tile.mesh=surveyGeometry(tile);
+  };
+  image.onerror=()=>{surveyPending--;tile.loading=false;surveyRetry=performance.now()+30000;};
+  const dir=Math.floor(tile.pixel/10000)*10000;
+  image.src=surveyBase+"/Norder"+tile.order+"/Dir"+dir+"/Npix"+tile.pixel+".jpg";
+}
+let surveyIndices;
+function drawSurvey(world,field,height){
+  if(!$("survey").checked || background.strength<=0 || field>40){
+    const label=$("survey").checked?"Plaques DSS2 au zoom (champ de 40° ou moins)":"Fond local";
+    if($("survey-status").textContent!==label)$("survey-status").textContent=label;
+    return;
+  }
+  if(!surveyIndices){
+    const ix=[];
+    for(let j=0;j<8;j++)for(let i=0;i<8;i++){
+      const k=j*9+i;ix.push(k,k+1,k+9,k+1,k+10,k+9);
+    }
+    surveyIndices=buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix));
+  }
+  const order=Math.min(9,Math.max(3,Math.ceil(Math.log2(59*height/(field*512)))));
+  const now=performance.now(),tiles=[];
+  function walk(face,x,y,step,k,pixel){
+    const center=healpixPoint(face,x+step/2,y+step/2);
+    if(!visible({center,radius:1.25*step},world))return;
+    if(k<order){
+      for(let child=0;child<4;child++){
+        walk(face,x+(child%2)*step/2,y+(child>>1)*step/2,step/2,k+1,4*pixel+child);
+      }
+      return;
+    }
+    const key=k+"/"+pixel;
+    let tile=surveyCache.get(key);
+    if(!tile){tile={face,x,y,step,order:k,pixel,center};surveyCache.set(key,tile);}
+    tile.used=now;tiles.push(tile);
+  }
+  for(let face=0;face<12;face++)walk(face,0,0,1,0,face);
+  const score=t=>world[3]*t.center[0]+world[7]*t.center[1]+world[11]*t.center[2];
+  tiles.sort((a,b)=>score(b)-score(a));
+  gl.uniform1i(solid,8);gl.uniform1f(background.uniform,background.strength);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,surveyIndices);
+  for(const tile of tiles){
+    if(tile.tex){
+      bind(tile.mesh);gl.bindTexture(gl.TEXTURE_2D,tile.tex);gl.drawElements(gl.TRIANGLES,384,gl.UNSIGNED_SHORT,0);
+    }else if(!tile.loading && surveyPending<3 && now>=surveyRetry)surveyLoad(tile);
+  }
+  for(const [key,tile] of surveyCache){
+    if(!tile.loading && tile.used!==now && (now-tile.used>15000 || surveyCache.size>80)){
+      if(tile.tex){gl.deleteTexture(tile.tex);gl.deleteBuffer(tile.mesh);}
+      surveyCache.delete(key);
+    }
+  }
+  const status=surveyRetry>now?"DSS2 indisponible · fond local actif":tiles.some(t=>t.tex)?"DSS2 · plaques photographiques":"Chargement des plaques DSS2…";
+  if($("survey-status").textContent!==status)$("survey-status").textContent=status;
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.uniform1i(solid,0);
+}
+
+const starTiles=[];
+let inFlight=0;
+
+function prepareStars(){
+  for(const [level,nx] of [4,12,36].entries()){
+    const step=360/nx;
+    for(let y=0;y<nx/2;y++)for(let x=0;x<nx;x++){
+      const dec=-90+(y+.5)*step,ra=(x+.5)*step;
+      const center=direction(ra,dec);
+      const radius=Math.max(...[-1,1].map(sign=>{
+        const corner=direction(ra+step/2,dec+sign*step/2);
+        return Math.hypot(...corner.map((v,j)=>v-center[j]));
+      }));
+      starTiles.push({level,center,radius,file:"stars/"+level+"-"+(y*nx+x)+".bin",used:0});
+    }
+  }
+}
+async function loadStars(tile){
+  tile.loading=true;inFlight++;
+  try{
+    const response=await fetch(tile.file);
+    if(!response.ok)throw Error(response.status);
+    const data=new Float32Array(await response.arrayBuffer());
+    if(!data.length || data.length%4)throw Error("Tuile incomplète");
+    tile.mesh=buffer(gl.ARRAY_BUFFER,data);tile.count=data.length/4;
+  }catch{tile.retry=performance.now()+30000;}
+  finally{tile.loading=false;inFlight--;}
+}
+function drawStars(world,field,height){
+  if(background.strength<=0)return;
+  const now=performance.now(),limit=field<32?2:field<85?1:0;
+  const active=starTiles.filter(t=>t.level<=limit && visible(t,world));
+  const distance=t=>1-(world[3]*t.center[0]+world[7]*t.center[1]+world[11]*t.center[2]);
+  active.sort((a,b)=>a.level-b.level || distance(a)-distance(b));
+  gl.uniform1i(solid,6);gl.uniform1f(background.uniform,background.strength);
+  gl.uniform1f(pointScale,Math.max(1,Math.min(3,height/650)));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  for(const tile of active){
+    tile.used=now;
+    if(!tile.mesh){
+      if(!tile.loading && inFlight<4 && !(tile.retry>now))loadStars(tile);
+      continue;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,tile.mesh);
+    gl.vertexAttribPointer(pos,3,gl.FLOAT,false,16,0);gl.vertexAttribPointer(uv,1,gl.FLOAT,false,16,12);
+    gl.drawArrays(gl.POINTS,0,tile.count);
+  }
+  gl.disable(gl.BLEND);gl.uniform1i(solid,0);
+  for(const tile of starTiles){
+    if(tile.mesh && now-tile.used>15000){gl.deleteBuffer(tile.mesh);tile.mesh=null;}
+  }
+}
+
+let messier=[],messierMesh,messierLabels,pointScale;
+function prepareMessier(){
+  const img=document.createElement("canvas");img.width=1024;img.height=512;
+  const ctx=img.getContext("2d"),points=[];
+  ctx.font="bold 15px sans-serif";ctx.textAlign="center";ctx.lineWidth=2;
+  for(const [i,obj] of messier.entries()){
+    const x=(i%16)*64+32,y=Math.floor(i/16)*64+32;
+    ctx.strokeStyle="#edc480";ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.stroke();
+    ctx.strokeStyle="#14171a";ctx.lineWidth=3;ctx.strokeText(obj.name,x,y+23);
+    ctx.fillStyle="#f6d197";ctx.fillText(obj.name,x,y+23);ctx.lineWidth=2;
+    obj.center=direction(obj.ra,obj.dec);obj.radius=.8*rad;
+    points.push(...obj.center,i%16,Math.floor(i/16));
+  }
+  messierMesh=buffer(gl.ARRAY_BUFFER,new Float32Array(points));
+  messierLabels=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,messierLabels);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+}
+function drawMessier(height){
+  if($("catalog-mode").value!=="messier")return;
+  gl.uniform1i(solid,7);gl.uniform1f(pointScale,Math.min(2,Math.max(1,height/800)));
+  bind(messierMesh);gl.bindTexture(gl.TEXTURE_2D,messierLabels);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArrays(gl.POINTS,0,messier.length);gl.disable(gl.BLEND);
+}
+function listMessier(query){
+  const list=$("list");
+  for(const obj of messier){
+    const photos=messierPhotos(obj);
+    if(!(obj.name+" "+obj.kind+" "+obj.alias).toLocaleLowerCase().replace(/\s/g,"").includes(query))continue;
+    const b=document.createElement("button");b.className="row";b.dataset.name=obj.name;
+    b.classList.toggle("active",state.current?.name===obj.name);
+    const label=document.createElement("span"),desc=document.createElement("small");
+    label.textContent=obj.name;desc.textContent=obj.kind+" · "+(photos.length?photos.length+(photos.length===1?" prise S50":" prises S50"):"Repère du catalogue");
+    label.append(desc);b.append(label);
+    b.onclick=()=>{
+      if(photos.length){choose(photos[photos.length-1]);return;}
+      state.polaris=false;state.current=obj;$("target").textContent=obj.name;
+      $("detail").textContent=obj.kind+" · Repère du catalogue";center();listMessierActive(obj.name);
+    };
+    list.append(b);
+  }
+  if(!list.children.length)list.textContent="Aucun objet Messier correspondant.";
+}
+function listMessierActive(name){
+  document.querySelectorAll(".row").forEach(b=>b.classList.toggle("active",b.dataset.name===name));
+}
+function messierPhotos(obj){
+  const alias=obj.alias.match(/\bNGC\s*(\d+)/i);
+  return state.groups.get(obj.name) || (alias && state.groups.get("NGC "+alias[1])) || [];
+}
+
+async function start(){
+  if(!gl)throw Error("WebGL est indisponible. Active l’accélération graphique dans le navigateur.");
+  const res=await fetch("atlas/catalog.json",{cache:"no-store"});
+  if(!res.ok)throw Error("Lance Lancer.cmd pour importer les photos.");
+  const data=await res.json();state.rows=data.photos;
+  state.groups=new Map();
+  for(const r of state.rows){if(!state.groups.has(r.name))state.groups.set(r.name,[]);state.groups.get(r.name).push(r);}
+  state.groups=new Map([...state.groups].sort((a,b)=>a[0].localeCompare(b[0],"fr",{numeric:true})));
+  $("count").textContent=state.groups.size+" cibles · "+state.rows.length+" photos";
+  $("report").onclick=()=>dialog("Rapport d’importation",[observations,data.filtered+" prises écartées après le filtrage des dossiers.",data.errors.length+" prises admises sans projection.",...data.errors.map(e=>e.source+" — "+e.reason)]);
+  const catalogue=await fetch("messier.json");
+  if(!catalogue.ok)throw Error("Catalogue Messier indisponible.");
+  messier=await catalogue.json();
+  const observations=$("count").textContent;
+  $("catalog-mode").onchange=()=>{
+    const active=$("catalog-mode").value==="messier";
+    $("list").setAttribute("aria-label",active?"Objets du catalogue Messier":"Cibles photographiées");
+    $("catalog-title").textContent=active?"Catalogue Messier":"Mes observations";
+    $("count").textContent=active?"110 objets · M 1 à M 110":observations;
+    $("search").value="";
+    if(!active && state.current && messier.includes(state.current)){
+      const first=state.groups.get("Polaris") || state.groups.values().next().value;
+      if(first)choose(first[first.length-1]);
+    }
+    list();
+  };
+  initGL(data.grid);list();zoom(60);
+  const initial=state.groups.get("Polaris") || state.groups.values().next().value;
+  if(initial)choose(initial[initial.length-1]);else $("notice").textContent="Aucune photographie admissible avec une solution WCS.";
+  requestAnimationFrame(desktop);
+}
+start().catch(e=>{$("notice").textContent=e.message;});

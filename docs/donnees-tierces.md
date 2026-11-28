@@ -1,0 +1,14 @@
+# Provenance des données
+
+| Ressource | Provenance et usage |
+| --- | --- |
+| Panorama local, aperçu et tuiles JPEG de `web/stars` | Panorama d’Axel Mellinger, Université de Potsdam, distribué avec Stellarium. Adapté en niveaux de gris et découpé en tuiles. Stellarium indique une autorisation de modification et de redistribution avec attribution de l’image originale. |
+| Tuiles stellaires de `web/stars/*.bin` | Positions et magnitudes extraites des quatre catalogues Hipparcos–Gaia fournis avec Stellarium. Crédits aux missions ESA Hipparcos et Gaia, au consortium Gaia DPAC et à l’équipe Stellarium pour la compilation. |
+| `objets.json` et `web/messier.json` | Identifiants, classifications et positions dérivés des tables Messier, NGC, IC, Caldwell et des listes NexStar de la collection source. |
+| Plaques DSS2 | Digitized Sky Survey, STScI/NASA. Composition et tuilage HiPS par le CDS. Consultation à la demande depuis le miroir ESA. |
+
+L’indication GPL du logiciel porte sur le code original. Pour réutiliser séparément une ressource tierce, consulter les indications du producteur. Les prises personnelles et les copies de plaques DSS2 ne font pas partie du dépôt.
+
+[Crédits Stellarium, sections 3 et 4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [DSS2, propriétés et crédits](https://cdn.skies.esac.esa.int/DSSColor/properties)
+
+Pour reproduire les tuiles depuis les fichiers de Stellarium, exécuter `python scripts/build_reference.py "C:/Program Files/Stellarium"`. Utiliser `--output` pour comparer les résultats dans un dossier distinct.

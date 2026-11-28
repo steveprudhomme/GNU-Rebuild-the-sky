@@ -1,0 +1,24 @@
+# Contribuer
+
+Pour commencer, reproduisez un bogue, précisez une instruction d’installation ou ajoutez un test avec un FITS synthétique. Les tickets portant l’étiquette `good first issue` sont destinés aux premières contributions. Discutez d’abord dans un ticket des changements de format d’index, de projection ou d’interface publique.
+
+## Développement
+
+Créez une branche à partir de `main`. Installez Python 3.11 ou plus récent, Node.js 20 ou plus récent et les dépendances de développement. Depuis la racine, exécutez les commandes suivantes.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python scripts/check.py
+```
+
+La commande vérifie le Python, la syntaxe JavaScript, les tests et la cohérence de la version. Pour les changements visuels, indiquez la cible, le champ angulaire et le navigateur testés. Pour WebXR, distinguez les essais sur écran et sur casque.
+
+## Proposer une modification
+
+Faites des commits atomiques. Chaque contributeur signe ses propres commits avec `git commit -s` après avoir lu le [Developer Certificate of Origin 1.1](https://developercertificate.org/). La mention Signed-off-by atteste votre droit de soumettre la contribution. Décrivez le résultat, les tests et les limites dans la pull request. Avant fusion, la personne responsable examine le changement et la CI doit réussir.
+
+## Versions
+
+Le fichier VERSION fait autorité pour `python atlas.py --version`. Pour chaque publication, mettre à jour VERSION et CHANGELOG.md ensemble, exécuter les vérifications et créer une étiquette annotée `vX.Y.Z` sur le commit testé. Utiliser `git push origin main` puis `git push origin vX.Y.Z`. Les lanceurs, les options CLI et la structure documentée de l’index constituent les interfaces suivies. Après 1.0.0, une rupture exige une version majeure, une fonctionnalité compatible une mineure et une correction compatible un correctif. Durant 0.y.z, indiquer toute rupture explicitement dans le journal et augmenter la mineure.
+
+[SemVer 2.0.0](https://semver.org/lang/fr/) · [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)

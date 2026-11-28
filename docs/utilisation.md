@@ -1,0 +1,53 @@
+# Guide d’utilisation
+
+Double-cliquer sur **Lancer.cmd**. Le premier démarrage utilise Python 3.11 ou plus récent et installe les dépendances manquantes. Le lanceur indexe E:\MyWorks et ouvre http://localhost:8765 sur le PC. Garder le serveur ouvert pendant la visite. Relancer après l’ajout de photos, puis actualiser la page. Pour un autre disque, lancer par exemple `Lancer.cmd --source "F:\MyWorks"`.
+
+## Explorer
+
+Sélectionner une cible pour cadrer ses photos. Glisser pour tourner la voûte et utiliser la molette ou les boutons + et − pour changer le champ angulaire. Les flèches fonctionnent lorsque la voûte a le focus. Recentrer ramène à la prise choisie. Pour une cible photographiée plusieurs fois, le menu de date et de durée permet de choisir la prise affichée au premier plan. Les autres champs apparaissent à leur propre position.
+
+L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % pour retrouver les zones non photographiées en noir.
+
+## Meta Quest
+
+1. Démarrer l’application sur le PC. Installer les Android SDK Platform-Tools et ajouter le dossier contenant adb.exe au PATH si nécessaire.
+2. Activer le mode développeur du Quest, brancher un câble USB de données et autoriser le débogage dans le casque.
+3. Exécuter **Connecter-Quest.cmd** sur le PC. Il transfère le port 8765 avec `adb reverse tcp:8765 tcp:8765`.
+4. Ouvrir http://localhost:8765 dans **Meta Quest Browser**, sélectionner la cible et toucher **Mode VR**. La direction avant reprend l’azimut sélectionné. Lever ou baisser la tête selon l’altitude affichée sur la page. La voûte conserve les tailles angulaires réelles. Quitter la session immersive par le menu du casque pour changer de cible.
+
+[Aide officielle Meta sur la connexion USB](https://developers.meta.com/vr/documentation/web/browser-remote-debugging/)
+
+## Importation et géométrie
+
+Le scanner associe chaque JPEG final au FITS du même nom. Les dossiers de sous-poses, vignettes, galeries exportées et vidéos sont écartés. L’identité de la cible est recherchée dans le champ OBJECT et le nom de l’empilement. Le catalogue embarqué reprend les types des tables Messier, NGC, IC, Caldwell et des listes stellaires présentes dans MyWorks. Il admet aussi les identifiants LDN, Sh2, HD, HIP et SAO. Les étoiles, systèmes multiples et astérismes sont admis. Une cible inconnue est écartée. La sélection porte sur la cible déclarée de la prise.
+
+Les coordonnées célestes proviennent du WCS du FITS, d’un fichier de même nom avec extension .wcs ou d’une solution de la galerie locale dans site/data/solved. La projection utilise Astropy et un maillage de 6 × 6 cellules par photo pour représenter l’orientation, l’échelle et les distorsions SIP. La correspondance entre lignes JPEG et lignes FITS suit celle mesurée sur les fichiers Seestar de ce répertoire. Un FITS final sans JPEG reçoit un rendu de visualisation. Une prise sans solution apparaît au rapport d’importation.
+
+Le dossier solutions contient le recalage d’une prise de NGC 6888, identifié par l’empreinte SHA-256 du JPEG. Son champ a été recalé sur les étoiles d’une autre prise résolue de la même session. Sur 185 étoiles de contrôle indépendantes de l’ajustement final, l’écart médian est de 0,51 pixel et le 95e centile de 0,94 pixel ou moins. Cette mesure caractérise l’accord relatif des deux prises.
+
+L’application écrit les textures et l’index dans web/atlas, dans le dossier du projet. Tous les traitements d’images sont locaux.
+
+## Fond de référence et coordonnées célestes
+
+Le panorama bleu-gris couvre les deux hémisphères. Les photos du Seestar apparaissent en couleur, dans un cadre turquoise. Le curseur règle uniquement la luminosité du fond. Les boutons **Méridiens** et **Parallèles** se trouvent en haut de la voûte, à côté d’**Horizon**. Les méridiens (1 h d’ascension droite) et les parallèles (10° de déclinaison) se règlent indépendamment. Ces calques suivent les coordonnées équatoriales de l’atlas sur écran et en VR.
+
+À l’ouverture et après actualisation, l’atlas se centre sur Polaris si sa prise est disponible. **Recentrer** revient à la cible sélectionnée. Pour Polaris, le centrage utilise les coordonnées de l’étoile. **Repérer Polaris** montre la prise du S50 avec un cercle doré à la position Hipparcos de l’étoile (HIP 11767). Les méridiens convergent au pôle céleste J2000. La séparation avec Polaris est visible dans ce champ.
+
+Le fond progressif commence par un aperçu du panorama photographique d’Axel Mellinger (Université de Potsdam), distribué avec Stellarium. Les secteurs visibles chargent ensuite les tuiles du panorama à sa résolution native de 2048 × 1024. Les 586 525 entrées stellaires du catalogue Hipparcos–Gaia livré avec Stellarium sont réparties en 728 petits fichiers par direction et par magnitude. Le navigateur dessine les étoiles à la résolution d’affichage. En zoomant, il charge les étoiles plus faibles. Les tuiles stellaires inutilisées sont libérées après 15 secondes. Les données sont incluses pour une utilisation hors ligne après installation.
+
+[Crédit du panorama, section 4.4](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) · [Format des catalogues Stellarium](https://github.com/Stellarium/stellarium/blob/master/guide/app_star_catalogue.tex)
+
+## Catalogue Messier
+
+Dans la liste **Catalogue**, choisir **Messier · 110 objets** pour afficher les repères numérotés sur le ciel. Rechercher un numéro ou un identifiant NGC puis choisir l’objet pour le centrer. Les prises S50 disponibles apparaissent dans la liste. Les objets sans prise sont accessibles par leurs coordonnées. Les positions proviennent de la table MessierObjects de MyWorks. Choisir **Mes observations** pour retrouver les prises et masquer les repères du catalogue.
+
+## Photographies du ciel de référence en haute résolution
+
+Dans **Calques**, **Photographies HD DSS2 en ligne** active les images du Digitized Sky Survey (STScI/NASA, composition en couleur et tuilage par le CDS). Dans un champ de 40° ou moins, le navigateur demande au miroir de l’ESA les tuiles HiPS équatoriales visibles, de 512 × 512 pixels. Il choisit le niveau de détail en fonction du zoom et de la hauteur de la vue. Trois téléchargements de plaques au maximum sont simultanés. Les nouvelles tuiles se dessinent sous les photos du Seestar à mesure de leur réception. La résolution maximale du relevé est d’environ 0,8 seconde d’arc par pixel. Le rendu bleu-gris et les cadres turquoise distinguent le relevé des observations personnelles.
+
+Pour une utilisation entièrement hors ligne, décocher cette option. Le panorama local et les étoiles s’affichent aussi pendant le téléchargement ou lorsque le serveur DSS2 est indisponible. Le navigateur ne transmet au serveur de tuiles que les requêtes pour les secteurs consultés.
+
+[Propriétés, crédits et origine des plaques DSS2](https://cdn.skies.esac.esa.int/DSSColor/properties) · [Standard HiPS de l’IVOA](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)
+
+
+Le curseur **Opacité des photos S50**, sous la liste, règle toutes les prises de 0 % (masquées) à 100 % (opaques). Cliquer ou toucher une photo sur la voûte la place au premier plan en conservant le cadrage. Dans une zone commune, des clics successifs font défiler les prises superposées. Glisser continue à faire tourner le ciel. En VR, viser la photo et utiliser la sélection de la manette.
