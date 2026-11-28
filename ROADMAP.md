@@ -7,10 +7,10 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | Horizon | Résultat recherché | Vérification |
 | --- | --- | --- |
 | Prochaine itération | Valider le parcours WebXR sur casque physique | Entrée et sortie VR, pointage d’une prise superposée et orientation de l’horizon |
-| Moyen terme | Consolider la prise en charge des variantes de fichiers Seestar | Jeux d’essai synthétiques couvrant rotations, distorsions et solutions WCS externes |
-| Catalogues prévus | Ajouter NGC et Caldwell aux côtés de Messier | Documenter la source des coordonnées et mesurer le temps de chargement |
+| Vérifié par tests | Consolider la prise en charge des variantes de fichiers Seestar | Jeux d’essai synthétiques couvrant rotations, distorsions et solutions WCS externes |
+| Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | Documenter la source des coordonnées et mesurer le temps de chargement |
 
-## Améliorations prévues dans l’atlas
+## Fonctions réalisées dans la version 0.3.0
 
 | Fonction | Résultat à vérifier |
 | --- | --- |

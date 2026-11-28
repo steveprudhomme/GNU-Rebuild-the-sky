@@ -27,11 +27,11 @@ For multiple exposures, choose a date and duration to bring one forward. You can
 
 When a Polaris exposure is available, the atlas opens on the star. **Find Polaris** shows the S50 exposure with a gold circle at the Hipparcos position (HIP 11767). The meridians meet at the J2000 celestial pole. You can see the offset from Polaris.
 
-Use **Meridians** and **Parallels** in the header to display either grid on screen or in VR. Meridians mark one-hour intervals of right ascension. Parallels mark ten-degree intervals of declination.
+Use **Meridians** and **Parallels** in **Layers** to display either grid on screen or in VR. Meridians mark one-hour intervals of right ascension. Parallels mark ten-degree intervals of declination.
 
 ## Browse the Messier catalogue
 
-Under **Catalogue**, select **Messier · 110 objects**. Search by Messier number or NGC identifier. Select an object to centre it. If you photographed the object, the list shows its S50 exposures. Otherwise the atlas centres on the catalogue coordinates from the MyWorks MessierObjects table. Select **My observations** to return to your photos and hide the catalogue markers.
+Under **Catalogue**, check Messier, NGC or Caldwell. You can select several lists. Search by number or name. Select an object to centre it. Clear its checkbox to hide a catalogue. **My observations** adds your own photos to the list.
 
 ## Use a Meta Quest
 

@@ -32,7 +32,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.2.0",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.3.0",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -604,6 +604,28 @@ function showAstrometryControl(photo){
     }finally{button.disabled=false;}
   };
 }
+const photoMatches=new Map();
+function matchObservations(){
+  const groups=new Map();
+  const norm=name=>name.toUpperCase().replace(/\s+/g,"");
+  function keys(obj){
+    return [norm(obj.name),...(obj.alias.match(/\b(?:NGC|IC|M)\s*\d+\b/gi)||[]).map(norm)];
+  }
+  for(const obj of Object.values(catalogues).flat()){
+    const ids=keys(obj);
+    for(const key of ids){
+      const names=groups.get(key)||new Set();
+      ids.forEach(id=>names.add(id));groups.set(key,names);
+    }
+  }
+  for(const [name,photos] of state.groups){
+    const key=norm(name);
+    for(const alias of groups.get(key)||[key]){
+      const matches=photoMatches.get(alias)||[];
+      matches.push(...photos);photoMatches.set(alias,matches);
+    }
+  }
+}
 const catalogues = {messier: [], ngc: [], caldwell: []};
 let selectedObjects = [], listLimit = 120;
 let pointScale, labelMesh, labelTexture, labelCanvas, labelKey;
@@ -688,8 +710,8 @@ function appendCatalogueRows(query){
     b.classList.toggle("active",state.current===obj);
     const label=document.createElement("span"),desc=document.createElement("small");
     label.textContent=obj.name;
-    const photos=state.groups.get(obj.name) || state.groups.get(obj.alias.match(/NGC\s*\d+/i)?.[0]);
-    desc.textContent=translate(obj.kind)+" · "+(photos?.length || translate("Repère du catalogue"));
+    const photos=photoMatches.get(obj.name.replace(/\s+/g,""));
+    desc.textContent=translate(obj.kind)+" · "+(photos?.length ? photos.length+translate(photos.length===1?" prise S50":" prises S50") : translate("Repère du catalogue"));
     label.append(desc);b.append(label);
     b.onclick=()=>{
       if(photos?.length){choose(photos[photos.length-1]);return;}
@@ -725,6 +747,7 @@ async function start(){
       $("notice").textContent=translate("Catalogue indisponible")+" · "+name;
     }
   }));
+  matchObservations();
   function updateSelection(){
     listLimit=120;
     selectedObjects=Object.entries(catalogues).filter(([key])=>$("show-"+key).checked).flatMap(([,rows])=>rows);

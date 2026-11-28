@@ -6,6 +6,13 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.3.0 — 2026-11-28
+
+### Ajouté
+
+- Durées de pose par photo. Sélection multiple Messier, NGC et Caldwell. Grille en degrés, astrométrie par photo et menu Aide avec les licences et les crédits.
+- Grille, horizon et opacité des photos regroupés dans Calques.
+
 ### Ajouté
 
 - Un manuel pour débuter s’ouvre depuis l’atlas. Les guides expliquent les idées techniques avec des mots courants.

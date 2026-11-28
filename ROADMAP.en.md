@@ -7,10 +7,10 @@ This page shows what the team wants to improve. Each row describes one goal and 
 | Time frame | Goal | Verification |
 | --- | --- | --- |
 | Next iteration | Validate WebXR on a physical headset | Enter and exit VR, select overlapping exposures and check horizon orientation |
-| Medium term | Support more Seestar file variants | Synthetic fixtures covering rotations, distortions and external WCS solutions |
-| Planned catalogues | Add NGC and Caldwell alongside Messier | Document coordinate sources and measure loading time |
+| Tested | Support more Seestar file variants | Synthetic fixtures covering rotations, distortions and external WCS solutions |
+| Catalogues included | Add NGC and Caldwell alongside Messier | Document coordinate sources and measure loading time |
 
-## Planned atlas features
+## Implemented in 0.3.0
 
 | Feature | What to check |
 | --- | --- |

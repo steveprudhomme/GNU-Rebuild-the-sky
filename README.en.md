@@ -2,7 +2,7 @@
 
 [Français](README.md)
 
-Want to try the telescope photos? Choose **Handbook** at the top of the atlas. Start with the activity about Polaris. [Read the handbook for beginners](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html)
+Want to try the telescope photos? Open **?**, then choose **Handbook**. Start with the activity about Polaris. [Read the handbook for beginners](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html)
 
 [![Verification checks](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 python atlas.py --source "F:/MyWorks" --lang en
 ```
 
-Open http://localhost:8765. Select **English** in the header. The browser remembers your choice. Choose a target, then adjust **S50 photo opacity** to compare overlapping images. Open **Catalogue** to explore all 110 Messier objects. Online DSS2 imagery uses an Internet connection. You can disable it in **Layers**.
+Open http://localhost:8765. Select **English** in the header. The browser remembers your choice. Choose a target, then adjust **S50 photo opacity** to compare overlapping images. Under **Catalogue**, select Messier, NGC or Caldwell. You can combine all three. Online DSS2 imagery uses an Internet connection. You can disable it in **Layers**.
 
 ## Documentation
 

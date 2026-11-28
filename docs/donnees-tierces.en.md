@@ -18,3 +18,5 @@ GPL-3.0-only covers original software. Consult each provider’s terms before re
 To reproduce the bundled tiles, run `python scripts/build_reference.py "C:/Program Files/Stellarium"`. Use `--output` to compare results in a separate folder.
 
 NGC and Caldwell positions come from the MyWorks tables NGCObjects.xls and CaldwellObjects.xls. Right ascension is converted from hours to degrees. The browser downloads each JSON file once per visit.
+
+Per-photo star markers use 10,384 entries from the MyWorks NexStar 5 & 8 Star List. Markers use catalogue positions and the image WCS. They do not confirm a detection in the image.

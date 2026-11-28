@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-Pour découvrir les photos du télescope, choisissez **Manuel** en haut de l’atlas. Commencez par l’activité sur Polaris. [Lire le manuel pour débuter](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html)
+Pour découvrir les photos du télescope, ouvrez **?**, puis choisissez **Manuel**. Commencez par l’activité sur Polaris. [Lire le manuel pour débuter](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html)
 
 [![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
 
@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 python atlas.py --source "F:/MyWorks"
 ```
 
-Ouvrez http://localhost:8765. Choisissez Français ou English dans l’en-tête, puis sélectionnez une observation. Le navigateur mémorise la langue. Le curseur d’opacité et les clics sur les zones communes permettent de comparer les prises. Le menu Catalogue donne accès aux 110 objets Messier. Le fond photographique DSS2 utilise Internet et peut être désactivé dans Calques.
+Ouvrez http://localhost:8765. Choisissez Français ou English dans l’en-tête, puis sélectionnez une observation. Le navigateur mémorise la langue. Le curseur d’opacité et les clics sur les zones communes permettent de comparer les prises. Dans **Catalogue**, cochez Messier, NGC ou Caldwell. Vous pouvez combiner les trois. Le fond photographique DSS2 utilise Internet et peut être désactivé dans Calques.
 
 ## Documentation
 

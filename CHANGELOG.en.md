@@ -6,6 +6,13 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.3.0 — 2026-11-28
+
+### Added
+
+- Exposure times for each photo. Multiple Messier, NGC and Caldwell selections. Degree labels, per-photo astrometry, and a Help menu with licences and credits.
+- Grid, horizon and photo opacity controls are grouped in Layers.
+
 ### Added
 
 - A beginner’s handbook opens from the atlas. Technical guides now introduce the main idea in everyday language.

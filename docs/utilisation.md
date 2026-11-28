@@ -18,7 +18,7 @@ Choisissez **Français** ou **English** dans l’en-tête. Le changement recharg
 
 Sélectionner une cible pour cadrer ses photos. Glisser pour tourner la voûte et utiliser la molette ou les boutons + et − pour changer le champ angulaire. Les flèches fonctionnent lorsque la voûte a le focus. Recentrer ramène à la prise choisie. Pour une cible photographiée plusieurs fois, le menu de date et de durée permet de choisir la prise affichée au premier plan. Les autres champs apparaissent à leur propre position.
 
-Le curseur **Opacité des photos S50**, sous la liste, règle toutes les prises de 0 % (masquées) à 100 % (opaques). Cliquer ou toucher une photo sur la voûte la place au premier plan en conservant le cadrage. Dans une zone commune, des clics successifs font défiler les prises superposées. Glisser continue à faire tourner le ciel. En VR, viser la photo et utiliser la sélection de la manette.
+Le curseur **Opacité des photos S50**, dans **Calques**, règle toutes les prises de 0 % (masquées) à 100 % (opaques). Cliquer ou toucher une photo sur la voûte la place au premier plan en conservant le cadrage. Dans une zone commune, des clics successifs font défiler les prises superposées. Glisser continue à faire tourner le ciel. En VR, viser la photo et utiliser la sélection de la manette.
 
 L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O), à l’heure actuelle du PC. C’est un repère approximatif, sans réfraction ni précession de date. Les photos sous l’horizon restent consultables. Le bouton Horizon masque ou montre le trait. Dans **Calques**, régler le fond de référence à 0 % et désactiver les photographies HD DSS2 pour retrouver les zones non photographiées en noir.
 
@@ -55,7 +55,7 @@ L’application écrit les textures et l’index dans web/atlas, dans le dossier
 
 ## Fond de référence et coordonnées célestes
 
-Le panorama bleu-gris couvre les deux hémisphères. Les photos du Seestar apparaissent en couleur, dans un cadre turquoise. Le curseur règle uniquement la luminosité du fond. Les boutons **Méridiens** et **Parallèles** se trouvent en haut de la voûte, à côté d’**Horizon**. Les méridiens (1 h d’ascension droite) et les parallèles (10° de déclinaison) se règlent indépendamment. Ces calques suivent les coordonnées équatoriales de l’atlas sur écran et en VR.
+Le panorama bleu-gris couvre les deux hémisphères. Les photos du Seestar apparaissent en couleur, dans un cadre turquoise. Le curseur règle uniquement la luminosité du fond. Les boutons **Méridiens** et **Parallèles** se trouvent dans **Calques**, avec **Horizon**. Les méridiens (1 h d’ascension droite) et les parallèles (10° de déclinaison) se règlent indépendamment. Ces calques suivent les coordonnées équatoriales de l’atlas sur écran et en VR.
 
 À l’ouverture et après actualisation, l’atlas se centre sur Polaris si sa prise est disponible. **Recentrer** revient à la cible sélectionnée. Pour Polaris, le centrage utilise les coordonnées de l’étoile. **Repérer Polaris** montre la prise du S50 avec un cercle doré à la position Hipparcos de l’étoile (HIP 11767). Les méridiens convergent au pôle céleste J2000. La séparation avec Polaris est visible dans ce champ.
 
@@ -65,7 +65,7 @@ Le fond progressif commence par un aperçu du panorama photographique d’Axel M
 
 ## Catalogue Messier
 
-Dans la liste **Catalogue**, choisir **Messier · 110 objets** pour afficher les repères numérotés sur le ciel. Rechercher un numéro ou un identifiant NGC puis choisir l’objet pour le centrer. Les prises S50 disponibles apparaissent dans la liste. Les objets sans prise sont accessibles par leurs coordonnées. Les positions proviennent de la table MessierObjects de MyWorks. Choisir **Mes observations** pour retrouver les prises et masquer les repères du catalogue.
+Dans **Catalogue**, cochez Messier, NGC ou Caldwell. Vous pouvez choisir plusieurs listes. Cherchez un numéro ou un nom. Choisissez un objet pour le centrer. Décochez sa case pour masquer un catalogue. **Mes observations** ajoute vos photos à la liste.
 
 ## Photographies du ciel de référence en haute résolution
 
