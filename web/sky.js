@@ -578,7 +578,10 @@ async function loadFieldStars(){
 }
 function showAstrometryControl(photo){
   const button=document.createElement("button");
-  button.className="astrometry";button.textContent="📏";
+  button.className="astrometry";
+  button.type="button";
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><g transform="rotate(-40 16 16)"><rect x="6" y="12" width="20" height="8" rx="1"/><path d="M10 12v4m4-4v3m4-3v4m4-4v3"/></g></svg>';
+  button.append(document.createTextNode(translate("Astrométrie")));
   button.title=translate("Astrométrie");
   button.setAttribute("aria-label",translate("Astrométrie")+" · "+photo.name);
   button.setAttribute("aria-pressed",String(Boolean(photo.showAnnotations)));
