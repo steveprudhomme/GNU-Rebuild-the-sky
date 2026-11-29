@@ -2,6 +2,14 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Regrouper les catalogues dans une liste déroulante à cases à cocher
+
+Le bouton **Catalogue** ouvre et ferme la liste. Elle contient une case pour **Mes observations** et une case par catalogue.
+
+- [ ] Cocher **Messier**, puis **NGC** sans rouvrir la liste. Les objets des deux catalogues s’affichent.
+- [ ] Fermer la liste, puis la rouvrir. Les deux cases restent cochées. Décocher **NGC** laisse **Messier** actif.
+- [ ] Au clavier, ouvrir la liste avec Entrée, atteindre une case avec Tab et la cocher avec Espace. Échap ferme la liste et ramène le focus au bouton **Catalogue**.
+
 ## À réaliser — Ajouter IC, LDN et Sharpless au menu Catalogue
 
 | Préfixe | Nom du catalogue | Objets répertoriés |

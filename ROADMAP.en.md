@@ -2,6 +2,14 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Group catalogue checkboxes in a drop-down list
+
+The **Catalogue** button opens and closes the list. The list contains one checkbox for **My observations** and one for each catalogue.
+
+- [ ] Check **Messier**, then **NGC**, without reopening the list. Objects from both catalogues appear.
+- [ ] Close the list and open it again. Both boxes stay checked. Clear **NGC** and check that **Messier** stays active.
+- [ ] Use Enter to open the list, Tab to reach a checkbox and Space to check it. Escape closes the list and returns focus to the **Catalogue** button.
+
 ## Planned — Add IC, LDN and Sharpless to the Catalogue menu
 
 | Prefix | Catalogue name | Objects listed |
