@@ -599,7 +599,8 @@ function positionAstrometryButton(matrix, visiblePhoto){
   let [left,top]=corner;
   for(const neighbor of [corners[(i+1)%4],corners[(i+3)%4]]){
     const dx=neighbor[0]-corner[0],dy=neighbor[1]-corner[1];
-    const fraction=Math.min(0.5,26/(Math.hypot(dx,dy)||1));
+    const inset=Math.abs(dx)>=Math.abs(dy) ? 52 : 28;
+    const fraction=Math.min(0.5,inset/(Math.hypot(dx,dy)||1));
     left+=dx*fraction;
     top+=dy*fraction;
   }
