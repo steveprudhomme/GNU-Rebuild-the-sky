@@ -2,6 +2,12 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Illustrer l’utilisation de Google Cardboard dans le manuel
+
+- [ ] À l’étape « Choisis **Google Cardboard** », ajouter une capture de l’atlas sur téléphone en mode paysage. Montrer le bouton qui ouvre ce mode.
+- [ ] Avant l’étape où le lecteur place son téléphone dans la visionneuse, montrer les deux vues du ciel, une pour chaque œil. Indiquer dans la légende où trouver **Quitter Cardboard** pour revenir à la carte.
+- [ ] Dans chaque version du manuel, utiliser des captures dans la langue du lecteur. Ajouter une courte légende et un texte de remplacement à chaque image. Vérifier que les boutons restent lisibles sur un écran de téléphone.
+
 ## À réaliser — Regrouper les catalogues dans une liste déroulante à cases à cocher
 
 Le bouton **Catalogue** ouvre et ferme la liste. Elle contient une case pour **Mes observations** et une case par catalogue.

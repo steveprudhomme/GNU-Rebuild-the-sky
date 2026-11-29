@@ -2,6 +2,12 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Illustrate the Google Cardboard instructions in the handbook
+
+- [ ] At the “Choose **Google Cardboard**” step, add a screenshot of the atlas on a phone in landscape mode. Show the button that opens this mode.
+- [ ] Before the reader puts the phone in the viewer, show the two sky views, one for each eye. Use the caption to point out **Exit Cardboard**, which returns the reader to the map.
+- [ ] Use screenshots in the reader’s language for each handbook. Give each image a short caption and alternative text. Check that the buttons are readable on a phone screen.
+
 ## Planned — Group catalogue checkboxes in a drop-down list
 
 The **Catalogue** button opens and closes the list. The list contains one checkbox for **My observations** and one for each catalogue.
