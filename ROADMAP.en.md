@@ -2,6 +2,13 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Show the Meta Quest and Google Cardboard icons in the menu
+
+- [ ] Replace the visible **VR mode** label with the existing **Meta Quest** icon. Replace the visible **Google Cardboard** label with the existing viewer icon.
+- [ ] Check that each button opens the corresponding mode with a mouse, touch or keyboard.
+- [ ] Give each button an accessible name in the interface language. In English, the screen reader announces **Enter Meta Quest mode** or **Enter Google Cardboard mode**.
+- [ ] Update the steps and screenshots in both handbooks so readers can recognize each icon.
+
 ## Planned — Review the handbook content against ISO/IEC/IEEE 26514:2022
 
 The French and English user handbooks must meet the applicable content requirements of **ISO/IEC/IEEE 26514:2022**. [Official standard overview](https://www.iso.org/standard/77451.html)

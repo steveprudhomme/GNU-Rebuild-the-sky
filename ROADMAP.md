@@ -2,6 +2,13 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Afficher les icônes Meta Quest et Google Cardboard dans le menu
+
+- [ ] Sur le bouton **Mode VR**, remplacer le texte visible par l’icône existante de **Meta Quest**. Sur le bouton **Google Cardboard**, utiliser l’icône existante de la visionneuse.
+- [ ] Vérifier que chaque bouton ouvre le mode correspondant, au clic, au toucher et au clavier.
+- [ ] Donner à chaque bouton un nom accessible dans la langue de l’interface. En français, le lecteur d’écran annonce **Activer le mode Meta Quest** ou **Activer le mode Google Cardboard**.
+- [ ] Mettre à jour les étapes et les captures du manuel dans les deux langues pour que le lecteur puisse reconnaître chaque icône.
+
 ## À réaliser — Vérifier le contenu du manuel selon ISO/IEC/IEEE 26514:2022
 
 Le manuel de l’utilisateur doit respecter les exigences de contenu applicables de la norme **ISO/IEC/IEEE 26514:2022**, en français et en anglais. [Fiche officielle de la norme](https://www.iso.org/standard/77451.html)
