@@ -251,6 +251,7 @@ function draw(view,projection,earth,height){
     }
     if(texture===r.texture)r.used=performance.now();
   }
+  if(!state.session)positionAstrometryButton(world, rows.includes(state.current));
   gl.disable(gl.BLEND);
   for(const r of state.rows){
     if(r.texture && performance.now()-(r.used??performance.now())>2500){
@@ -576,16 +577,49 @@ async function loadFieldStars(){
   if(!response.ok)throw Error("field-stars.json");
   return (await response.json()).map(([name,ra,dec])=>({name,center:direction(ra,dec)}));
 }
+let astrometryButton;
+function positionAstrometryButton(matrix, visiblePhoto){
+  if(!astrometryButton)return;
+  const photo=state.current;
+  astrometryButton.hidden=true;
+  if(!visiblePhoto || !(photo.preview || photo.texture))return;
+  const n=state.grid, last=photo.vertices.length-1;
+  const corners=[];
+  for(const index of [0,n,last,last-n]){
+    const [x,y,z]=photo.vertices[index];
+    const clip=i=>matrix[i]*x+matrix[i+4]*y+matrix[i+8]*z+matrix[i+12];
+    const w=clip(3);
+    if(w<=0)return;
+    corners.push([(1+clip(0)/w)*canvas.clientWidth/2,(1-clip(1)/w)*canvas.clientHeight/2]);
+  }
+  // Find the displayed lower-left corner even when the exposure is rotated.
+  const score=([x,y])=>y-x;
+  const corner=corners.reduce((best,p)=>score(p)>score(best)?p:best);
+  const i=corners.indexOf(corner);
+  let [left,top]=corner;
+  for(const neighbor of [corners[(i+1)%4],corners[(i+3)%4]]){
+    const dx=neighbor[0]-corner[0],dy=neighbor[1]-corner[1];
+    const fraction=Math.min(0.5,26/(Math.hypot(dx,dy)||1));
+    left+=dx*fraction;
+    top+=dy*fraction;
+  }
+  if(left<0 || top<0 || left>canvas.clientWidth || top>canvas.clientHeight)return;
+  astrometryButton.style.left=left+"px";
+  astrometryButton.style.top=top+"px";
+  astrometryButton.hidden=false;
+}
 function showAstrometryControl(photo){
+  astrometryButton?.remove();
   const button=document.createElement("button");
   button.className="astrometry";
   button.type="button";
   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><g transform="rotate(-40 16 16)"><rect x="6" y="12" width="20" height="8" rx="1"/><path d="M10 12v4m4-4v3m4-3v4m4-4v3"/></g></svg>';
-  button.append(document.createTextNode(translate("Astrométrie")));
   button.title=translate("Astrométrie");
   button.setAttribute("aria-label",translate("Astrométrie")+" · "+photo.name);
   button.setAttribute("aria-pressed",String(Boolean(photo.showAnnotations)));
-  $("detail").append(button);
+  button.hidden=true;
+  canvas.after(button);
+  astrometryButton=button;
   button.onclick=async()=>{
     button.disabled=true;
     try{
