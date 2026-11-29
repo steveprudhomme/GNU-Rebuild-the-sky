@@ -2,6 +2,18 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Add IC, LDN and Sharpless to the Catalogue menu
+
+| Prefix | Catalogue name | Objects listed |
+| --- | --- | --- |
+| **IC** | *Index Catalogue*, by John Dreyer | A supplement to the *New General Catalogue* (NGC). It lists galaxies, star clusters and nebulae, among other deep-sky objects. [IC reference (PDF)](https://gzhls.at/blob/ldb/8/a/b/3/af1a9c63b2e574f678d8cc6609601d2624fc.pdf) |
+| **LDN** | *Lynds’ Catalogue of Dark Nebulae*, by Beverly T. Lynds (1962) | Dark nebulae. These dust clouds block some of the light from stars and nebulae behind them. [NASA catalogue entry for LDN](https://heasarc.gsfc.nasa.gov/W3Browse/nebula-catalog/ldn.html) |
+| **Sh2** or **Sh 2** | Stewart Sharpless’s second catalogue (1959) | H II regions. In these nebulae, hot stars ionize hydrogen and the gas emits light. In **Sh2-155**, **2** identifies the second catalogue and **155** is the object number. |
+
+- [ ] In **Catalogue**, provide one checkbox per catalogue. Checking all three shows all three catalogues together.
+- [ ] Search for **IC 4617**, then **LDN 1235**. Choose each result to centre the map on the object.
+- [ ] Search for **Sh2-155**, then **Sh 2-155**. Both searches lead to the same object.
+
 ## Planned — Enrich astrometric annotations on each Seestar photo
 
 The **Astrometry** button shows a ruler inside a circle in the lower-left corner of the photo. Use it to show or hide known objects in the field. The annotations should answer two questions. **What is this object? Where is it in my photo?**

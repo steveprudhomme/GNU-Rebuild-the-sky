@@ -2,6 +2,18 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Ajouter IC, LDN et Sharpless au menu Catalogue
+
+| Préfixe | Nom du catalogue | Objets répertoriés |
+| --- | --- | --- |
+| **IC** | *Index Catalogue*, de John Dreyer | Complément au *New General Catalogue* (NGC). Il répertorie notamment des galaxies, des amas d’étoiles et des nébuleuses. [Référence IC (PDF)](https://gzhls.at/blob/ldb/8/a/b/3/af1a9c63b2e574f678d8cc6609601d2624fc.pdf) |
+| **LDN** | *Lynds’ Catalogue of Dark Nebulae*, de Beverly T. Lynds (1962) | Nébuleuses obscures. Ces nuages de poussière masquent une partie de la lumière des étoiles et des nébuleuses situées derrière eux. [Notice du catalogue LDN (NASA)](https://heasarc.gsfc.nasa.gov/W3Browse/nebula-catalog/ldn.html) |
+| **Sh2** ou **Sh 2** | Deuxième catalogue de Stewart Sharpless (1959) | Régions H II. Dans ces nébuleuses, des étoiles chaudes ionisent l’hydrogène et le gaz émet de la lumière. Dans **Sh2-155**, le **2** désigne le deuxième catalogue et **155** le numéro de l’objet. |
+
+- [ ] Dans **Catalogue**, proposer une case par catalogue. Cocher les trois cases affiche les trois catalogues ensemble.
+- [ ] Rechercher **IC 4617**, puis **LDN 1235**. Choisir chaque résultat pour centrer la carte sur l’objet.
+- [ ] Rechercher **Sh2-155**, puis **Sh 2-155**. Les deux recherches mènent au même objet.
+
 ## À réaliser — Enrichir les annotations astrométriques de chaque photo Seestar
 
 Le bouton **Astrométrie**, représenté par une règle dans un cercle et ancré dans le coin inférieur gauche de la photo, permet d’afficher ou de masquer les objets célestes connus dans le champ. Les annotations doivent permettre de répondre à deux questions : **quel est cet objet et où se trouve-t-il sur ma photo ?**
