@@ -667,15 +667,14 @@ let astrometryButton;
 function positionAstrometryButton(matrix, visiblePhoto){
   if(!astrometryButton)return;
   const photo=state.current;
-  astrometryButton.hidden=true;
-  if(!visiblePhoto || !(photo.preview || photo.texture))return;
+  if(!visiblePhoto || !(photo.preview || photo.texture)){astrometryButton.hidden=true;return;}
   const n=state.grid, last=photo.vertices.length-1;
   const corners=[];
   for(const index of [0,n,last,last-n]){
     const [x,y,z]=photo.vertices[index];
     const clip=i=>matrix[i]*x+matrix[i+4]*y+matrix[i+8]*z+matrix[i+12];
     const w=clip(3);
-    if(w<=0)return;
+    if(w<=0){astrometryButton.hidden=true;return;}
     corners.push([(1+clip(0)/w)*canvas.clientWidth/2,(1-clip(1)/w)*canvas.clientHeight/2]);
   }
   // Find the displayed lower-left corner even when the exposure is rotated.
@@ -696,7 +695,7 @@ function positionAstrometryButton(matrix, visiblePhoto){
   const clip=k=>matrix[k]*point[0]+matrix[k+4]*point[1]+matrix[k+8]*point[2]+matrix[k+12];
   const w=clip(3);
   const left=(1+clip(0)/w)*canvas.clientWidth/2,top=(1-clip(1)/w)*canvas.clientHeight/2;
-  if(w<=0 || left<0 || top<0 || left>canvas.clientWidth || top>canvas.clientHeight)return;
+  if(w<=0 || left<0 || top<0 || left>canvas.clientWidth || top>canvas.clientHeight){astrometryButton.hidden=true;return;}
   // Fit the visible disc between the anchor and the two adjacent photo edges.
   const [x,y]=corners[i];
   const edgeDistance=([ex,ey])=>Math.abs((ex-x)*(top-y)-(ey-y)*(left-x))/(Math.hypot(ex-x,ey-y)||1);

@@ -2,7 +2,7 @@
 const cache=new Map();
 async function catalogue(key){
   if(!cache.has(key)){
-    const request=fetch("catalog-data/"+key+".json").then(response=>{
+    const request=fetch(key==="named"?"field-stars.json":"catalog-data/"+key+".json").then(response=>{
       if(!response.ok)throw Error(key);
       return response.json();
     }).catch(error=>{cache.delete(key);throw error;});
@@ -18,7 +18,7 @@ export async function fieldObjects(photo,contains,direction,translate,extra=[]){
   const band=d=>Math.min(17,Math.max(0,Math.floor((d+90)/10)));
   const requests=[];
   for(let i=band(dec-span);i<=band(dec+span);i++)requests.push(catalogue("hd-"+i));
-  const [objects,...bands]=await Promise.all([catalogue("dso"),...requests]);
+  const [objects,named,...bands]=await Promise.all([catalogue("dso"),catalogue("named"),...requests]);
   const observed=[],seen=new Set();
   const normalize=s=>s.toUpperCase().replace(/\s/g,"");
   const target=normalize(photo.name);
@@ -33,6 +33,13 @@ export async function fieldObjects(photo,contains,direction,translate,extra=[]){
   for(const obj of objects)add(obj,obj.name.split(/[ -]/)[0]+" · Stellarium");
   for(const obj of extra)add(obj,obj.name.split(" ")[0]+" · MyWorks");
   for(const stars of bands)for(const [id,ra,dec,mag] of stars)add({name:"HD "+id,alias:"",ra,dec,mag,kind:"Étoile"},"HD · Hipparcos");
+  for(const [name,ra,dec] of named){
+    const center=direction(ra,dec);
+    if(!contains(photo,center))continue;
+    const match=observed.find(o=>o.name.startsWith("HD ") && Math.hypot(...center.map((v,i)=>v-o.center[i]))<0.000005);
+    if(match){match.label+=" · "+name;match.target ||= normalize(name)===target;}
+    else add({name,ra,dec,kind:"Étoile"},"MyWorks");
+  }
   observed.sort((a,b)=>Number(b.target)-Number(a.target) || Number(a.name.startsWith("HD "))-Number(b.name.startsWith("HD ")) || (a.mag??Infinity)-(b.mag??Infinity));
   return observed;
 }
