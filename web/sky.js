@@ -359,32 +359,42 @@ function pickPhoto(ray){
   // Promouvoir la prise la plus en arrière permet de parcourir toutes les superpositions.
   if(hits.length)choose(hits[0],false);
 }
-let drag=null;
+const pointers=new Map();
+let didDrag=false;
 canvas.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(e.button!==0 || pointers.size>=2)return;
   canvas.setPointerCapture(e.pointerId);
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  didDrag=pointers.size>1;
 };
 canvas.onpointermove=e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
-  drag.moved=true;
-  const factor=state.fov*rad/canvas.clientHeight;
-  state.az-=(e.clientX-drag.lastX)*factor/Math.max(.12,Math.cos(state.alt));
-  state.alt=Math.max(-Math.PI/2,Math.min(Math.PI/2,state.alt+(e.clientY-drag.lastY)*factor));
-  drag.lastX=e.clientX;drag.lastY=e.clientY;
+  const previous=pointers.get(e.pointerId);
+  if(!previous)return;
+  const dx=e.clientX-previous[0],dy=e.clientY-previous[1];
+  if(pointers.size===2){
+    const other=[...pointers.values()].find(point=>point!==previous);
+    const before=Math.hypot(previous[0]-other[0],previous[1]-other[1]);
+    const after=Math.hypot(e.clientX-other[0],e.clientY-other[1]);
+    if(before>1 && after>1)zoom(state.fov*before/after);
+  }else{
+    if(!didDrag && Math.hypot(dx,dy)<5)return;
+    didDrag=true;
+    const factor=state.fov*rad/canvas.clientHeight;
+    state.az-=dx*factor/Math.max(.12,Math.cos(state.alt));
+    state.alt=Math.max(-Math.PI/2,Math.min(Math.PI/2,state.alt+dy*factor));
+  }
+  pointers.set(e.pointerId,[e.clientX,e.clientY]);
 };
 canvas.onpointerup=e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  if(!drag.moved){
+  if(!pointers.delete(e.pointerId))return;
+  if(!didDrag){
     const box=canvas.getBoundingClientRect(),scale=Math.tan(state.fov*rad/2);
     const v=[(2*(e.clientX-box.left)-box.width)/box.height*scale,(1-2*(e.clientY-box.top)/box.height)*scale,-1];
     const norm=Math.hypot(...v);
     pickPhoto(inverseRotation(mul(camera(state.az,state.alt),basis(localAxes())),v.map(a=>a/norm)));
   }
-  drag=null;
 };
-canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null;};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
 canvas.onwheel=e=>{e.preventDefault();zoom(state.fov*Math.exp(Math.sign(e.deltaY)*.15));};
 canvas.onkeydown=e=>{
   const step=state.fov*rad/12;
