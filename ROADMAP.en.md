@@ -2,6 +2,14 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Review the handbook content against ISO/IEC/IEEE 26514:2022
+
+The French and English user handbooks must meet the applicable content requirements of **ISO/IEC/IEEE 26514:2022**. [Official standard overview](https://www.iso.org/standard/77451.html)
+
+- [ ] Identify the content requirements in the text of the standard. For each one, list the relevant section in each handbook or explain why the requirement does not apply to the atlas.
+- [ ] Add missing content. Check the needs of atlas users, from opening the atlas for the first time to finding out why an imported photo is missing.
+- [ ] Review both handbooks with the same checklist. Record the results and correct any gaps before closing this milestone.
+
 ## Planned — Illustrate the Google Cardboard instructions in the handbook
 
 - [ ] At the “Choose **Google Cardboard**” step, add a screenshot of the atlas on a phone in landscape mode. Show the button that opens this mode.

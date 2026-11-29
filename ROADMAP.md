@@ -2,6 +2,14 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Vérifier le contenu du manuel selon ISO/IEC/IEEE 26514:2022
+
+Le manuel de l’utilisateur doit respecter les exigences de contenu applicables de la norme **ISO/IEC/IEEE 26514:2022**, en français et en anglais. [Fiche officielle de la norme](https://www.iso.org/standard/77451.html)
+
+- [ ] Relever les exigences de contenu dans le texte de la norme. Pour chacune, indiquer la section correspondante dans chaque manuel ou expliquer pourquoi elle ne s’applique pas à l’atlas.
+- [ ] Compléter les sections manquantes. Vérifier notamment les besoins propres à l’atlas, du premier lancement au dépannage d’une photo absente après l’importation.
+- [ ] Vérifier les deux versions du manuel avec la même grille. Consigner le résultat de la revue et corriger les écarts avant de clore le jalon.
+
 ## À réaliser — Illustrer l’utilisation de Google Cardboard dans le manuel
 
 - [ ] À l’étape « Choisis **Google Cardboard** », ajouter une capture de l’atlas sur téléphone en mode paysage. Montrer le bouton qui ouvre ce mode.
