@@ -23,8 +23,8 @@ function camera(az,alt){
   const c=Math.cos(az),s=Math.sin(az),h=Math.cos(alt),v=Math.sin(alt);
   return basis([[c,0,s],[-s*v,h,c*v],[-s*h,-v,c*h]]);
 }
-function perspective(aspect){
-  const f=1/Math.tan(state.fov*rad/2);
+function perspective(aspect,fov=state.fov){
+  const f=1/Math.tan(fov*rad/2);
   return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,-1.002,-1,0,0,-0.02002,0]);
 }
 function dialog(title,lines){
@@ -251,7 +251,7 @@ function draw(view,projection,earth,height){
     }
     if(texture===r.texture)r.used=performance.now();
   }
-  if(!state.session)positionAstrometryButton(world, rows.includes(state.current));
+  if(!state.session && !cardboard)positionAstrometryButton(world, rows.includes(state.current));
   gl.disable(gl.BLEND);
   for(const r of state.rows){
     if(r.texture && performance.now()-(r.used??performance.now())>2500){
@@ -274,7 +274,14 @@ function desktop(){
   const scale=Math.min(devicePixelRatio,2),w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
-  draw(camera(state.az,state.alt),perspective(w/h),basis(localAxes()),h);
+  if(cardboard){
+    const earth=basis(localAxes()),half=Math.floor(w/2);
+    for(const x of [0,half]){
+      const width=x===0?half:w-half;
+      gl.viewport(x,0,width,h);
+      draw(cardboard.view,perspective(width/h,78),earth,h);
+    }
+  }else draw(camera(state.az,state.alt),perspective(w/h),basis(localAxes()),h);
   $("bearing").textContent="Az "+((state.az/rad%360+360)%360).toFixed(1)+"°   Alt "+(state.alt/rad).toFixed(1)+"°";
   requestAnimationFrame(desktop);
 }
@@ -406,6 +413,57 @@ canvas.onkeydown=e=>{
 $("center").onclick=center;$("plus").onclick=()=>zoom(state.fov/1.5);$("minus").onclick=()=>zoom(state.fov*1.5);
 $("horizon").onchange=()=>{state.horizon=$("horizon").checked;};
 $("search").oninput=list;
+let cardboard=null;
+const sensorMessage="Ouvre l’atlas en HTTPS sur un téléphone avec capteur de mouvement. Autorise le mouvement dans le navigateur.";
+function stopCardboard(){
+  if(!cardboard)return;
+  clearTimeout(cardboard.timer);
+  window.removeEventListener("deviceorientation",orientCardboard);
+  cardboard=null;
+  document.body.classList.remove("cardboard");
+  $("leave-cardboard").hidden=true;
+  $("cardboard").focus();
+}
+function orientCardboard(event){
+  if(![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
+  const a=event.alpha*rad,b=event.beta*rad,g=event.gamma*rad;
+  const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+  // Intrinsic Z-X-Y rotation from the device frame into the Earth frame.
+  const rotation=basis([[ca*cg-sa*sb*sg,-sa*cb,ca*sg+sa*sb*cg],
+    [sa*cg+ca*sb*sg,ca*cb,sa*sg-ca*sb*cg],[-cb*sg,sb,cb*cg]]);
+  const angle=(screen.orientation?.angle??window.orientation??0)*rad;
+  const c=Math.cos(angle),s=Math.sin(angle);
+  const pose=mul(rotation,basis([[c,s,0],[-s,c,0],[0,0,1]]));
+  if(!cardboard.origin || cardboard.angle!==angle){
+    cardboard.origin=pose;
+    cardboard.angle=angle;
+  }
+  clearTimeout(cardboard.timer);
+  const inverse=basis([[pose[0],pose[1],pose[2]],[pose[4],pose[5],pose[6]],[pose[8],pose[9],pose[10]]]);
+  cardboard.view=mul(inverse,mul(cardboard.origin,cardboard.start));
+}
+$("cardboard").onclick=async()=>{
+  try{
+    if(!gl || !window.isSecureContext || !window.DeviceOrientationEvent)throw Error();
+    if(DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission()!=="granted")throw Error();
+    const start=camera(state.az,state.alt);
+    cardboard={start,view:start};
+    document.body.classList.add("cardboard");
+    $("leave-cardboard").hidden=false;
+    $("leave-cardboard").focus();
+    window.addEventListener("deviceorientation",orientCardboard);
+    cardboard.timer=setTimeout(()=>{
+      stopCardboard();
+      dialog("Google Cardboard",[translate(sensorMessage)]);
+    },5000);
+  }catch{
+    stopCardboard();
+    dialog("Google Cardboard",[translate(sensorMessage)]);
+  }
+};
+$("leave-cardboard").onclick=stopCardboard;
+window.addEventListener("keydown",e=>{if(e.key==="Escape")stopCardboard();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCardboard();});
 $("vr").onclick=async()=>{
   let session;
   try{
