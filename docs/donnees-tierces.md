@@ -22,3 +22,5 @@ Les positions NGC et Caldwell proviennent des tables NGCObjects.xls et CaldwellO
 Les repères stellaires proviennent des 10 384 entrées de la liste NexStar 5 & 8 de MyWorks. Les positions utilisent le catalogue et le WCS de la photo. Un repère ne confirme pas une détection dans l’image.
 
 Mesure sur ce PC sous Windows, avec un serveur HTTP local. Après une lecture initiale, la médiane de dix téléchargements avec lecture du JSON en Python était de 6,28 ms pour NGC (7 840 entrées, 662 084 octets) et de 0,87 ms pour Caldwell (109 entrées, 9 074 octets). Le temps sur Internet dépend de la connexion.
+
+[Oculus / Google Cardboard · Simple Icons 9.0.0 (CC0)](https://github.com/simple-icons/simple-icons/tree/9.0.0/icons)

@@ -1,4 +1,5 @@
 const english = new Map([
+  ["Activer le mode Meta Quest","Enter Meta Quest mode"], ["Activer le mode Google Cardboard","Enter Google Cardboard mode"],
   ["Quitter Cardboard","Exit Cardboard"],
   ["Ouvre l’atlas en HTTPS sur un téléphone avec capteur de mouvement. Autorise le mouvement dans le navigateur.","Open the atlas over HTTPS on a phone with a motion sensor. Allow motion access in the browser."],
   ["Astrométrie","Astrometry"], ["Annotations indisponibles.","Annotations unavailable."],

@@ -317,6 +317,14 @@ function choose(r,recenter=true){
   showAstrometryControl(r);
   if(recenter)center();
 }
+$("catalog-picker").addEventListener("beforetoggle",event=>{
+  if(event.newState!=="open")return;
+  const box=$("catalog-toggle").getBoundingClientRect();
+  const menu=$("catalog-picker");
+  menu.style.left=box.left+"px";
+  if(innerHeight-box.bottom<270){menu.style.top="auto";menu.style.bottom=(innerHeight-box.top)+"px";}
+  else {menu.style.top=box.bottom+"px";menu.style.bottom="auto";}
+});
 function list(){
   const q=$("search").value.trim().toLocaleLowerCase().replace(/\s/g,"");
   $("list").replaceChildren();

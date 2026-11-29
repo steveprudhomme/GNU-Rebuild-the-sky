@@ -22,3 +22,5 @@ NGC and Caldwell positions come from the MyWorks tables NGCObjects.xls and Caldw
 Per-photo star markers use 10,384 entries from the MyWorks NexStar 5 & 8 Star List. Markers use catalogue positions and the image WCS. They do not confirm a detection in the image.
 
 Measured on this Windows PC with a local HTTP server. After one warm-up read, the median of ten downloads including JSON decoding in Python was 6.28 ms for NGC (7,840 entries, 662,084 bytes) and 0.87 ms for Caldwell (109 entries, 9,074 bytes). Internet loading time depends on the connection.
+
+[Oculus / Google Cardboard · Simple Icons 9.0.0 (CC0)](https://github.com/simple-icons/simple-icons/tree/9.0.0/icons)

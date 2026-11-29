@@ -30,3 +30,5 @@ body.cardboard canvas{pointer-events:none}
 body.cardboard .sky{position:fixed;inset:0;z-index:5}
 body.cardboard .sky>:not(canvas):not(#leave-cardboard){display:none}
 #leave-cardboard{position:absolute;bottom:4px;left:50%;transform:translateX(-50%)}
+
+#vr img,#cardboard img{display:block}#cardboard img{filter:invert(1)}#catalog-toggle{margin:8px 12px;text-align:left}#catalog-toggle::after{content:" ▾"}#catalog-picker{inset:auto;margin:0;position:fixed;background:#172229;color:#eef3f4;border:1px solid var(--line);border-radius:8px}#catalog-picker label{display:block;padding:5px}#catalog-picker .catalog-options{display:block}
