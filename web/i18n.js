@@ -57,6 +57,8 @@ const english = new Map([
   ["Voûte céleste interactive","Interactive sky"],
   ["CHAMP OBSERVÉ","FIELD OF VIEW"],
   ["Voûte céleste","Sky dome"],
+  ["Suivre les mouvements","Track motion"],
+  ["Autorisez les mouvements ou faites glisser le ciel avec le doigt.","Allow motion access or drag the sky with one finger."],
   ["Recentrer","Centre on target"],
   ["Élargir le champ","Zoom out"],
   ["Resserrer le champ","Zoom in"],

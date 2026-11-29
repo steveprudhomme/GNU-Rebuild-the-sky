@@ -74,6 +74,8 @@ In **Layers**, enable **Online high-resolution DSS2 images** to show Digitized S
 
 [DSS2 properties and credits](https://cdn.skies.esac.esa.int/DSSColor/properties) · [IVOA HiPS standard](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)
 
-On a phone or tablet, spread two fingers to zoom in. Pinch to zoom out. In **? (Help)**, **Manual** opens the activities and **Import report** shows the results. For Google Cardboard, open the HTTPS demo on a phone in landscape mode. Tap **Google Cardboard**, allow motion access and place the phone in the viewer. Tap **Exit Cardboard** to return.
+On a phone or tablet, spread two fingers to zoom in. Pinch to zoom out. In **? (Help)**, **Manual** opens the activities and **Import report** shows the results. For Google Cardboard, open the HTTPS demo on a phone in landscape mode. Tap **Google Cardboard**, select **Track motion**, allow motion access and place the phone in the viewer. Tap **Exit Cardboard** to return.
 
 On a computer, select a photo. To see its markers, select the ruler on the photo. Then select the Cardboard icon. Each eye shows the chosen field and its markers. Hold the left mouse button and drag to move the sky. Use the wheel to zoom. Press Escape to exit Cardboard. On a phone, drag with one finger if motion tracking is unavailable.
+
+On iPhone, open Cardboard with a photo selected. The photo stays in view while you turn your phone. When the phone is in position, tap **Track motion** to look around with your head. Tap **Centre on target** to find the photo again.

@@ -6,6 +6,10 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.6.1 — 2026-11-29
+
+Sur téléphone, Cardboard cadre la photo avant d’activer le suivi des mouvements. Recentrer retrouve la cible. Une miniature permet de voir la prise pendant le chargement.
+
 ## 0.6.0 — 2026-11-29
 
 Cardboard conserve le zoom et les annotations de la photo dans les deux vues. Sur ordinateur, faites glisser la souris pour explorer le ciel et utilisez la molette pour zoomer.

@@ -1,5 +1,5 @@
-import {t as translate} from "./i18n.js";
-import {inPhoto,fieldObjects,createMarkers,placeMarkers} from "./annotations.js?v=0.6.0";
+import {t as translate} from "./i18n.js?v=0.6.1";
+import {inPhoto,fieldObjects,createMarkers,placeMarkers} from "./annotations.js?v=0.6.1";
 const $ = id => document.getElementById(id);
 const canvas = $("sky"), rad = Math.PI/180;
 const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
@@ -33,7 +33,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.6.0",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.6.1",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -210,7 +210,8 @@ $("polaris").onclick=()=>{
 let pending=0;
 function requestTexture(row,small=false){
   const slot=small?"preview":"texture";
-  if(row.loading||row.failed||pending>=3)return;
+  const failed=small?"previewFailed":"textureFailed";
+  if(row.loading||row[failed]||pending>=3)return;
   row.loading=true;pending++;
   const im=new Image();
   im.onload=()=>{
@@ -219,10 +220,21 @@ function requestTexture(row,small=false){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+    const maxSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    if(im.naturalWidth>maxSize || im.naturalHeight>maxSize){
+      gl.deleteTexture(t);
+      row[failed]=true;
+      return;
+    }
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+    if(gl.getError()!==gl.NO_ERROR){
+      gl.deleteTexture(t);
+      row[failed]=true;
+      return;
+    }
     row[slot]=t;row.used=performance.now();
   };
-  im.onerror=()=>{pending--;row.failed=true;$("notice").textContent=translate("Une photographie est illisible.");};
+  im.onerror=()=>{pending--;row.loading=false;row[failed]=true;$("notice").textContent=translate("Une photographie est illisible.");};
   im.src="atlas/"+(small?row.tex.replace(".jpg","-sm.jpg"):row.tex);
 }
 function bind(b){
@@ -247,8 +259,12 @@ function draw(view,projection,earth,height,eye=null){
   if(opacity<1){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
   for(const r of rows){
     const small=Boolean(state.session) || r.radius/rad*2*canvas.height/state.fov<60;
-    const texture=small?(r.preview||r.texture):r.texture;
-    if(!texture){requestTexture(r,small);continue;}
+    const texture=small?(r.preview||r.texture):(r.texture||r.preview);
+    if(!texture){
+      requestTexture(r,(small || Boolean(cardboard) || r.textureFailed) && !r.previewFailed);
+      continue;
+    }
+    if(!small && !r.texture)requestTexture(r);
     bind(r.mesh);gl.bindTexture(gl.TEXTURE_2D,texture);gl.drawElements(gl.TRIANGLES,indicesCount,gl.UNSIGNED_SHORT,0);
     if(background.strength>0 && background.texture){
       gl.uniform1i(solid,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,outline);
@@ -450,7 +466,7 @@ function stopCardboard(){
   cardboard=null;
   document.body.classList.remove("cardboard");
   pointers.clear();
-  $("leave-cardboard").hidden=true;
+  $("cardboard-tools").hidden=true;
   $("cardboard").focus();
 }
 function orientCardboard(event){
@@ -486,16 +502,49 @@ $("cardboard").onclick=async()=>{
   const session={eyes};
   cardboard=session;
   document.body.classList.add("cardboard");
-  $("leave-cardboard").hidden=false;
+  $("cardboard-tools").hidden=false;
+  $("track-cardboard").hidden=!window.DeviceOrientationEvent || !window.isSecureContext;
+  $("track-cardboard").disabled=false;
+  $("track-cardboard").setAttribute("aria-pressed","false");
+  if(state.current?.vertices){
+    const field=state.fov;
+    center();
+    zoom(field);
+    if(!state.current.preview && !state.current.texture)requestTexture(state.current,true);
+  }
   canvas.focus();
-  // A mouse or touch drag remains available when the device has no sensor.
+};
+$("recenter-cardboard").onclick=()=>{
+  if(!cardboard)return;
+  center();
+  cardboard.origin=null;
+  cardboard.rotation=null;
+};
+$("track-cardboard").onclick=async()=>{
+  const session=cardboard;
+  if(!session)return;
+  const button=$("track-cardboard");
+  if(button.getAttribute("aria-pressed")==="true"){
+    window.removeEventListener("deviceorientation",orientCardboard);
+    session.rotation=null;
+    session.origin=null;
+    button.setAttribute("aria-pressed","false");
+    return;
+  }
+  button.disabled=true;
   try{
     const sensor=window.DeviceOrientationEvent;
     if(!sensor || !window.isSecureContext)return;
-    if(sensor.requestPermission && await sensor.requestPermission()!=="granted")return;
-    if(cardboard===session)window.addEventListener("deviceorientation",orientCardboard);
+    if(sensor.requestPermission && await sensor.requestPermission()!=="granted")throw Error();
+    if(cardboard===session){
+      session.origin=null;
+      window.addEventListener("deviceorientation",orientCardboard);
+      button.setAttribute("aria-pressed","true");
+    }
   }catch{
-    // The browser declined motion access. Pointer navigation stays active.
+    if(cardboard===session)dialog(translate("Suivre les mouvements"),[translate("Autorisez les mouvements ou faites glisser le ciel avec le doigt.")]);
+  }finally{
+    if(cardboard===session)button.disabled=false;
   }
 };
 $("leave-cardboard").onclick=stopCardboard;

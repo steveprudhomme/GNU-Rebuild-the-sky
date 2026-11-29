@@ -6,6 +6,10 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.6.1 — 2026-11-29
+
+On phones, Cardboard centres the photo before motion tracking starts. Centre on target brings it back. A preview shows the exposure while the full image loads.
+
 ## 0.6.0 — 2026-11-29
 
 Cardboard keeps the photo zoom and annotations in both views. On a computer, drag to explore the sky and use the wheel to zoom.
