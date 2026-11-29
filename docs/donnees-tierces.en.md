@@ -20,3 +20,5 @@ To reproduce the bundled tiles, run `python scripts/build_reference.py "C:/Progr
 NGC and Caldwell positions come from the MyWorks tables NGCObjects.xls and CaldwellObjects.xls. Right ascension is converted from hours to degrees. The browser downloads each JSON file once per visit.
 
 Per-photo star markers use 10,384 entries from the MyWorks NexStar 5 & 8 Star List. Markers use catalogue positions and the image WCS. They do not confirm a detection in the image.
+
+Measured on this Windows PC with a local HTTP server. After one warm-up read, the median of ten downloads including JSON decoding in Python was 6.28 ms for NGC (7,840 entries, 662,084 bytes) and 0.87 ms for Caldwell (109 entries, 9,074 bytes). Internet loading time depends on the connection.

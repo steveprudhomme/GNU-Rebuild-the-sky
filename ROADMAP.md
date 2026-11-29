@@ -8,9 +8,11 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | --- | --- | --- |
 | Prochaine itération | Valider le parcours WebXR sur casque physique | Entrée et sortie VR, pointage d’une prise superposée et orientation de l’horizon |
 | Vérifié par tests | Consolider la prise en charge des variantes de fichiers Seestar | Jeux d’essai synthétiques couvrant rotations, distorsions et solutions WCS externes |
-| Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | Documenter la source des coordonnées et mesurer le temps de chargement |
+| Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | [Sources et mesures de chargement](docs/donnees-tierces.md) |
 
-## Fonctions prévues
+Le zoom et le suivi des mouvements ont été vérifiés par simulation. Les essais dans une visionneuse Cardboard et un casque Meta Quest physiques restent à faire.
+
+## Fonctions réalisées dans la version 0.4.0
 
 | Fonction | Comment la vérifier |
 | --- | --- |

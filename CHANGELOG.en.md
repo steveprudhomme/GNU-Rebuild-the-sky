@@ -6,6 +6,10 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.4.0 — 2026-11-28
+
+- Pinch to zoom on the map. Use Google Cardboard on a phone with motion tracking. Open the manual and import report from the Help menu.
+
 ## 0.3.2 — 2026-11-28
 
 ### Fixed

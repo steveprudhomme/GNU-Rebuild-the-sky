@@ -6,6 +6,10 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.4.0 — 2026-11-28
+
+- Zoom à deux doigts sur la carte. Mode Google Cardboard sur téléphone avec suivi des mouvements. Le menu Aide regroupe le manuel et le rapport d’importation.
+
 ## 0.3.2 — 2026-11-28
 
 ### Corrigé

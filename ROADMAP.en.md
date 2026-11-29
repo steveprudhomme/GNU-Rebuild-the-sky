@@ -8,9 +8,11 @@ This page shows what the team wants to improve. Each row describes one goal and 
 | --- | --- | --- |
 | Next iteration | Validate WebXR on a physical headset | Enter and exit VR, select overlapping exposures and check horizon orientation |
 | Tested | Support more Seestar file variants | Synthetic fixtures covering rotations, distortions and external WCS solutions |
-| Catalogues included | Add NGC and Caldwell alongside Messier | Document coordinate sources and measure loading time |
+| Catalogues included | Add NGC and Caldwell alongside Messier | [Sources and load times](docs/donnees-tierces.en.md) |
 
-## Planned features
+Simulated tests cover zoom and motion tracking. Tests in a physical Cardboard viewer and a Meta Quest headset are pending.
+
+## Implemented in 0.4.0
 
 | Feature | How to check it |
 | --- | --- |
