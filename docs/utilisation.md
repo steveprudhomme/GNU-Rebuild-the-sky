@@ -74,3 +74,5 @@ Dans **Calques**, **Photographies HD DSS2 en ligne** active les images du Digiti
 Pour une utilisation entièrement hors ligne, décocher cette option. Le panorama local et les étoiles s’affichent aussi pendant le téléchargement ou lorsque le serveur DSS2 est indisponible. Le navigateur ne transmet au serveur de tuiles que les requêtes pour les secteurs consultés.
 
 [Propriétés, crédits et origine des plaques DSS2](https://cdn.skies.esac.esa.int/DSSColor/properties) · [Standard HiPS de l’IVOA](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)
+
+Sur un téléphone ou une tablette, écartez deux doigts pour agrandir la carte. Rapprochez-les pour réduire le zoom. Dans **? (Aide)**, **Manuel** ouvre les activités et **Rapport d’importation** présente les résultats. Pour Google Cardboard, ouvrez la démonstration HTTPS sur un téléphone en mode paysage. Appuyez sur **Google Cardboard**, autorisez les mouvements et placez le téléphone dans la visionneuse. Appuyez sur **Quitter Cardboard** pour revenir.

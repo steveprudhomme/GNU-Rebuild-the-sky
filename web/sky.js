@@ -421,6 +421,7 @@ function stopCardboard(){
   window.removeEventListener("deviceorientation",orientCardboard);
   cardboard=null;
   document.body.classList.remove("cardboard");
+  canvas.inert=false;
   $("leave-cardboard").hidden=true;
   $("cardboard").focus();
 }
@@ -449,6 +450,7 @@ $("cardboard").onclick=async()=>{
     const start=camera(state.az,state.alt);
     cardboard={start,view:start};
     document.body.classList.add("cardboard");
+    canvas.inert=true;
     $("leave-cardboard").hidden=false;
     $("leave-cardboard").focus();
     window.addEventListener("deviceorientation",orientCardboard);
@@ -757,7 +759,7 @@ function prepareLabels(){
 function drawLabels(matrix,height){
   const occupied=new Set(), points=[], names=[];
   const scale=Math.min(2,Math.max(1,height/800));
-  const width=state.session ? height : canvas.width;
+  const width=cardboard ? canvas.width/2 : state.session ? height : canvas.width;
   function add(obj){
     if(names.length>=128)return;
     const [x,y,z]=obj.center;

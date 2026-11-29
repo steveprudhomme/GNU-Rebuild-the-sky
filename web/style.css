@@ -25,6 +25,8 @@
 
 #detail select,#detail button{pointer-events:auto}.astrometry{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#eef3f4;background:transparent}.astrometry[hidden]{display:none}.astrometry svg{width:var(--disc);height:var(--disc);border-radius:50%;background:#172229;color:var(--aqua)}.astrometry[aria-pressed="true"] svg{background:#275249;color:white}
 
+body.cardboard header,body.cardboard aside{display:none}
+body.cardboard canvas{pointer-events:none}
 body.cardboard .sky{position:fixed;inset:0;z-index:5}
 body.cardboard .sky>:not(canvas):not(#leave-cardboard){display:none}
 #leave-cardboard{position:absolute;bottom:4px;left:50%;transform:translateX(-50%)}
