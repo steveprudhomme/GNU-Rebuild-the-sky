@@ -2,6 +2,35 @@
 
 [English](ROADMAP.en.md)
 
+## À réaliser — Enrichir les annotations astrométriques de chaque photo Seestar
+
+Le bouton **Astrométrie**, représenté par une règle dans un cercle et ancré dans le coin inférieur gauche de la photo, permet d’afficher ou de masquer les objets célestes connus dans le champ. Les annotations doivent permettre de répondre à deux questions : **quel est cet objet et où se trouve-t-il sur ma photo ?**
+
+### Position et sélection des objets
+
+- Utiliser la solution astrométrique **WCS de la photo** pour déterminer son champ et convertir les coordonnées célestes de chaque objet en position dans l’image. Si la calibration manque, afficher **« Résolution astrométrique requise »**.
+- Séparer la reconnaissance du champ du choix des étiquettes. Une étoile peut servir à calibrer la photo sans recevoir de nom. Pour les annotations proposées, interroger le **catalogue Henry Draper (HD)** pour les étoiles et les **catalogues Messier, NGC et IC** pour les objets du ciel profond.
+- En cas de forte densité, conserver en priorité l’étiquette de la cible photographiée. Pour les étoiles dont les noms se chevaucheraient, privilégier celle dont la magnitude cataloguée est la plus brillante, lorsque cette donnée est disponible. Afficher davantage de noms à mesure que le zoom libère de l’espace.
+- Permettre de sélectionner un repère pour consulter son **nom, ses autres désignations, son type, ses coordonnées et le catalogue source**. Indiquer que le repère correspond à une position cataloguée, même lorsque l’objet est trop faible pour être discerné sur la photo.
+
+### Représentation sur la photo
+
+| Élément | Comportement attendu |
+| --- | --- |
+| **Étoile identifiée** | Centrer un petit anneau vert sur sa position et placer son identifiant à proximité. Garder l’anneau lisible au zoom. Son diamètre sert au repérage. |
+| **Amas, galaxie ou nébuleuse** | Tracer un cercle correspondant à la taille angulaire cataloguée, ou une ellipse si les deux axes et l’angle de position sont connus. Si les dimensions manquent, utiliser un simple repère de position. |
+| **Objet ayant plusieurs noms** | Afficher une seule étiquette par objet, par exemple **M13 · NGC 6205 · Amas d’Hercule**. Si une étoile distincte se projette au même endroit, conserver son propre repère et décaler son texte. |
+| **Lignes de constellation** | Prévoir une commande indépendante. Tracer les segments à partir d’une source documentée. L’origine de la diagonale verte sur la photo de référence de M13 reste à confirmer. |
+| **Zoom, rotation et déplacement** | Garder chaque repère sur le même point de la photo, y compris au zoom à deux doigts. Les contours des objets étendus grandissent avec l’image et les étiquettes restent lisibles. |
+
+### Critères d’acceptation sur la photo de M13
+
+- [ ] **M13 / NGC 6205** reçoit un seul contour autour de l’amas. Son nom reste lisible malgré la présence d’un repère stellaire près du centre.
+- [ ] **NGC 6207** et **IC 4617** apparaissent à leurs positions respectives. Le contour de NGC 6207 est plus grand que celui d’IC 4617, conformément à leurs dimensions cataloguées.
+- [ ] Les quatre étoiles de référence sont identifiables : **HD 151023** en haut à droite, **HD 151086** à gauche, **HD 150998** au centre gauche et **HD 150679** en bas de la photo.
+- [ ] Après un zoom ou une rotation, chaque anneau reste centré sur son étoile. Les contours de M13 et des deux galaxies suivent la même transformation que la photo.
+- [ ] Désactiver **Astrométrie** masque les annotations de la photo sélectionnée. Le réactiver les replace aux mêmes positions.
+
 Cette page présente les améliorations prévues. Chaque ligne indique un objectif et une façon de vérifier le résultat.
 
 | Horizon | Résultat recherché | Vérification |

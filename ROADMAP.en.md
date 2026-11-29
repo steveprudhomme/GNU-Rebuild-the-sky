@@ -2,6 +2,35 @@
 
 [Français](ROADMAP.md)
 
+## Planned — Enrich astrometric annotations on each Seestar photo
+
+The **Astrometry** button shows a ruler inside a circle in the lower-left corner of the photo. Use it to show or hide known objects in the field. The annotations should answer two questions. **What is this object? Where is it in my photo?**
+
+### Object positions and label selection
+
+- Use the photo’s **World Coordinate System (WCS)** solution to find the field and map sky coordinates to image positions. If the photo lacks calibration, show **“Astrometric solution required”**.
+- Select labels separately from the stars used to identify the field. A calibration star can remain unlabelled. Query the **Henry Draper (HD) catalogue** for stars and the **Messier, NGC and IC catalogues** for deep-sky objects.
+- In crowded fields, keep the photo target’s label first. When two star labels overlap, give priority to the brighter star if catalogue magnitudes are available. Show more names as zooming in creates space.
+- Let the user select a marker to see the object’s **name, other designations, type, coordinates and source catalogue**. Explain that the marker shows a catalogue position even if the object is too faint to see in the photo.
+
+### Markers on the photo
+
+| Element | Expected behaviour |
+| --- | --- |
+| **Identified star** | Centre a small green ring on the star and place its identifier nearby. Keep the ring visible at different zoom levels. Its diameter helps the reader locate the star. |
+| **Cluster, galaxy or nebula** | Draw a circle at the catalogued angular size. Draw an ellipse if both axes and the position angle are known. Use a position marker if the dimensions are missing. |
+| **Object with several names** | Use one label per object, such as **M13 · NGC 6205 · Hercules Cluster**. If a separate star projects onto the same position, keep its marker and offset its text. |
+| **Constellation lines** | Provide a separate control. Draw segments from a documented source. The origin of the green diagonal in the M13 reference photo still needs confirmation. |
+| **Zoom, rotation and pan** | Keep each marker on the same point in the photo, including during two-finger zoom. Scale extended-object outlines with the photo and keep labels readable. |
+
+### Acceptance criteria for the M13 reference photo
+
+- [ ] **M13 / NGC 6205** has one outline around the cluster. Its name remains readable beside the star marker near the centre.
+- [ ] **NGC 6207** and **IC 4617** appear at their respective positions. The outline of NGC 6207 is larger than that of IC 4617, in proportion to their catalogued sizes.
+- [ ] The four reference stars can be identified. **HD 151023** is at the upper right, **HD 151086** at the left, **HD 150998** at centre left and **HD 150679** at the bottom of the photo.
+- [ ] After zooming or rotating, each ring stays centred on its star. The outlines of M13 and both galaxies follow the same transformation as the photo.
+- [ ] Turning **Astrometry** off hides the annotations for the selected photo. Turning it on again restores them at the same positions.
+
 This page shows what the team wants to improve. Each row describes one goal and a way to check it.
 
 | Time frame | Goal | Verification |
