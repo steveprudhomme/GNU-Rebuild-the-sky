@@ -75,7 +75,7 @@ export function createMarkers(photo,open){
   return {layer,items};
 }
 
-export function placeMarkers(markers,m,width,height,occupied){
+export function placeMarkers(markers,m,width,height,occupied,markedObjects){
   function project([x,y,z]){
     const value=i=>m[i]*x+m[i+4]*y+m[i+8]*z+m[i+12];
     const w=value(3);
@@ -84,8 +84,11 @@ export function placeMarkers(markers,m,width,height,occupied){
   for(const {group,obj,ring,label,ends} of markers.items){
     const p=project(obj.center);
     const visible=p && p[0]>=0 && p[1]>=0 && p[0]<=width && p[1]<=height;
-    group.style.display=visible?"":"none";
-    if(!visible)continue;
+    const identity=obj.name+"|"+obj.ra+"|"+obj.dec;
+    const show=visible && !markedObjects.has(identity);
+    group.style.display=show?"":"none";
+    if(!show)continue;
+    markedObjects.add(identity);
     const [x,y]=p;
     group.setAttribute("transform",`translate(${x} ${y})`);
     if(ends){

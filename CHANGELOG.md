@@ -6,6 +6,10 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.5.1 — 2026-11-29
+
+Lorsque deux photos annotées se recouvrent, un objet commun reçoit un seul repère. La photo au premier plan a priorité. Masquer ses annotations rend le repère de l’autre photo visible.
+
 ## 0.5.0 — 2026-11-29
 
 Les catalogues IC, LDN et Sh2 rejoignent le menu à cases à cocher. La règle sur chaque photo calibrée ouvre les repères du champ. Sélectionnez un repère pour lire sa fiche. Le manuel propose un tutoriel, des guides illustrés, une référence, une explication et du dépannage. Les icônes du casque et de la visionneuse ouvrent les modes Meta Quest et Cardboard.

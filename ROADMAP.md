@@ -69,11 +69,11 @@ Le bouton **Astrométrie**, représenté par une règle dans un cercle et ancré
 
 ### Critères d’acceptation sur la photo de M13
 
-- [ ] **M13 / NGC 6205** reçoit un seul contour autour de l’amas. Son nom reste lisible malgré la présence d’un repère stellaire près du centre.
-- [ ] **NGC 6207** et **IC 4617** apparaissent à leurs positions respectives. Le contour de NGC 6207 est plus grand que celui d’IC 4617, conformément à leurs dimensions cataloguées.
+- [x] **M13 / NGC 6205** reçoit un seul contour autour de l’amas. Son nom reste lisible malgré la présence d’un repère stellaire près du centre.
+- [x] **NGC 6207** et **IC 4617** apparaissent à leurs positions respectives. Le contour de NGC 6207 est plus grand que celui d’IC 4617, conformément à leurs dimensions cataloguées.
 - [ ] Les quatre étoiles de référence sont identifiables : **HD 151023** en haut à droite, **HD 151086** à gauche, **HD 150998** au centre gauche et **HD 150679** en bas de la photo.
-- [ ] Après un zoom ou une rotation, chaque anneau reste centré sur son étoile. Les contours de M13 et des deux galaxies suivent la même transformation que la photo.
-- [ ] Désactiver **Astrométrie** masque les annotations de la photo sélectionnée. Le réactiver les replace aux mêmes positions.
+- [x] Après un zoom ou une rotation, chaque anneau reste centré sur son étoile. Les contours de M13 et des deux galaxies suivent la même transformation que la photo.
+- [x] Désactiver **Astrométrie** masque les annotations de la photo sélectionnée. Le réactiver les replace aux mêmes positions.
 
 Cette page présente les améliorations prévues. Chaque ligne indique un objectif et une façon de vérifier le résultat.
 
@@ -84,6 +84,8 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | [Sources et mesures de chargement](docs/donnees-tierces.md) |
 
 Le zoom et le suivi des mouvements ont été vérifiés par simulation. Les essais dans une visionneuse Cardboard et un casque Meta Quest physiques restent à faire.
+
+Vérification sur deux photos du Seestar (0.5.1). La prise de NGC 6207 du 11 mai 2024 contient aussi IC 4617 et HD 151023. Les contours des deux galaxies ont été comparés dans l’atlas. Le repère commun d’IC 4617 garde les mêmes coordonnées sur les deux calques après zoom et rotation. Masquer les repères d’une photo conserve ceux de l’autre. Les quatre étoiles sont identifiées sur les deux champs réunis. Leur disposition sur une seule photo de référence reste à vérifier.
 
 Version 0.5.0 — Les repères interactifs utilisent le champ calibré de chaque photo. Dans les trois prises de M 13 de la démonstration, NGC 6207 et HD 151023 sont hors champ. Pour vérifier ces deux repères sur une photographie, il faut une prise calibrée qui les inclut. Un test automatisé utilise aussi un champ élargi autour de M 13. Il retrouve les quatre étoiles HD et vérifie que NGC 6207 est plus grande qu’IC 4617.
 

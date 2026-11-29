@@ -69,11 +69,11 @@ The **Astrometry** button shows a ruler inside a circle in the lower-left corner
 
 ### Acceptance criteria for the M13 reference photo
 
-- [ ] **M13 / NGC 6205** has one outline around the cluster. Its name remains readable beside the star marker near the centre.
-- [ ] **NGC 6207** and **IC 4617** appear at their respective positions. The outline of NGC 6207 is larger than that of IC 4617, in proportion to their catalogued sizes.
+- [x] **M13 / NGC 6205** has one outline around the cluster. Its name remains readable beside the star marker near the centre.
+- [x] **NGC 6207** and **IC 4617** appear at their respective positions. The outline of NGC 6207 is larger than that of IC 4617, in proportion to their catalogued sizes.
 - [ ] The four reference stars can be identified. **HD 151023** is at the upper right, **HD 151086** at the left, **HD 150998** at centre left and **HD 150679** at the bottom of the photo.
-- [ ] After zooming or rotating, each ring stays centred on its star. The outlines of M13 and both galaxies follow the same transformation as the photo.
-- [ ] Turning **Astrometry** off hides the annotations for the selected photo. Turning it on again restores them at the same positions.
+- [x] After zooming or rotating, each ring stays centred on its star. The outlines of M13 and both galaxies follow the same transformation as the photo.
+- [x] Turning **Astrometry** off hides the annotations for the selected photo. Turning it on again restores them at the same positions.
 
 This page shows what the team wants to improve. Each row describes one goal and a way to check it.
 
@@ -84,6 +84,8 @@ This page shows what the team wants to improve. Each row describes one goal and 
 | Catalogues included | Add NGC and Caldwell alongside Messier | [Sources and load times](docs/donnees-tierces.en.md) |
 
 Simulated tests cover zoom and motion tracking. Tests in a physical Cardboard viewer and a Meta Quest headset are pending.
+
+Checked on two Seestar photos (0.5.1). The exposure of NGC 6207 on 11 May 2024 also includes IC 4617 and HD 151023. The two galaxy outlines were compared in the atlas. The shared IC 4617 marker has the same coordinates in both layers after zoom and rotation. Hiding the markers on one photo preserves the other layer. The two fields together contain all four stars. Their layout in a single reference photo still needs verification.
 
 Version 0.5.0 — Interactive markers use each calibrated photo field. NGC 6207 and HD 151023 lie outside all three demo photos of M 13. Verifying these two markers on a photo requires a calibrated exposure that includes them. An automated test also uses a wider field around M 13. It finds all four HD stars and checks that NGC 6207 is larger than IC 4617.
 

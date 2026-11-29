@@ -6,6 +6,10 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.5.1 — 2026-11-29
+
+When two annotated photos overlap, a shared object has one marker. The front photo takes priority. Hide its annotations to show the marker on the other photo.
+
 ## 0.5.0 — 2026-11-29
 
 Select IC, LDN and Sh2 in the catalogue menu. Use the ruler on a calibrated photo to show markers. Select a marker to read its details. The handbook includes a tutorial, illustrated guides, catalogue reference, an explanation and troubleshooting. The headset and viewer icons open Meta Quest and Cardboard.

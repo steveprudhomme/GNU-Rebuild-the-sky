@@ -33,7 +33,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.5.0",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.5.1",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -271,10 +271,13 @@ function draw(view,projection,earth,height){
   if(state.polaris){gl.uniform1i(solid,5);bind(polarRing);gl.drawArrays(gl.LINE_LOOP,0,64);}
   if(!state.session && !cardboard){
     const occupied=[];
-    for(const photo of state.rows){
+    const markedObjects=new Set();
+    // The last photo is in front and gets first choice of labels.
+    for(let index=state.rows.length-1;index>=0;index--){
+      const photo=state.rows[index];
       if(!photo.markers)continue;
       photo.markers.layer.style.display=rows.includes(photo)?"":"none";
-      if(rows.includes(photo))placeMarkers(photo.markers,world,canvas.clientWidth,canvas.clientHeight,occupied);
+      if(rows.includes(photo))placeMarkers(photo.markers,world,canvas.clientWidth,canvas.clientHeight,occupied,markedObjects);
     }
   }
   drawLabels(world,height);
