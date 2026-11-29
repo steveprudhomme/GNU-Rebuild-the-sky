@@ -56,3 +56,9 @@ Use one verb for one action. Use **open** for a menu and **choose** for an item 
 Example instruction: “Under **Catalogue**, choose **My observations**.” Review technical terms against the project glossary. A sentence-length check alone cannot determine compliance with the STE dictionary or all WCAG criteria.
 
 [ASD-STE100, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)
+
+## Organize the handbook with Diátaxis
+
+Give readers four ways in. A tutorial guides a first success. A how-to guide helps complete a task. Reference material lists controls and catalogues. An explanation shows how the atlas works. Add a direct link to troubleshooting by symptom. Check each entry in both languages before release. The project uses Diátaxis as its practical method. A full review against ISO/IEC/IEEE 26514:2022 remains open.
+
+[Diátaxis guide](https://diataxis.fr/start-here/)

@@ -58,3 +58,9 @@ Choisissez un verbe pour chaque action. Utilisez **ouvrir** pour un menu et **ch
 Exemple de consigne : « Dans **Catalogue**, choisis **Mes observations**. » Vérifiez les termes techniques avec le vocabulaire du projet. La longueur des phrases ne suffit pas à vérifier le dictionnaire STE ou tous les critères WCAG.
 
 [ASD-STE100, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)
+
+## Organiser le manuel avec Diátaxis
+
+Prévoir quatre portes d’entrée selon le besoin du lecteur. Le tutoriel guide une première réussite. Un guide pratique mène à un résultat précis. La référence présente les commandes et les catalogues. Une explication montre comment fonctionne l’atlas. Ajouter un accès direct au dépannage par symptôme. Vérifier que chaque entrée existe dans les deux langues avant la publication. Le projet utilise Diátaxis comme méthode pratique. La vérification intégrale selon ISO/IEC/IEEE 26514:2022 reste ouverte.
+
+[Guide Diátaxis](https://diataxis.fr/start-here/)

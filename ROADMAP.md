@@ -2,36 +2,39 @@
 
 [English](ROADMAP.en.md)
 
-## À réaliser — Afficher les icônes Meta Quest et Google Cardboard dans le menu
+## Suivi — Afficher les icônes Meta Quest et Google Cardboard dans le menu
 
-- [ ] Sur le bouton **Mode VR**, remplacer le texte visible par l’icône existante de **Meta Quest**. Sur le bouton **Google Cardboard**, utiliser l’icône existante de la visionneuse.
+- [x] Sur le bouton **Mode VR**, remplacer le texte visible par l’icône existante de **Meta Quest**. Sur le bouton **Google Cardboard**, utiliser l’icône existante de la visionneuse.
 - [ ] Vérifier que chaque bouton ouvre le mode correspondant, au clic, au toucher et au clavier.
-- [ ] Donner à chaque bouton un nom accessible dans la langue de l’interface. En français, le lecteur d’écran annonce **Activer le mode Meta Quest** ou **Activer le mode Google Cardboard**.
-- [ ] Mettre à jour les étapes et les captures du manuel dans les deux langues pour que le lecteur puisse reconnaître chaque icône.
+- [x] Donner à chaque bouton un nom accessible dans la langue de l’interface. En français, le lecteur d’écran annonce **Activer le mode Meta Quest** ou **Activer le mode Google Cardboard**.
+- [x] Mettre à jour les étapes et les captures du manuel dans les deux langues pour que le lecteur puisse reconnaître chaque icône.
 
-## À réaliser — Vérifier le contenu du manuel selon ISO/IEC/IEEE 26514:2022
+## Suivi — Vérifier le contenu du manuel selon ISO/IEC/IEEE 26514:2022
 
 Le manuel de l’utilisateur doit respecter les exigences de contenu applicables de la norme **ISO/IEC/IEEE 26514:2022**, en français et en anglais. [Fiche officielle de la norme](https://www.iso.org/standard/77451.html)
 
 - [ ] Relever les exigences de contenu dans le texte de la norme. Pour chacune, indiquer la section correspondante dans chaque manuel ou expliquer pourquoi elle ne s’applique pas à l’atlas.
-- [ ] Compléter les sections manquantes. Vérifier notamment les besoins propres à l’atlas, du premier lancement au dépannage d’une photo absente après l’importation.
-- [ ] Vérifier les deux versions du manuel avec la même grille. Consigner le résultat de la revue et corriger les écarts avant de clore le jalon.
+- [x] Compléter les sections manquantes. Vérifier notamment les besoins propres à l’atlas, du premier lancement au dépannage d’une photo absente après l’importation.
+- [x] Vérifier les deux versions du manuel avec la même grille. Consigner le résultat de la revue et corriger les écarts avant de clore le jalon.
 
-## À réaliser — Illustrer l’utilisation de Google Cardboard dans le manuel
+Revue pratique selon Diátaxis dans les deux langues. Rubriques vérifiées — [tutoriel](web/manual/fr.html#first-photo), [guide illustré](web/manual/fr.html#cardboard), [référence](web/manual/fr.html#catalogues), [explication](web/manual/fr.html#placement), [dépannage](web/manual/fr.html#help). Le texte intégral de la norme reste nécessaire pour la revue formelle.
 
-- [ ] À l’étape « Choisis **Google Cardboard** », ajouter une capture de l’atlas sur téléphone en mode paysage. Montrer le bouton qui ouvre ce mode.
-- [ ] Avant l’étape où le lecteur place son téléphone dans la visionneuse, montrer les deux vues du ciel, une pour chaque œil. Indiquer dans la légende où trouver **Quitter Cardboard** pour revenir à la carte.
-- [ ] Dans chaque version du manuel, utiliser des captures dans la langue du lecteur. Ajouter une courte légende et un texte de remplacement à chaque image. Vérifier que les boutons restent lisibles sur un écran de téléphone.
 
-## À réaliser — Regrouper les catalogues dans une liste déroulante à cases à cocher
+## Livré — Illustrer l’utilisation de Google Cardboard dans le manuel
+
+- [x] À l’étape « Choisis **Google Cardboard** », ajouter une capture de l’atlas sur téléphone en mode paysage. Montrer le bouton qui ouvre ce mode.
+- [x] Avant l’étape où le lecteur place son téléphone dans la visionneuse, montrer les deux vues du ciel, une pour chaque œil. Indiquer dans la légende où trouver **Quitter Cardboard** pour revenir à la carte.
+- [x] Dans chaque version du manuel, utiliser des captures dans la langue du lecteur. Ajouter une courte légende et un texte de remplacement à chaque image. Vérifier que les boutons restent lisibles sur un écran de téléphone.
+
+## Livré — Regrouper les catalogues dans une liste déroulante à cases à cocher
 
 Le bouton **Catalogue** ouvre et ferme la liste. Elle contient une case pour **Mes observations** et une case par catalogue.
 
-- [ ] Cocher **Messier**, puis **NGC** sans rouvrir la liste. Les objets des deux catalogues s’affichent.
-- [ ] Fermer la liste, puis la rouvrir. Les deux cases restent cochées. Décocher **NGC** laisse **Messier** actif.
-- [ ] Au clavier, ouvrir la liste avec Entrée, atteindre une case avec Tab et la cocher avec Espace. Échap ferme la liste et ramène le focus au bouton **Catalogue**.
+- [x] Cocher **Messier**, puis **NGC** sans rouvrir la liste. Les objets des deux catalogues s’affichent.
+- [x] Fermer la liste, puis la rouvrir. Les deux cases restent cochées. Décocher **NGC** laisse **Messier** actif.
+- [x] Au clavier, ouvrir la liste avec Entrée, atteindre une case avec Tab et la cocher avec Espace. Échap ferme la liste et ramène le focus au bouton **Catalogue**.
 
-## À réaliser — Ajouter IC, LDN et Sharpless au menu Catalogue
+## Livré — Ajouter IC, LDN et Sharpless au menu Catalogue
 
 | Préfixe | Nom du catalogue | Objets répertoriés |
 | --- | --- | --- |
@@ -39,11 +42,11 @@ Le bouton **Catalogue** ouvre et ferme la liste. Elle contient une case pour **M
 | **LDN** | *Lynds’ Catalogue of Dark Nebulae*, de Beverly T. Lynds (1962) | Nébuleuses obscures. Ces nuages de poussière masquent une partie de la lumière des étoiles et des nébuleuses situées derrière eux. [Notice du catalogue LDN (NASA)](https://heasarc.gsfc.nasa.gov/W3Browse/nebula-catalog/ldn.html) |
 | **Sh2** ou **Sh 2** | Deuxième catalogue de Stewart Sharpless (1959) | Régions H II. Dans ces nébuleuses, des étoiles chaudes ionisent l’hydrogène et le gaz émet de la lumière. Dans **Sh2-155**, le **2** désigne le deuxième catalogue et **155** le numéro de l’objet. |
 
-- [ ] Dans **Catalogue**, proposer une case par catalogue. Cocher les trois cases affiche les trois catalogues ensemble.
-- [ ] Rechercher **IC 4617**, puis **LDN 1235**. Choisir chaque résultat pour centrer la carte sur l’objet.
-- [ ] Rechercher **Sh2-155**, puis **Sh 2-155**. Les deux recherches mènent au même objet.
+- [x] Dans **Catalogue**, proposer une case par catalogue. Cocher les trois cases affiche les trois catalogues ensemble.
+- [x] Rechercher **IC 4617**, puis **LDN 1235**. Choisir chaque résultat pour centrer la carte sur l’objet.
+- [x] Rechercher **Sh2-155**, puis **Sh 2-155**. Les deux recherches mènent au même objet.
 
-## À réaliser — Enrichir les annotations astrométriques de chaque photo Seestar
+## Suivi — Enrichir les annotations astrométriques de chaque photo Seestar
 
 Le bouton **Astrométrie**, représenté par une règle dans un cercle et ancré dans le coin inférieur gauche de la photo, permet d’afficher ou de masquer les objets célestes connus dans le champ. Les annotations doivent permettre de répondre à deux questions : **quel est cet objet et où se trouve-t-il sur ma photo ?**
 
@@ -81,6 +84,9 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | [Sources et mesures de chargement](docs/donnees-tierces.md) |
 
 Le zoom et le suivi des mouvements ont été vérifiés par simulation. Les essais dans une visionneuse Cardboard et un casque Meta Quest physiques restent à faire.
+
+Version 0.5.0 — Les repères interactifs utilisent le champ calibré de chaque photo. Dans les trois prises de M 13 de la démonstration, NGC 6207 et HD 151023 sont hors champ. Pour vérifier ces deux repères sur une photographie, il faut une prise calibrée qui les inclut.
+
 
 ## Fonctions réalisées dans la version 0.4.0
 

@@ -31,11 +31,11 @@ Use **Meridians** and **Parallels** in **Layers** to display either grid on scre
 
 ## Browse the Messier catalogue
 
-Under **Catalogue**, check Messier, NGC or Caldwell. You can select several lists. Search by number or name. Select an object to centre it. Clear its checkbox to hide a catalogue. **My observations** adds your own photos to the list.
+Under **Catalogue**, check Messier, NGC, Caldwell, IC, LDN or Sh2. You can select several lists. Search by number or name. Select an object to centre it. Clear its checkbox to hide a catalogue. **My observations** adds your own photos to the list.
 
 ## Use a Meta Quest
 
-For the public atlas, open its address in Meta Quest Browser. Choose a target. Choose **VR mode**.
+For the public atlas, open its address in Meta Quest Browser. Choose a target. Choose the Meta Quest headset icon.
 
 To use the photos on your PC, connect the headset by USB.
 
@@ -48,7 +48,7 @@ To use the photos on your PC, connect the headset by USB.
 7. On the PC, run **Connecter-Quest.cmd**.
 8. In Meta Quest Browser, open http://localhost:8765.
 9. Choose a target.
-10. Choose **VR mode**.
+10. Choose the Meta Quest headset icon.
 
 The connection script forwards port 8765 with `adb reverse tcp:8765 tcp:8765`. Your forward direction follows the selected azimuth (direction along the horizon). Look up or down to the altitude shown on the page. The sky keeps its angular scale. To choose a different target, exit the immersive view through the headset menu.
 

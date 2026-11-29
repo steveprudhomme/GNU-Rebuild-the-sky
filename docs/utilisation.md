@@ -24,7 +24,7 @@ L’horizon artificiel indique l’altitude zéro à Laval (45,57° N, 73,68° O
 
 ## Explorer avec un Meta Quest
 
-Pour l’atlas public, ouvrez son adresse dans le navigateur du casque. Choisissez une cible. Choisissez **Mode VR**.
+Pour l’atlas public, ouvrez son adresse dans le navigateur du casque. Choisissez une cible. Choisissez l’icône du casque Meta Quest.
 
 Pour utiliser les photos sur votre PC, reliez le casque par câble USB.
 
@@ -37,7 +37,7 @@ Pour utiliser les photos sur votre PC, reliez le casque par câble USB.
 7. Sur le PC, lancez **Connecter-Quest.cmd**.
 8. Dans le navigateur du casque, ouvrez http://localhost:8765.
 9. Choisissez une cible.
-10. Choisissez **Mode VR**.
+10. Choisissez l’icône du casque Meta Quest.
 
 Le script relie le port 8765 avec `adb reverse tcp:8765 tcp:8765`. Devant vous se trouve l’azimut choisi (la direction le long de l’horizon). Levez ou baissez la tête selon la hauteur indiquée. La voûte garde les tailles angulaires. Pour changer de cible, quittez la vue immersive par le menu du casque.
 
@@ -65,7 +65,7 @@ Le fond progressif commence par un aperçu du panorama photographique d’Axel M
 
 ## Catalogue Messier
 
-Dans **Catalogue**, cochez Messier, NGC ou Caldwell. Vous pouvez choisir plusieurs listes. Cherchez un numéro ou un nom. Choisissez un objet pour le centrer. Décochez sa case pour masquer un catalogue. **Mes observations** ajoute vos photos à la liste.
+Dans **Catalogue**, cochez Messier, NGC, Caldwell, IC, LDN ou Sh2. Vous pouvez choisir plusieurs listes. Cherchez un numéro ou un nom. Choisissez un objet pour le centrer. Décochez sa case pour masquer un catalogue. **Mes observations** ajoute vos photos à la liste.
 
 ## Photographies du ciel de référence en haute résolution
 
