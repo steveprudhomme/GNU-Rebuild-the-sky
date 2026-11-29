@@ -6,6 +6,12 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.3.1 — 2026-11-28
+
+### Fixed
+
+- The Astrometry button shows a ruler inside a circle near the lower-left corner of the selected photo. It follows the photo as you pan and zoom.
+
 ## 0.3.0 — 2026-11-28
 
 ### Added

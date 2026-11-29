@@ -6,6 +6,12 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.3.1 — 2026-11-28
+
+### Corrigé
+
+- Sur la photo sélectionnée, le bouton Astrométrie affiche une règle dans un cercle, près du coin inférieur gauche. Il suit la photo pendant le zoom et les déplacements.
+
 ## 0.3.0 — 2026-11-28
 
 ### Ajouté

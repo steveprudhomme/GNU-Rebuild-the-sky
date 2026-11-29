@@ -45,6 +45,10 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(french, releases("CHANGELOG.en.md"))
         self.assertEqual(french[0][0], (ROOT / "VERSION").read_text().strip())
 
+    def test_about_shows_release_version(self):
+        version = (ROOT / "VERSION").read_text().strip()
+        self.assertIn(f'"Version · {version}"', (ROOT / "web/sky.js").read_text("utf8"))
+
     def test_resource_inventory(self):
         entries = json.loads((KIT / "inventaire.json").read_text("utf-8-sig"))
         with (KIT / "inventaire.csv").open(encoding="utf-8-sig", newline="") as stream:
