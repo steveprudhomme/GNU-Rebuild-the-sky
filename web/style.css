@@ -32,3 +32,5 @@ body.cardboard .sky>:not(canvas):not(#leave-cardboard){display:none}
 #leave-cardboard{position:absolute;bottom:4px;left:50%;transform:translateX(-50%)}
 
 #vr img,#cardboard img{display:block}#cardboard img{filter:invert(1)}#catalog-toggle{margin:8px 12px;text-align:left}#catalog-toggle::after{content:" ▾"}#catalog-picker{inset:auto;margin:0;position:fixed;background:#172229;color:#eef3f4;border:1px solid var(--line);border-radius:8px}#catalog-picker label{display:block;padding:5px}#catalog-picker .catalog-options{display:block}
+
+#annotations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#annotations circle,#annotations ellipse{stroke:#78fa96;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}#annotations text{font:600 13px system-ui;fill:#a1ffaf;stroke:#102217;stroke-width:3;paint-order:stroke;pointer-events:auto;cursor:pointer}#annotations g:focus-visible{outline:2px solid white}.astrometry{z-index:1}

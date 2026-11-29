@@ -1,4 +1,5 @@
 import {t as translate} from "./i18n.js";
+import {fieldObjects,createMarkers,placeMarkers} from "./annotations.js";
 const $ = id => document.getElementById(id);
 const canvas = $("sky"), rad = Math.PI/180;
 const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
@@ -135,6 +136,11 @@ function initLayers(grid){
     }
     grids.push({control:$(id),mesh:buffer(gl.ARRAY_BUFFER,new Float32Array(pts)),count:pts.length/5});
   }
+  fetch("catalog-data/lines.json").then(r=>{if(!r.ok)throw Error();return r.json();}).then(lines=>{
+    const points=[];
+    for(const [a,d,b,e] of lines)points.push(...direction(a,d),0,0,...direction(b,e),0,0);
+    grids.push({control:$("constellations"),mesh:buffer(gl.ARRAY_BUFFER,new Float32Array(points)),count:points.length/5});
+  }).catch(()=>{$("constellations").disabled=true;});
   const circle=[],p=direction(polarRa,polarDec),east=direction(polarRa+90,0),north=direction(polarRa,polarDec+90);
   for(let i=0;i<64;i++){
     const t=i*Math.PI/32, radius=.025*rad;
@@ -263,6 +269,14 @@ function draw(view,projection,earth,height){
     if(layer.control.checked){bind(layer.mesh);gl.drawArrays(gl.LINES,0,layer.count);}
   }
   if(state.polaris){gl.uniform1i(solid,5);bind(polarRing);gl.drawArrays(gl.LINE_LOOP,0,64);}
+  if(!state.session && !cardboard){
+    const occupied=[];
+    for(const photo of state.rows){
+      if(!photo.markers)continue;
+      photo.markers.layer.style.display=rows.includes(photo)?"":"none";
+      if(rows.includes(photo))placeMarkers(photo.markers,world,canvas.clientWidth,canvas.clientHeight,occupied);
+    }
+  }
   drawLabels(world,height);
   if(state.horizon){
     gl.uniformMatrix4fv(mat,false,local);gl.uniform1i(solid,1);bind(ring);
@@ -649,12 +663,6 @@ function drawStars(world,field,height){
   }
 }
 
-let fieldStars;
-async function loadFieldStars(){
-  const response=await fetch("field-stars.json");
-  if(!response.ok)throw Error("field-stars.json");
-  return (await response.json()).map(([name,ra,dec])=>({name,center:direction(ra,dec)}));
-}
 let astrometryButton;
 function positionAstrometryButton(matrix, visiblePhoto){
   if(!astrometryButton)return;
@@ -714,20 +722,20 @@ function showAstrometryControl(photo){
     button.disabled=true;
     try{
       if(!photo.annotations){
-        fieldStars ??= loadFieldStars();
-        const stars=await fieldStars;
-        photo.annotations=[...catalogues.messier,...catalogues.ngc,...catalogues.caldwell,...stars]
-          .filter(obj=>inPhoto(photo,obj.center,state.grid));
+        photo.annotations=await fieldObjects(photo,(row,point)=>inPhoto(row,point,state.grid),direction,translate,[...catalogues.ic,...catalogues.ngc,...catalogues.messier,...catalogues.caldwell]);
         if(!photo.annotations.length){
           const [x,y,z]=photo.center;
           const ra=(Math.atan2(z,x)/rad+360)%360,dec=Math.asin(y)/rad;
-          photo.annotations=[{center:photo.center,name:ra.toFixed(2)+"° "+dec.toFixed(2)+"°"}];
+          photo.annotations=[{center:photo.center,name:photo.name,label:ra.toFixed(2)+"° "+dec.toFixed(2)+"°",ra,dec,kind:photo.kind,source:"WCS"}];
         }
       }
       photo.showAnnotations=!photo.showAnnotations;
+      if(photo.showAnnotations){
+        photo.markers=createMarkers(photo,obj=>dialog(obj.label,[translate(obj.kind),translate("Ascension droite")+" "+obj.ra.toFixed(5)+"°",translate("Déclinaison")+" "+obj.dec.toFixed(5)+"°",translate("Source")+" · "+obj.source,translate("Position du catalogue. L’objet peut être trop faible pour être visible sur la photo.")]));
+      }else {photo.markers.layer.remove();photo.markers=null;}
       button.setAttribute("aria-pressed",String(photo.showAnnotations));
     }catch{
-      fieldStars=null;$("notice").textContent=translate("Annotations indisponibles.");
+      $("notice").textContent=translate("Annotations indisponibles.");
     }finally{button.disabled=false;}
   };
 }
@@ -786,7 +794,7 @@ function drawLabels(matrix,height){
   // Place each coordinate near the middle of the visible part of its line.
   if(opacity>0){
     for(const photo of state.rows){
-      if(photo.showAnnotations && visible(photo,matrix)){
+      if((state.session || cardboard) && photo.showAnnotations && visible(photo,matrix)){
         for(const obj of photo.annotations)add(obj);
       }
     }
@@ -859,7 +867,7 @@ async function start(){
   for(const r of state.rows){if(!state.groups.has(r.name))state.groups.set(r.name,[]);state.groups.get(r.name).push(r);}
   state.groups=new Map([...state.groups].sort((a,b)=>a[0].localeCompare(b[0],document.documentElement.lang,{numeric:true})));
   $("count").textContent=state.groups.size+translate(" cibles · ")+state.rows.length+" photos";
-  $("report").onclick=()=>dialog(translate("Rapport d’importation"),[observations,data.filtered+translate(" prises écartées après le filtrage des dossiers."),data.errors.length+translate(" prises admises sans projection."),...data.errors.map(e=>e.source+" — "+translate(e.reason))]);
+  $("report").onclick=()=>dialog(translate("Rapport d’importation"),[observations,data.filtered+translate(" prises écartées après le filtrage des dossiers."),data.errors.length+translate(" prises admises sans projection."),...data.errors.map(e=>e.source+" — "+(/WCS|projection/i.test(e.reason)?translate("Résolution astrométrique requise")+" · ":"")+translate(e.reason))]);
   const observations=$("count").textContent;
   await Promise.all(Object.keys(catalogues).map(async name=>{
     try{
