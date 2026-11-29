@@ -13,6 +13,7 @@ def main():
         [*lint, "check", "--select", "E9,F", "."],
         ["node", "--check", "web/sky.js"],
         ["node", "--check", "web/i18n.js"],
+        ["node", "tests/annotations.test.mjs"],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
     ):
         subprocess.run(command, cwd=ROOT, check=True)

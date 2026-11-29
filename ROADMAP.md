@@ -85,7 +85,7 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 
 Le zoom et le suivi des mouvements ont été vérifiés par simulation. Les essais dans une visionneuse Cardboard et un casque Meta Quest physiques restent à faire.
 
-Version 0.5.0 — Les repères interactifs utilisent le champ calibré de chaque photo. Dans les trois prises de M 13 de la démonstration, NGC 6207 et HD 151023 sont hors champ. Pour vérifier ces deux repères sur une photographie, il faut une prise calibrée qui les inclut.
+Version 0.5.0 — Les repères interactifs utilisent le champ calibré de chaque photo. Dans les trois prises de M 13 de la démonstration, NGC 6207 et HD 151023 sont hors champ. Pour vérifier ces deux repères sur une photographie, il faut une prise calibrée qui les inclut. Un test automatisé utilise aussi un champ élargi autour de M 13. Il retrouve les quatre étoiles HD et vérifie que NGC 6207 est plus grande qu’IC 4617.
 
 
 ## Fonctions réalisées dans la version 0.4.0

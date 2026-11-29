@@ -6,6 +6,10 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.5.0 — 2026-11-29
+
+Select IC, LDN and Sh2 in the catalogue menu. Use the ruler on a calibrated photo to show markers. Select a marker to read its details. The handbook includes a tutorial, illustrated guides, catalogue reference, an explanation and troubleshooting. The headset and viewer icons open Meta Quest and Cardboard.
+
 ## 0.4.0 — 2026-11-28
 
 - Pinch to zoom on the map. Use Google Cardboard on a phone with motion tracking. Open the manual and import report from the Help menu.

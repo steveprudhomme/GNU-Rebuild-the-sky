@@ -102,3 +102,20 @@ export function placeMarkers(markers,m,width,height,occupied){
     }
   }
 }
+
+function edgeSide(a,b,p){
+  return (a[1]*b[2]-a[2]*b[1])*p[0]+(a[2]*b[0]-a[0]*b[2])*p[1]+(a[0]*b[1]-a[1]*b[0])*p[2];
+}
+export function inPhoto(photo,ray,n){
+    if(Math.hypot(...ray.map((v,i)=>v-photo.center[i]))>photo.radius+1e-7)return false;
+    const v=photo.vertices;
+    function inside(a,b,c){
+      const sides=[edgeSide(a,b,ray),edgeSide(b,c,ray),edgeSide(c,a,ray)];
+      return sides.every(s=>s>=-1e-12)||sides.every(s=>s<=1e-12);
+    }
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const i=y*(n+1)+x;
+      if(inside(v[i],v[i+1],v[i+n+1])||inside(v[i+1],v[i+n+2],v[i+n+1]))return true;
+    }
+    return false;
+  }

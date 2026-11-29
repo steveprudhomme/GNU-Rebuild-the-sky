@@ -6,6 +6,10 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.5.0 — 2026-11-29
+
+Les catalogues IC, LDN et Sh2 rejoignent le menu à cases à cocher. La règle sur chaque photo calibrée ouvre les repères du champ. Sélectionnez un repère pour lire sa fiche. Le manuel propose un tutoriel, des guides illustrés, une référence, une explication et du dépannage. Les icônes du casque et de la visionneuse ouvrent les modes Meta Quest et Cardboard.
+
 ## 0.4.0 — 2026-11-28
 
 - Zoom à deux doigts sur la carte. Mode Google Cardboard sur téléphone avec suivi des mouvements. Le menu Aide regroupe le manuel et le rapport d’importation.

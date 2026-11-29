@@ -85,7 +85,7 @@ This page shows what the team wants to improve. Each row describes one goal and 
 
 Simulated tests cover zoom and motion tracking. Tests in a physical Cardboard viewer and a Meta Quest headset are pending.
 
-Version 0.5.0 — Interactive markers use each calibrated photo field. NGC 6207 and HD 151023 lie outside all three demo photos of M 13. Verifying these two markers on a photo requires a calibrated exposure that includes them.
+Version 0.5.0 — Interactive markers use each calibrated photo field. NGC 6207 and HD 151023 lie outside all three demo photos of M 13. Verifying these two markers on a photo requires a calibrated exposure that includes them. An automated test also uses a wider field around M 13. It finds all four HD stars and checks that NGC 6207 is larger than IC 4617.
 
 
 ## Implemented in 0.4.0

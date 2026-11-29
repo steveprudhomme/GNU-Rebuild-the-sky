@@ -1,5 +1,5 @@
 import {t as translate} from "./i18n.js";
-import {fieldObjects,createMarkers,placeMarkers} from "./annotations.js";
+import {inPhoto,fieldObjects,createMarkers,placeMarkers} from "./annotations.js";
 const $ = id => document.getElementById(id);
 const canvas = $("sky"), rad = Math.PI/180;
 const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
@@ -33,7 +33,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.4.0",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.5.0",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -365,22 +365,6 @@ $("photo-opacity").oninput=e=>{
 function inverseRotation(m,v){
   return [0,4,8].map(i=>m[i]*v[0]+m[i+1]*v[1]+m[i+2]*v[2]);
 }
-function edgeSide(a,b,p){
-  return (a[1]*b[2]-a[2]*b[1])*p[0]+(a[2]*b[0]-a[0]*b[2])*p[1]+(a[0]*b[1]-a[1]*b[0])*p[2];
-}
-function inPhoto(photo,ray,n){
-    if(Math.hypot(...ray.map((v,i)=>v-photo.center[i]))>photo.radius+1e-7)return false;
-    const v=photo.vertices;
-    function inside(a,b,c){
-      const sides=[edgeSide(a,b,ray),edgeSide(b,c,ray),edgeSide(c,a,ray)];
-      return sides.every(s=>s>=-1e-12)||sides.every(s=>s<=1e-12);
-    }
-    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-      const i=y*(n+1)+x;
-      if(inside(v[i],v[i+1],v[i+n+1])||inside(v[i+1],v[i+n+2],v[i+n+1]))return true;
-    }
-    return false;
-  }
 function pickPhoto(ray){
   if(!opacity)return;
   const n=state.grid;
@@ -493,10 +477,10 @@ $("vr").onclick=async()=>{
   try{
     if(!navigator.xr || !(await navigator.xr.isSessionSupported("immersive-vr"))){
       if(location.protocol==="https:"){
-        dialog(translate("Ouvrir dans le casque"),[translate("Dans le navigateur Meta Quest, ouvrez cette page et choisissez Mode VR."),location.href]);
+        dialog(translate("Ouvrir dans le casque"),[translate("Dans le navigateur Meta Quest, ouvrez cette page et choisissez l’icône du casque Meta Quest."),location.href]);
         return;
       }
-      dialog(translate("Ouvrir dans le casque"),[translate("Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque."),translate("Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et active Mode VR.")]);return;
+      dialog(translate("Ouvrir dans le casque"),[translate("Branche le Meta Quest en USB en mode développeur et autorise le débogage dans le casque."),translate("Sur le PC, lance Connecter-Quest.cmd, puis ouvre http://localhost:8765 dans Meta Quest Browser. Choisis une cible et choisis l’icône du casque Meta Quest.")]);return;
     }
     session=await navigator.xr.requestSession("immersive-vr");
     await gl.makeXRCompatible();
