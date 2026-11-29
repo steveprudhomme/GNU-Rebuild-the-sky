@@ -10,6 +10,15 @@ This page shows what the team wants to improve. Each row describes one goal and 
 | Tested | Support more Seestar file variants | Synthetic fixtures covering rotations, distortions and external WCS solutions |
 | Catalogues included | Add NGC and Caldwell alongside Messier | Document coordinate sources and measure loading time |
 
+## Planned features
+
+| Feature | How to check it |
+| --- | --- |
+| Two-finger zoom | On a phone and a tablet, spread two fingers to zoom in on an object. Pinch to zoom out. Lift one finger and keep moving the sky with the other. |
+| Import report | Open the **?** (Help) menu and select **Import report**. Check that the report shows the results of the last import. |
+| Manual button | Open **?**. The **Manual** link has the same shape as the other menu buttons. Tap it, or select it with the keyboard and press Enter, to open the manual. |
+| Virtual reality with Google Cardboard | On a compatible phone, select **Google Cardboard**. Put the phone in the viewer. Check that each eye sees its own view of the sky and that the view follows your head as you turn. Exit this mode to return to the sky map. |
+
 ## Implemented in 0.3.0
 
 | Feature | What to check |

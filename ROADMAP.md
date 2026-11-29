@@ -10,6 +10,15 @@ Cette page présente les améliorations prévues. Chaque ligne indique un object
 | Vérifié par tests | Consolider la prise en charge des variantes de fichiers Seestar | Jeux d’essai synthétiques couvrant rotations, distorsions et solutions WCS externes |
 | Catalogues intégrés | Ajouter NGC et Caldwell aux côtés de Messier | Documenter la source des coordonnées et mesurer le temps de chargement |
 
+## Fonctions prévues
+
+| Fonction | Comment la vérifier |
+| --- | --- |
+| Zoom à deux doigts | Sur un téléphone et sur une tablette, écarter deux doigts pour agrandir un objet, puis les rapprocher pour réduire l’image. Lever un doigt et continuer à déplacer le ciel avec l’autre. |
+| Rapport d’importation | Ouvrir le menu **?** (Aide), puis **Rapport d’importation**. Vérifier que le rapport de la dernière importation s’affiche. |
+| Bouton du manuel | Ouvrir **?**. Le lien **Manuel** a la même forme que les autres boutons du menu. Appuyer dessus ou le sélectionner au clavier et appuyer sur Entrée pour ouvrir le manuel. |
+| Réalité virtuelle avec Google Cardboard | Sur un téléphone compatible, activer **Google Cardboard**. Placer le téléphone dans la visionneuse. Vérifier que chaque œil voit sa propre vue du ciel et que tourner la tête déplace la vue. Quitter ce mode et retrouver la carte du ciel. |
+
 ## Fonctions réalisées dans la version 0.3.0
 
 | Fonction | Résultat à vérifier |
