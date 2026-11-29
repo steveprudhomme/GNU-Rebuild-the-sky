@@ -24,3 +24,7 @@ Les repères stellaires proviennent des 10 384 entrées de la liste NexStar 5 & 
 Mesure sur ce PC sous Windows, avec un serveur HTTP local. Après une lecture initiale, la médiane de dix téléchargements avec lecture du JSON en Python était de 6,28 ms pour NGC (7 840 entrées, 662 084 octets) et de 0,87 ms pour Caldwell (109 entrées, 9 074 octets). Le temps sur Internet dépend de la connexion.
 
 [Oculus / Google Cardboard · Simple Icons 9.0.0 (CC0)](https://github.com/simple-icons/simple-icons/tree/9.0.0/icons)
+
+Les positions, dimensions et angles des objets proviennent du catalogue standard 3.23 de Stellarium. Les lignes utilisent les paires HIP de la culture moderne de Stellarium. Les positions, magnitudes V et identifiants HD proviennent du catalogue Hipparcos (ESA, I/239). Le menu IC inclut aussi les entrées supplémentaires de MyWorks/ICObjects.xls. Le calque HD couvre les étoiles HD identifiées dans Hipparcos.
+
+[Stellarium](https://github.com/Stellarium/stellarium) · [Hipparcos I/239](https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239)

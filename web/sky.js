@@ -753,7 +753,7 @@ function matchObservations(){
     }
   }
 }
-const catalogues = {messier: [], ngc: [], caldwell: []};
+const catalogues = {messier: [], ngc: [], caldwell: [], ic: [], ldn: [], sh2: []};
 let selectedObjects = [], listLimit = 120;
 let pointScale, labelMesh, labelTexture, labelCanvas, labelKey;
 function prepareLabels(){
@@ -863,7 +863,7 @@ async function start(){
   const observations=$("count").textContent;
   await Promise.all(Object.keys(catalogues).map(async name=>{
     try{
-      const response=await fetch(name+".json");
+      const response=await fetch((["ic","ldn","sh2"].includes(name)?"catalog-data/":"")+name+".json");
       if(!response.ok)throw Error(name);
       catalogues[name]=(await response.json()).map(obj=>({...obj,
         center:direction(obj.ra,obj.dec),radius:.8*rad,
