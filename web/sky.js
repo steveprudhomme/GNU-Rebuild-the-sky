@@ -32,7 +32,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.3.1",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.3.2",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -593,18 +593,29 @@ function positionAstrometryButton(matrix, visiblePhoto){
     corners.push([(1+clip(0)/w)*canvas.clientWidth/2,(1-clip(1)/w)*canvas.clientHeight/2]);
   }
   // Find the displayed lower-left corner even when the exposure is rotated.
-  const score=([x,y])=>y-x;
-  const corner=corners.reduce((best,p)=>score(p)>score(best)?p:best);
-  const i=corners.indexOf(corner);
-  let [left,top]=corner;
-  for(const neighbor of [corners[(i+1)%4],corners[(i+3)%4]]){
-    const dx=neighbor[0]-corner[0],dy=neighbor[1]-corner[1];
-    const inset=Math.abs(dx)>=Math.abs(dy) ? 52 : 28;
-    const fraction=Math.min(0.5,inset/(Math.hypot(dx,dy)||1));
-    left+=dx*fraction;
-    top+=dy*fraction;
+  if(photo.astrometryCorner===undefined){
+    const score=([x,y])=>y-x;
+    const corner=corners.reduce((best,p)=>score(p)>score(best)?p:best);
+    photo.astrometryCorner=corners.indexOf(corner);
   }
-  if(left<0 || top<0 || left>canvas.clientWidth || top>canvas.clientHeight)return;
+  // Keep the same point in the image mesh as the view moves and rotates.
+  const i=photo.astrometryCorner;
+  const u=(i===0 || i===3 ? 0.065 : 0.935)*n;
+  const v=(i<2 ? 0.038 : 0.962)*n;
+  const cell=Math.floor(v)*(n+1)+Math.floor(u);
+  const du=u%1,dv=v%1;
+  const weights=du+dv<=1 ? [1-du-dv,du,dv,0] : [0,1-dv,1-du,du+dv-1];
+  const indices=[cell,cell+1,cell+n+1,cell+n+2];
+  const point=[0,1,2].map(axis=>indices.reduce((sum,j,k)=>sum+weights[k]*photo.vertices[j][axis],0));
+  const clip=k=>matrix[k]*point[0]+matrix[k+4]*point[1]+matrix[k+8]*point[2]+matrix[k+12];
+  const w=clip(3);
+  const left=(1+clip(0)/w)*canvas.clientWidth/2,top=(1-clip(1)/w)*canvas.clientHeight/2;
+  if(w<=0 || left<0 || top<0 || left>canvas.clientWidth || top>canvas.clientHeight)return;
+  // Fit the visible disc between the anchor and the two adjacent photo edges.
+  const [x,y]=corners[i];
+  const edgeDistance=([ex,ey])=>Math.abs((ex-x)*(top-y)-(ey-y)*(left-x))/(Math.hypot(ex-x,ey-y)||1);
+  const radius=Math.min(15,edgeDistance(corners[(i+1)%4]),edgeDistance(corners[(i+3)%4]));
+  astrometryButton.style.setProperty("--disc",Math.max(1,2*radius-2)+"px");
   astrometryButton.style.left=left+"px";
   astrometryButton.style.top=top+"px";
   astrometryButton.hidden=false;

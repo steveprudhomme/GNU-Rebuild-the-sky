@@ -23,4 +23,4 @@
 
 #help{inset:58px 12px auto auto;background:#172229;color:#edf4f5;border:1px solid #476764;border-radius:8px;padding:12px}#help>*{display:block;margin:6px}#dialogBody a{display:block;color:#a5dfd4;margin:8px 0}
 
-#detail select,#detail button{pointer-events:auto}.astrometry{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#eef3f4;background:#172229;border-color:#819398}.astrometry[hidden]{display:none}.astrometry svg{flex:none;color:var(--aqua)}.astrometry[aria-pressed="true"]{background:#275249;border-color:#a5dfd4}
+#detail select,#detail button{pointer-events:auto}.astrometry{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#eef3f4;background:transparent}.astrometry[hidden]{display:none}.astrometry svg{width:var(--disc);height:var(--disc);border-radius:50%;background:#172229;color:var(--aqua)}.astrometry[aria-pressed="true"] svg{background:#275249;color:white}

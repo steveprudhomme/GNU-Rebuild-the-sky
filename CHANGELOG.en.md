@@ -6,6 +6,12 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.3.2 — 2026-11-28
+
+### Fixed
+
+- The ruler stays at the same point on the photo, closer to the corner, as you rotate the sky or zoom.
+
 ## 0.3.1 — 2026-11-28
 
 ### Fixed

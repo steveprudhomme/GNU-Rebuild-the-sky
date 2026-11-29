@@ -6,6 +6,12 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.3.2 — 2026-11-28
+
+### Corrigé
+
+- La règle reste au même point sur la photo, plus près du coin, quand vous tournez le ciel ou changez le zoom.
+
 ## 0.3.1 — 2026-11-28
 
 ### Corrigé
