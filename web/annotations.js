@@ -57,14 +57,16 @@ function axisEnd(obj,angle,size){
   return obj.center.map((v,i)=>v*Math.cos(r)+(north[i]*Math.cos(p)+east[i]*Math.sin(p))*Math.sin(r));
 }
 
-export function createMarkers(photo,open){
-  const layer=element("g",document.getElementById("annotations"));
+export function createMarkers(photo,open,parent=document.getElementById("annotations")){
+  const layer=element("g",parent);
   const items=photo.annotations.map(obj=>{
     const group=element("g",layer);
-    group.setAttribute("role","button"); group.setAttribute("tabindex","0");
-    group.setAttribute("aria-label",obj.label);
-    group.onclick=()=>open(obj);
-    group.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();open(obj);}};
+    if(open){
+      group.setAttribute("role","button"); group.setAttribute("tabindex","0");
+      group.setAttribute("aria-label",obj.label);
+      group.onclick=()=>open(obj);
+      group.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();open(obj);}};
+    }
     const ring=element(obj.major?"ellipse":"circle",group);
     if(obj.major){ring.setAttribute("rx",1);ring.setAttribute("ry",1);}
     else ring.setAttribute("r",5);

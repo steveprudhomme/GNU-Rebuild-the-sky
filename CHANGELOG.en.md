@@ -6,6 +6,10 @@ Look for your version number below. The newest changes come first. Unreleased ch
 
 ## Unreleased
 
+## 0.6.0 — 2026-11-29
+
+Cardboard keeps the photo zoom and annotations in both views. On a computer, drag to explore the sky and use the wheel to zoom.
+
 ## 0.5.1 — 2026-11-29
 
 When two annotated photos overlap, a shared object has one marker. The front photo takes priority. Hide its annotations to show the marker on the other photo.

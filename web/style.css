@@ -26,11 +26,13 @@
 #detail select,#detail button{pointer-events:auto}.astrometry{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:#eef3f4;background:transparent}.astrometry[hidden]{display:none}.astrometry svg{width:var(--disc);height:var(--disc);border-radius:50%;background:#172229;color:var(--aqua)}.astrometry[aria-pressed="true"] svg{background:#275249;color:white}
 
 body.cardboard header,body.cardboard aside{display:none}
-body.cardboard canvas{pointer-events:none}
+body.cardboard canvas{cursor:grab;touch-action:none}body.cardboard canvas:active{cursor:grabbing}
 body.cardboard .sky{position:fixed;inset:0;z-index:5}
-body.cardboard .sky>:not(canvas):not(#leave-cardboard){display:none}
+body.cardboard .sky>:not(canvas):not(#leave-cardboard):not(.eye-annotations){display:none}
 #leave-cardboard{position:absolute;bottom:4px;left:50%;transform:translateX(-50%)}
 
 #vr img,#cardboard img{display:block}#cardboard img{filter:invert(1)}#catalog-toggle{margin:8px 12px;text-align:left}#catalog-toggle::after{content:" ▾"}#catalog-picker{inset:auto;margin:0;position:fixed;background:#172229;color:#eef3f4;border:1px solid var(--line);border-radius:8px}#catalog-picker label{display:block;padding:5px}#catalog-picker .catalog-options{display:block}
 
-#annotations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#annotations circle,#annotations ellipse{stroke:#78fa96;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}#annotations text{font:600 13px system-ui;fill:#a1ffaf;stroke:#102217;stroke-width:3;paint-order:stroke;pointer-events:auto;cursor:pointer}#annotations g:focus-visible{outline:2px solid white}.astrometry{z-index:1}
+#annotations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}:is(#annotations,.eye-annotations) circle,:is(#annotations,.eye-annotations) ellipse{stroke:#78fa96;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}:is(#annotations,.eye-annotations) text{font:600 13px system-ui;fill:#a1ffaf;stroke:#102217;stroke-width:3;paint-order:stroke;pointer-events:auto;cursor:pointer}#annotations g:focus-visible{outline:2px solid white}.astrometry{z-index:1}
+
+.eye-annotations{position:absolute;top:0;width:50%;height:100%;overflow:hidden;pointer-events:none}.eye-annotations.left{left:0}.eye-annotations.right{right:0}.eye-annotations *{pointer-events:none!important}

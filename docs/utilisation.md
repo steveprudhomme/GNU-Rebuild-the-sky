@@ -76,3 +76,5 @@ Pour une utilisation entièrement hors ligne, décocher cette option. Le panoram
 [Propriétés, crédits et origine des plaques DSS2](https://cdn.skies.esac.esa.int/DSSColor/properties) · [Standard HiPS de l’IVOA](https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf)
 
 Sur un téléphone ou une tablette, écartez deux doigts pour agrandir la carte. Rapprochez-les pour réduire le zoom. Dans **? (Aide)**, **Manuel** ouvre les activités et **Rapport d’importation** présente les résultats. Pour Google Cardboard, ouvrez la démonstration HTTPS sur un téléphone en mode paysage. Appuyez sur **Google Cardboard**, autorisez les mouvements et placez le téléphone dans la visionneuse. Appuyez sur **Quitter Cardboard** pour revenir.
+
+Sur ordinateur, sélectionne une photo. Pour voir ses repères, active la règle sur la photo. Choisis ensuite l’icône Cardboard. Chaque œil montre le champ choisi avec ses repères. Maintiens le bouton gauche de la souris et fais glisser le ciel. La molette change le zoom. Échap quitte Cardboard. Sur téléphone, tu peux aussi glisser le doigt si le suivi des mouvements est indisponible.

@@ -6,6 +6,10 @@ Cherchez le numéro de votre version ci-dessous. Les changements récents appara
 
 ## À venir
 
+## 0.6.0 — 2026-11-29
+
+Cardboard conserve le zoom et les annotations de la photo dans les deux vues. Sur ordinateur, faites glisser la souris pour explorer le ciel et utilisez la molette pour zoomer.
+
 ## 0.5.1 — 2026-11-29
 
 Lorsque deux photos annotées se recouvrent, un objet commun reçoit un seul repère. La photo au premier plan a priorité. Masquer ses annotations rend le repère de l’autre photo visible.

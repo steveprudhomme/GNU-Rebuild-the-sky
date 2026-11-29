@@ -1,5 +1,5 @@
 import {t as translate} from "./i18n.js";
-import {inPhoto,fieldObjects,createMarkers,placeMarkers} from "./annotations.js";
+import {inPhoto,fieldObjects,createMarkers,placeMarkers} from "./annotations.js?v=0.6.0";
 const $ = id => document.getElementById(id);
 const canvas = $("sky"), rad = Math.PI/180;
 const gl = canvas.getContext("webgl",{alpha:false,antialias:true});
@@ -33,7 +33,7 @@ function dialog(title,lines){
   $("dialogBody").replaceChildren(...lines.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
   $("dialog").showModal();
 }
-$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.5.1",translate("Année")+" · 2026"]);
+$("about").onclick=()=>dialog(translate("À propos"),["GNU Rebuild The Sky",translate("Auteur")+" · Steve Prud’Homme","Version · 0.6.0",translate("Année")+" · 2026"]);
 $("licenses").onclick=()=>{
   dialog(translate("Licences"),[
     translate("Logiciel original : GPL-3.0-only."),
@@ -235,7 +235,7 @@ function visible(r,m){
   if(w < -r.radius)return false;
   return [0,1].every(i=>Math.abs(coord(i))<=w+r.radius*(1+Math.hypot(m[i],m[i+4],m[i+8])));
 }
-function draw(view,projection,earth,height){
+function draw(view,projection,earth,height,eye=null){
   const local=mul(projection,view), world=mul(local,earth);
   gl.uniformMatrix4fv(mat,false,world);gl.uniform1i(solid,0);
   drawBackground(world);
@@ -280,6 +280,22 @@ function draw(view,projection,earth,height){
       if(rows.includes(photo))placeMarkers(photo.markers,world,canvas.clientWidth,canvas.clientHeight,occupied,markedObjects);
     }
   }
+  if(eye){
+    const occupied=[],seen=new Set();
+    for(let index=state.rows.length-1;index>=0;index--){
+      const photo=state.rows[index];
+      if(!photo.showAnnotations)continue;
+      let markers=eye.markers.get(photo);
+      const show=rows.includes(photo);
+      if(!markers && show){
+        markers=createMarkers(photo,null,eye.svg);
+        eye.markers.set(photo,markers);
+      }
+      if(!markers)continue;
+      markers.layer.style.display=show?"":"none";
+      if(show)placeMarkers(markers,world,eye.svg.clientWidth,eye.svg.clientHeight,occupied,seen);
+    }
+  }
   drawLabels(world,height);
   if(state.horizon){
     gl.uniformMatrix4fv(mat,false,local);gl.uniform1i(solid,1);bind(ring);
@@ -293,10 +309,11 @@ function desktop(){
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
   if(cardboard){
     const earth=basis(localAxes()),half=Math.floor(w/2);
-    for(const x of [0,half]){
+    const view=cardboardView();
+    for(const [index,x] of [0,half].entries()){
       const width=x===0?half:w-half;
       gl.viewport(x,0,width,h);
-      draw(cardboard.view,perspective(width/h,78),earth,h);
+      draw(view,perspective(width/h),earth,h,cardboard.eyes[index]);
     }
   }else draw(camera(state.az,state.alt),perspective(w/h),basis(localAxes()),h);
   $("bearing").textContent="Az "+((state.az/rad%360+360)%360).toFixed(1)+"°   Alt "+(state.alt/rad).toFixed(1)+"°";
@@ -405,9 +422,12 @@ canvas.onpointerup=e=>{
   if(!pointers.delete(e.pointerId))return;
   if(!didDrag){
     const box=canvas.getBoundingClientRect(),scale=Math.tan(state.fov*rad/2);
-    const v=[(2*(e.clientX-box.left)-box.width)/box.height*scale,(1-2*(e.clientY-box.top)/box.height)*scale,-1];
+    const width=cardboard?box.width/2:box.width;
+    let x=e.clientX-box.left;
+    if(cardboard && x>=width)x-=width;
+    const v=[(2*x-width)/box.height*scale,(1-2*(e.clientY-box.top)/box.height)*scale,-1];
     const norm=Math.hypot(...v);
-    pickPhoto(inverseRotation(mul(camera(state.az,state.alt),basis(localAxes())),v.map(a=>a/norm)));
+    pickPhoto(inverseRotation(mul(cardboard?cardboardView():camera(state.az,state.alt),basis(localAxes())),v.map(a=>a/norm)));
   }
 };
 canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
@@ -423,19 +443,18 @@ $("center").onclick=center;$("plus").onclick=()=>zoom(state.fov/1.5);$("minus").
 $("horizon").onchange=()=>{state.horizon=$("horizon").checked;};
 $("search").oninput=list;
 let cardboard=null;
-const sensorMessage="Ouvre l’atlas en HTTPS sur un téléphone avec capteur de mouvement. Autorise le mouvement dans le navigateur.";
 function stopCardboard(){
   if(!cardboard)return;
-  clearTimeout(cardboard.timer);
+  for(const eye of cardboard.eyes)eye.svg.remove();
   window.removeEventListener("deviceorientation",orientCardboard);
   cardboard=null;
   document.body.classList.remove("cardboard");
-  canvas.inert=false;
+  pointers.clear();
   $("leave-cardboard").hidden=true;
   $("cardboard").focus();
 }
 function orientCardboard(event){
-  if(![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
+  if(!cardboard || ![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
   const a=event.alpha*rad,b=event.beta*rad,g=event.gamma*rad;
   const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
   // Intrinsic Z-X-Y rotation from the device frame into the Earth frame.
@@ -448,28 +467,35 @@ function orientCardboard(event){
     cardboard.origin=pose;
     cardboard.angle=angle;
   }
-  clearTimeout(cardboard.timer);
   const inverse=basis([[pose[0],pose[1],pose[2]],[pose[4],pose[5],pose[6]],[pose[8],pose[9],pose[10]]]);
-  cardboard.view=mul(inverse,mul(cardboard.origin,cardboard.start));
+  cardboard.rotation=mul(inverse,cardboard.origin);
+}
+function cardboardView(){
+  const manual=camera(state.az,state.alt);
+  return cardboard.rotation?mul(cardboard.rotation,manual):manual;
 }
 $("cardboard").onclick=async()=>{
+  if(!gl || cardboard)return;
+  const eyes=["left","right"].map(side=>{
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","eye-annotations "+side);
+    svg.setAttribute("aria-hidden","true");
+    canvas.after(svg);
+    return {svg,markers:new Map()};
+  });
+  const session={eyes};
+  cardboard=session;
+  document.body.classList.add("cardboard");
+  $("leave-cardboard").hidden=false;
+  canvas.focus();
+  // A mouse or touch drag remains available when the device has no sensor.
   try{
-    if(!gl || !window.isSecureContext || !window.DeviceOrientationEvent)throw Error();
-    if(DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission()!=="granted")throw Error();
-    const start=camera(state.az,state.alt);
-    cardboard={start,view:start};
-    document.body.classList.add("cardboard");
-    canvas.inert=true;
-    $("leave-cardboard").hidden=false;
-    $("leave-cardboard").focus();
-    window.addEventListener("deviceorientation",orientCardboard);
-    cardboard.timer=setTimeout(()=>{
-      stopCardboard();
-      dialog("Google Cardboard",[translate(sensorMessage)]);
-    },5000);
+    const sensor=window.DeviceOrientationEvent;
+    if(!sensor || !window.isSecureContext)return;
+    if(sensor.requestPermission && await sensor.requestPermission()!=="granted")return;
+    if(cardboard===session)window.addEventListener("deviceorientation",orientCardboard);
   }catch{
-    stopCardboard();
-    dialog("Google Cardboard",[translate(sensorMessage)]);
+    // The browser declined motion access. Pointer navigation stays active.
   }
 };
 $("leave-cardboard").onclick=stopCardboard;
@@ -780,7 +806,7 @@ function drawLabels(matrix,height){
   // Place each coordinate near the middle of the visible part of its line.
   if(opacity>0){
     for(const photo of state.rows){
-      if((state.session || cardboard) && photo.showAnnotations && visible(photo,matrix)){
+      if(state.session && photo.showAnnotations && visible(photo,matrix)){
         for(const obj of photo.annotations)add(obj);
       }
     }
