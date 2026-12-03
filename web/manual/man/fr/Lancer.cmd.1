@@ -1,0 +1,38 @@
+.TH "Lancer.cmd" "1" "" "GNU Rebuild The Sky 0.6.1"
+.SH NOM
+Lancer.cmd \- Sous Windows, installer les dépendances manquantes et lancer atlas.py.
+.SH "SYNTAXE"
+.nf
+Lancer.cmd [options]
+.fi
+.SH "OPTIONS"
+.TP
+\-h, \-\-help
+Afficher l’aide et quitter.
+.TP
+\-\-source DOSSIER
+Choisir le dossier des observations. Par défaut, la commande lit E:\eMyWorks.
+.TP
+\-\-index\-only
+Créer l’index, puis quitter avant de démarrer le serveur.
+.TP
+\-\-no\-browser
+Démarrer le serveur sans ouvrir le navigateur.
+.TP
+\-\-port PORT
+Choisir le port du serveur local. Le port par défaut est 8765.
+.TP
+\-\-version
+Afficher la version et quitter.
+.TP
+\-\-lang {fr,en}
+Choisir la langue des messages de la console. Le français est utilisé par défaut.
+.SH "EXEMPLE"
+.nf
+\&.\eLancer.cmd \-\-version
+.fi
+.PP
+Dans PowerShell, le lanceur vérifie les dépendances puis affiche la version de l’atlas.
+.SH "VOIR AUSSI"
+.PP
+atlas.py

@@ -4,7 +4,7 @@ Transformez les photos finales de votre Seestar S50 en un atlas du ciel en 3D. C
 
 Logiciel libre et gratuit sous [GNU GPL version 3 uniquement (GPL-3.0-only)](LICENSE). L’atlas couvre les étoiles et les objets du ciel profond. Le Soleil, la Lune et les planètes sont exclus de l’importation.
 
-[Explorer la démo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) · [Lire le manuel](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html) · [Manuel PDF](web/manual/manual-fr.pdf) · [English](README.en.md)
+[Explorer la démo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) · [Lire le manuel](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html) · [Manuel PDF](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/manual-fr.pdf) · [English](README.en.md)
 
 ![Deux observations de la galaxie d’Andromède (M 31) se recouvrent dans l’atlas. Les cadres turquoise délimitent chaque prise.](web/manual/m31-atlas-fr.jpg)
 

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="cli-quest" xml:lang="fr-CA" outputclass="cli">
+  <title>Connecter-Quest.cmd</title>
+  <shortdesc>Sous Windows, relier le port du casque Meta Quest au serveur local du PC par USB.</shortdesc>
+  <refbody>
+    <section outputclass="synopsis">
+      <title>Syntaxe</title>
+      <codeblock>Connecter-Quest.cmd</codeblock>
+    </section>
+    <section outputclass="options">
+      <title>Options</title>
+      <p>Cette commande ne prend aucune option.</p>
+    </section>
+    <section outputclass="example">
+      <title>Exemple</title>
+      <codeblock>.\Connecter-Quest.cmd</codeblock>
+      <p>Démarre le serveur sur le port 8765. Branche le casque et autorise le débogage USB. Le script exécute adb reverse tcp:8765 tcp:8765. Ouvre ensuite http://localhost:8765 dans le navigateur du casque.</p>
+    </section>
+    <section outputclass="related">
+      <title>Voir aussi</title>
+      <p><xref href="quest-usb.dita">Relier le casque par USB</xref></p>
+    </section>
+  </refbody>
+</reference>

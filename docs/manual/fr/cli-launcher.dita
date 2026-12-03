@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="cli-launcher" xml:lang="fr-CA" outputclass="cli">
+  <title>Lancer.cmd</title>
+  <shortdesc>Sous Windows, installer les dépendances manquantes et lancer atlas.py.</shortdesc>
+  <refbody>
+    <section outputclass="synopsis">
+      <title>Syntaxe</title>
+      <codeblock>Lancer.cmd [options]</codeblock>
+    </section>
+    <section outputclass="options">
+      <title>Options</title>
+      <dl>
+        <dlentry><dt><codeph>-h, --help</codeph></dt><dd>Afficher l’aide et quitter.</dd></dlentry>
+        <dlentry><dt><codeph>--source DOSSIER</codeph></dt><dd>Choisir le dossier des observations. Par défaut, la commande lit E:\MyWorks.</dd></dlentry>
+        <dlentry><dt><codeph>--index-only</codeph></dt><dd>Créer l’index, puis quitter avant de démarrer le serveur.</dd></dlentry>
+        <dlentry><dt><codeph>--no-browser</codeph></dt><dd>Démarrer le serveur sans ouvrir le navigateur.</dd></dlentry>
+        <dlentry><dt><codeph>--port PORT</codeph></dt><dd>Choisir le port du serveur local. Le port par défaut est 8765.</dd></dlentry>
+        <dlentry><dt><codeph>--version</codeph></dt><dd>Afficher la version et quitter.</dd></dlentry>
+        <dlentry><dt><codeph>--lang {fr,en}</codeph></dt><dd>Choisir la langue des messages de la console. Le français est utilisé par défaut.</dd></dlentry>
+      </dl>
+    </section>
+    <section outputclass="example">
+      <title>Exemple</title>
+      <codeblock>.\Lancer.cmd --version</codeblock>
+      <p>Dans PowerShell, le lanceur vérifie les dépendances puis affiche la version de l’atlas.</p>
+    </section>
+    <section outputclass="related">
+      <title>Voir aussi</title>
+      <p><xref href="cli-atlas.dita">atlas.py</xref></p>
+    </section>
+  </refbody>
+</reference>

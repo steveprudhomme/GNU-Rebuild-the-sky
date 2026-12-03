@@ -37,3 +37,11 @@ Le fichier VERSION fait autorité pour `python atlas.py --version`. Pour chaque 
 [SemVer 2.0.0](https://semver.org/lang/fr/) · [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 
 Mettez à jour les deux langues dans la même modification. Suivez les [règles de rédaction](docs/redaction/README.md).
+
+## Reconstruire le manuel
+
+Modifiez la rubrique dans les deux langues, puis reconstruisez le PDF, le HTML5, les pages man et GNU Info depuis la racine du dépôt. Le guide de rédaction décrit les outils, les illustrations, les chemins de sortie et les contrôles. [Publication du manuel](docs/redaction/README.md#publier-le-manuel)
+
+```sh
+python scripts/build_handbook.py
+```

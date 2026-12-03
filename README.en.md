@@ -4,7 +4,7 @@ Turn the final images from your Seestar S50 into a 3D sky atlas. Compare observa
 
 Free, open-source software under the [GNU General Public License version 3 only (GPL-3.0-only)](LICENSE). The atlas covers stars and deep-sky objects. The importer excludes the Sun, the Moon and planets.
 
-[Explore the demo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=en) · [Read the handbook](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html) · [PDF handbook](web/manual/manual-en.pdf) · [Français](README.md)
+[Explore the demo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=en) · [Read the handbook](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html) · [PDF handbook](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/manual-en.pdf) · [Français](README.md)
 
 ![Two observations of the Andromeda Galaxy (M 31) overlap in the atlas. Turquoise outlines mark the field of each image.](web/manual/m31-atlas-en.jpg)
 

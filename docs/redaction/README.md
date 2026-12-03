@@ -77,11 +77,10 @@ Pour chaque ajout ou révision du manuel, appliquez le modèle de contenu DITA 1
 | Dépannage (troubleshooting) | Décrivez le symptôme, la cause possible, la solution et le moyen de vérifier le résultat. | Ma photo manque dans Cardboard |
 | Entrée de glossaire (glossentry) | Donnez le terme et sa définition en mots courants. | Champ de vision |
 
-Lors de la revue, vérifiez le type, le titre et la place de chaque rubrique dans les deux sommaires. Le manuel actuel est publié en HTML. Une déclaration de conformité XML exige une validation des sources DITA avec la grammaire 1.3 applicable.
+Lors de la revue, vérifiez le type, le titre et la place de chaque rubrique dans les deux sommaires. Une déclaration de conformité XML exige une validation des sources DITA avec la grammaire 1.3 applicable.
 
 [OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
 
-Les [sources du manuel français](../manual/fr/atlas.ditamap) sont organisées en rubriques DITA. Modifiez aussi la [carte anglaise](../manual/en/atlas.ditamap) et ses rubriques. Depuis la racine, exécutez `python scripts/build_handbook.py` pour publier les deux pages HTML. Avec DITA-OT, validez les fichiers XML en lançant `./scripts/validate_handbook.ps1 -DtdDirectory "CHEMIN/DITA-OT/plugins/org.oasis-open.dita.v1_3/dtd/technicalContent/dtd"` dans PowerShell. Remplacez le chemin par celui de votre installation.
 
 ## Maintenir le README du projet
 
@@ -96,3 +95,30 @@ L’agent documentation applique la présentation graduée aux deux README de la
 7. Reliez le site, les tickets, le guide de contribution, le code de conduite et le journal des modifications. Indiquez les autres canaux de communication lorsqu’ils existent.
 
 À chaque révision, comparez les deux langues, les libellés de l’interface et la capture. Vérifiez les commandes, les liens, les chiffres de la démo et la distinction entre les fonctions livrées et les travaux de la feuille de route.
+
+## Publier le manuel
+
+Modifiez la rubrique `.dita` dans [le dossier français](../manual/fr) et [le dossier anglais](../manual/en). Pour ajouter ou déplacer une rubrique, modifiez `atlas.ditamap` dans chaque dossier. Placez les captures dans `web/manual/`, les icônes de l’application dans `web/icons/`, puis référencez-les depuis la rubrique. Dans chaque langue, écrivez une légende pour une figure et un texte de remplacement qui explique ce que le lecteur doit reconnaître à l’écran. Le lecteur en terminal utilise cette description.
+
+Installez Python 3.11 ou plus récent, un JDK 17 ou plus récent, la distribution complète de DITA Open Toolkit 4.4 avec Apache FOP et GNU Texinfo. Ajoutez les commandes `java`, `dita` et `texi2any` ou `makeinfo` au PATH. [Installer DITA-OT](https://www.dita-ot.org/dev/topics/installing) · [Obtenir GNU Texinfo](https://www.gnu.org/software/texinfo/)
+
+Depuis la racine du projet, exécutez la commande suivante pour les deux langues.
+
+```sh
+python scripts/build_handbook.py
+```
+
+Pour vérifier une édition avant de remplacer les fichiers distribués, indiquez un nouveau dossier, par exemple `python scripts/build_handbook.py --output build/handbook-review`. Un code de sortie non nul indique que la publication est incomplète. Les chemins ci-dessous sont relatifs au dossier de sortie, qui est `web/manual/` par défaut. Remplacez `LANG` par `fr` ou `en`.
+
+| Format | Chemin | Contrôle avant publication |
+|---|---|---|
+| PDF imprimable | `manual-LANG.pdf` | Ouvrez le signet de la procédure Cardboard et un lien du sommaire. Vérifiez les captures, les légendes et les caractères accentués. |
+| HTML5 hors ligne | `html5/LANG/index.html` | Déconnectez le navigateur du réseau, ouvrez la page d’entrée et suivez un lien vers la procédure illustrée. |
+| Pages man | `man/LANG/*.1` | Ouvrez chaque page dans un lecteur man. Comparez la syntaxe et un exemple à la commande du projet. |
+| GNU Info | `info/LANG/atlas.info` | Dans GNU Info ou Emacs, partez de `Top`, choisissez une rubrique du menu, puis suivez un renvoi. Le fichier `atlas.texi` voisin est généré automatiquement. |
+
+Corrigez la rubrique DITA, puis relancez la publication. La lecture XML vérifie la bonne formation des fichiers. La validation DTD vérifie également le vocabulaire et la structure avec les grammaires OASIS DITA 1.3. Dans PowerShell, vous pouvez lancer ce dernier contrôle indépendamment avec `./scripts/validate_handbook.ps1 -DtdDirectory "CHEMIN/technicalContent/dtd"`. Indiquez le dossier des grammaires techniques DITA 1.3 de votre installation et gardez à côté le dossier de grammaires de base fourni avec lui.
+
+Pour ouvrir les éditions en terminal sous GNU/Linux, utilisez `man -l web/manual/man/fr/atlas.py.1` et `info -f web/manual/info/fr/atlas.info`. Si un outil se trouve hors du PATH, indiquez son chemin avec `--dita` ou `--makeinfo`. L’option `--dtd-dir` accepte le dossier `technicalContent/dtd` des grammaires OASIS 1.3.
+
+GitHub Pages reconstruit les deux éditions dans un dossier neuf. Le déploiement vérifie la procédure Cardboard dans les PDF et les pages HTML5 hors ligne avant de publier les quatre formats.

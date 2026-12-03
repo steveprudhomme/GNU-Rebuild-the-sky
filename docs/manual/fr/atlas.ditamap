@@ -23,6 +23,9 @@
 <topicref href="catalogues.dita"/>
 <topicref href="controls.dita"/>
 <topicref href="files.dita"/>
+<topicref href="cli-atlas.dita"/>
+<topicref href="cli-launcher.dita"/>
+<topicref href="cli-quest.dita"/>
 </topichead>
 <topichead navtitle="Comprendre">
 <topicref href="placement.dita"/>

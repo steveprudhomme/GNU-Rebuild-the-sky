@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="cli-launcher" xml:lang="en-CA" outputclass="cli">
+  <title>Lancer.cmd</title>
+  <shortdesc>On Windows, install missing dependencies and run atlas.py.</shortdesc>
+  <refbody>
+    <section outputclass="synopsis">
+      <title>Synopsis</title>
+      <codeblock>Lancer.cmd [options]</codeblock>
+    </section>
+    <section outputclass="options">
+      <title>Options</title>
+      <dl>
+        <dlentry><dt><codeph>-h, --help</codeph></dt><dd>Show help and exit.</dd></dlentry>
+        <dlentry><dt><codeph>--source FOLDER</codeph></dt><dd>Set the observation folder. The default is E:\MyWorks.</dd></dlentry>
+        <dlentry><dt><codeph>--index-only</codeph></dt><dd>Build the index and exit before starting the server.</dd></dlentry>
+        <dlentry><dt><codeph>--no-browser</codeph></dt><dd>Start the server without opening the browser.</dd></dlentry>
+        <dlentry><dt><codeph>--port PORT</codeph></dt><dd>Set the local server port. The default is 8765.</dd></dlentry>
+        <dlentry><dt><codeph>--version</codeph></dt><dd>Show the version and exit.</dd></dlentry>
+        <dlentry><dt><codeph>--lang {fr,en}</codeph></dt><dd>Set the console language. The default is French.</dd></dlentry>
+      </dl>
+    </section>
+    <section outputclass="example">
+      <title>Example</title>
+      <codeblock>.\Lancer.cmd --version</codeblock>
+      <p>In PowerShell, the launcher checks dependencies and shows the atlas version.</p>
+    </section>
+    <section outputclass="related">
+      <title>See also</title>
+      <p><xref href="cli-atlas.dita">atlas.py</xref></p>
+    </section>
+  </refbody>
+</reference>

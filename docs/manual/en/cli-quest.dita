@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="cli-quest" xml:lang="en-CA" outputclass="cli">
+  <title>Connecter-Quest.cmd</title>
+  <shortdesc>On Windows, connect the port on a Meta Quest headset to the local PC server over USB.</shortdesc>
+  <refbody>
+    <section outputclass="synopsis">
+      <title>Synopsis</title>
+      <codeblock>Connecter-Quest.cmd</codeblock>
+    </section>
+    <section outputclass="options">
+      <title>Options</title>
+      <p>This command has no options.</p>
+    </section>
+    <section outputclass="example">
+      <title>Example</title>
+      <codeblock>.\Connecter-Quest.cmd</codeblock>
+      <p>Start the server on port 8765. Connect the headset and authorize USB debugging. The script runs adb reverse tcp:8765 tcp:8765. Then open http://localhost:8765 in the headset browser.</p>
+    </section>
+    <section outputclass="related">
+      <title>See also</title>
+      <p><xref href="quest-usb.dita">Connect the headset by USB</xref></p>
+    </section>
+  </refbody>
+</reference>

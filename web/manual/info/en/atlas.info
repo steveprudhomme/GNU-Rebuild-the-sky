@@ -1,0 +1,866 @@
+This is atlas.info, produced by makeinfo version 4.13 from atlas.texi.
+
+
+File: atlas.info,  Node: Top,  Next: group-1,  Up: (dir)
+
+Explore the sky with your Seestar
+*********************************
+
+
+
+* Menu:
+
+* Learn: group-1.
+* How-to guides: group-2.
+* Reference: group-3.
+* Understand: group-4.
+* Troubleshooting: group-5.
+* Glossary: group-6.
+   
+
+
+File: atlas.info,  Node: group-1,  Next: group-2,  Prev: Top,  Up: Top
+
+1 Learn
+*******
+
+
+
+* Menu:
+
+* Show my first Seestar photo: first-photo.
+   
+
+
+File: atlas.info,  Node: first-photo,  Up: group-1
+
+1.1 Show my first Seestar photo
+===============================
+
+   Explore the demo with M 13, a cluster of many stars.
+  1. Open the atlas in English. 
+
+  2. Open *Catalogue*. 
+
+  3. Select *My observations*. 
+
+  4. Close the menu with Escape or the *Catalogue* button. 
+
+  5. Type M 13 in the search box. 
+
+  6. Choose M 13 in the observation list.
+         Check your result  A turquoise border outlines the
+photo. Below the target name, you can see the date and exposure time.
+
+
+
+File: atlas.info,  Node: group-2,  Next: group-3,  Prev: group-1,  Up: Top
+
+2 How-to guides
+***************
+
+
+
+* Menu:
+
+* Import my own observations: import.
+* Move around the map and zoom: navigation.
+* Find the North Star: polaris.
+* Compare two photos of M 31: m31.
+* Show my photos against a black sky: layers.
+* Read the grid and constellation lines: grid.
+* Search more than one catalogue: messier.
+* Identify an object in my photo: annotations.
+* Explore with Google Cardboard: cardboard.
+* Explore with a Meta Quest headset: vr.
+* View photos from my PC on Meta Quest: quest-usb.
+* Read the import report: report.
+   
+
+
+File: atlas.info,  Node: import,  Next: navigation,  Up: group-2
+
+2.1 Import my own observations
+==============================
+
+   Build an atlas on your Windows PC from the final images taken
+by your telescope. Before you start  Download the complete
+project from GitHub to your PC. If you have a ZIP archive, extract its
+contents before opening the launcher.   Install Python 3.11 or
+later. The launcher needs an internet connection to install missing
+software on first use. For another drive, use a command such as
+`Lancer.cmd --source "F:\MyWorks"'. 
+  1. Put the final exposures in `E:\MyWorks'. Keep each JPEG with its
+     matching FITS file. 
+
+  2. Open `Lancer.cmd' in the project folder. 
+
+  3. Keep the server window open. 
+
+  4. Open `http://localhost:8765' in your browser. 
+
+  5. Choose a target in *My observations*.
+         Check your result  The name and date match your
+exposure. After adding photos, run the launcher again and refresh the
+page. 
+
+
+File: atlas.info,  Node: navigation,  Next: polaris,  Prev: import,  Up: group-2
+
+2.2 Move around the map and zoom
+================================
+
+   Explore the sky around a target.
+  1. Drag the map with the mouse or one finger. 
+
+  2. Zoom in with *+*, the mouse wheel or two fingers moving apart. 
+
+  3. Zoom out with *−* or pinch two fingers together. 
+
+  4. For keyboard control, press Tab until the map has focus. 
+
+  5. Press an arrow key to turn the sky. 
+
+  6. Choose *Centre on target*.
+         Check your result  The last selected target returns to
+the centre. 
+
+
+File: atlas.info,  Node: polaris,  Next: m31,  Prev: navigation,  Up: group-2
+
+2.3 Find the North Star
+=======================
+
+   See how the position of Polaris differs from the celestial
+pole. Before you start  Use the demo or a collection with a photo
+of Polaris. 
+  1. Open *Layers*. 
+
+  2. Choose *Find Polaris*. 
+
+  3. Select *Meridians*. 
+
+  4. Zoom in near the star.
+         Check your result  A gold ring marks Polaris. The nearby
+point where the meridians meet marks the celestial pole. 
+
+
+File: atlas.info,  Node: m31,  Next: layers,  Prev: polaris,  Up: group-2
+
+2.4 Compare two photos of M 31
+==============================
+
+   Compare exposures of the Andromeda galaxy from two dates.
+  1. Under *Catalogue*, select *My observations*. 
+
+  2. Search for M 31. 
+
+  3. Choose the galaxy in the observation list. 
+
+  4. Below its name, choose a date in the exposure list. 
+
+  5. Choose the other date. 
+
+  6. Click repeatedly where the images overlap to bring each photo to
+     the front.
+         Check your result  The date and frame change. The bright
+centre of the galaxy stays at the same position on the sky.   M
+31 captured by Steve Prud’Homme with a Seestar S50. Bright core and
+elongated disc of M 31.   Two exposures of the Andromeda galaxy.
+Two turquoise frames overlap on M 31. 
+
+
+File: atlas.info,  Node: layers,  Next: grid,  Prev: m31,  Up: group-2
+
+2.5 Show my photos against a black sky
+======================================
+
+   Isolate the regions your telescope has photographed.
+  1. Open *Layers*. 
+
+  2. Set *Reference sky* to 0%. 
+
+  3. Clear *Online high-resolution DSS2 images*. 
+
+  4. Set *S50 photo opacity* to 100%. 
+
+  5. To compare photos with the background, increase the background
+     brightness and reduce photo opacity.
+         Check your result  At 100% opacity the photos remain
+visible against the black sky. The opacity slider affects all
+exposures.   Controls in the Layers menu. Separate sliders
+control the background and the photos. 
+
+
+File: atlas.info,  Node: grid,  Next: messier,  Prev: layers,  Up: group-2
+
+2.6 Read the grid and constellation lines
+=========================================
+
+   Add lines to find your way around the map.
+  1. Open *Layers*. 
+
+  2. Select *Meridians* to show lines that meet at the poles. 
+
+  3. Select *Parallels* to read declination in degrees. 
+
+  4. To see lines connecting constellation stars, select *Constellation
+     lines*. 
+
+  5. To locate the target relative to the sky in Laval, select
+     *Horizon*.
+         Check your result  Meridians are 15° apart and parallels
+are 10° apart. The horizon uses the current time and the location of
+Laval. You can still explore photos below it. 
+
+
+File: atlas.info,  Node: messier,  Next: annotations,  Prev: grid,  Up: group-2
+
+2.7 Search more than one catalogue
+==================================
+
+   A catalogue object may lie in a region you have photographed.
+  1. Open *Catalogue*. 
+
+  2. Select Messier and NGC. 
+
+  3. Press Escape to close the list. 
+
+  4. Type M 13 in the search box. 
+
+  5. Choose the result. 
+
+  6. To include your exposures in the list, select *My observations*.
+         Check your result  The map centres on the chosen object.
+A catalogue entry marks its position even if you have no photo of it.
+
+
+
+File: atlas.info,  Node: annotations,  Next: cardboard,  Prev: messier,  Up: group-2
+
+2.8 Identify an object in my photo
+==================================
+
+   Show objects with known positions inside the photo. Before
+you start  Use a calibrated photo. Try M 13 in the demo. 
+  1. Choose an exposure in *My observations*. 
+
+  2. Select *Astrometry*, the ruler in the lower-left corner of the
+     photo. 
+
+  3. Select a marker to open its details. On a keyboard, use Tab and
+     then Enter. 
+
+  4. Read the name, other designations, type, coordinates and source
+     catalogue. 
+
+  5. Close the details. 
+
+  6. Zoom in to give the labels more space. 
+
+  7. Select the ruler again to hide the markers for this exposure.
+         Check your result  Rings follow the stars as you zoom.
+An outline shows the known size of an extended object. M 13 and NGC
+6205 name the same cluster. 
+
+
+File: atlas.info,  Node: cardboard,  Next: vr,  Prev: annotations,  Up: group-2
+
+2.9 Explore with Google Cardboard
+=================================
+
+   Display two views of the same field, one for each eye.
+Before you start  On a phone, open the HTTPS demo. If motion
+tracking is unavailable, drag with one finger. 
+  1. Choose a photo. 
+
+  2. To identify stars, turn on *Astrometry* for that photo. 
+
+  3. Turn the phone sideways. 
+
+  4. Select the Google Cardboard viewer icon Google Cardboard. Open
+     Cardboard in landscape mode. Cardboard viewer icon in the top
+     bar. 
+
+  5. Check that both views show the photo. Check both views before
+     inserting the phone. Two sky views with an exit button. 
+
+  6. To look around, tap *Track motion* when the phone is in position.
+     
+
+  7. If the browser asks for motion access, allow it. 
+
+  8. Put the phone in the viewer. 
+
+  9. If you lose the photo, take out the phone and tap *Centre on
+     target*. 
+
+ 10. Tap *Exit Cardboard* to return to the map.
+         Check your result  The usual map appears again. On a
+computer, you can also drag with the mouse in Cardboard. Use the wheel
+to zoom and Escape to exit. 
+
+
+File: atlas.info,  Node: vr,  Next: quest-usb,  Prev: cardboard,  Up: group-2
+
+2.10 Explore with a Meta Quest headset
+======================================
+
+   Look around the sky by turning your head in the headset.
+  1. Open the online demo in the headset browser. 
+
+  2. Choose a target. 
+
+  3. Select the Meta Quest headset icon Meta Quest. 
+
+  4. Turn your head to explore. 
+
+  5. Point the controller at a photo. 
+
+  6. Press the select control. 
+
+  7. Leave the immersive view through the headset menu.
+         Check your result  The chosen photo comes to the front.
+After leaving the immersive view, you can choose another target in the
+list. 
+
+
+File: atlas.info,  Node: quest-usb,  Next: report,  Prev: vr,  Up: group-2
+
+2.11 View photos from my PC on Meta Quest
+=========================================
+
+   Connect the headset to the server that displays your own
+atlas. Before you start  Install Android SDK Platform-Tools on
+the PC. If the launcher cannot find `adb.exe', add its folder to the
+Windows PATH. 
+  1. Start the atlas on the PC. 
+
+  2. Enable developer mode on the headset. 
+
+  3. Connect the headset to the PC with a USB data cable. 
+
+  4. In the headset, allow USB debugging for this PC. 
+
+  5. On the PC, open `Connecter-Quest.cmd'. 
+
+  6. Open `http://localhost:8765' in the headset browser. 
+
+  7. Choose a photo and then the headset icon.
+         Check your result  Your local collection appears in the
+headset. Keep the server running and the USB cable connected during the
+session. 
+
+
+File: atlas.info,  Node: report,  Prev: quest-usb,  Up: group-2
+
+2.12 Read the import report
+===========================
+
+   Find out why an exposure was skipped.
+  1. Open the *?* menu. 
+
+  2. Choose *Import report*. 
+
+  3. Find the exposure name in the results. 
+
+  4. Read the message for that exposure.
+         Check your result  You can distinguish a file or
+calibration problem from an excluded target. After a correction, run
+the import again.   Open the report from the help menu. The
+Help menu includes Import report. 
+
+
+File: atlas.info,  Node: group-3,  Next: group-4,  Prev: group-2,  Up: Top
+
+3 Reference
+***********
+
+
+
+* Menu:
+
+* Catalogues and identifiers: catalogues.
+* Controls and information on screen: controls.
+* Accepted files and targets: files.
+* atlas.py: cli-atlas.
+* Lancer.cmd: cli-launcher.
+* Connecter-Quest.cmd: cli-quest.
+   
+
+
+File: atlas.info,  Node: catalogues,  Next: controls,  Up: group-3
+
+3.1 Catalogues and identifiers
+==============================
+
+   Use these prefixes when searching.
+My observations
+     Targets in your collection and the dates of your exposures.
+
+Messier (M)
+     Clusters, galaxies and nebulae. Example: M 31.
+
+NGC and IC
+     Two deep-sky catalogues. Examples: NGC 6207 and IC 4617.
+
+Caldwell (C)
+     A selection of deep-sky objects. Example: C 27.
+
+LDN
+     Dark nebulae. Example: LDN 1235.
+
+Sh2 or Sh 2
+     Regions of glowing hydrogen. Sh2-155 and Sh 2-155 both find the
+     same object.
+
+HD
+     Henry Draper numbers identify stars. Look for their markers with
+     Astrometry on a photo.
+   
+
+
+File: atlas.info,  Node: controls,  Next: files,  Prev: catalogues,  Up: group-3
+
+3.2 Controls and information on screen
+======================================
+
+   Use this list to identify a control.
+Français / English
+     Choose the language at the top of the atlas. The browser remembers
+     your choice.
+
+Date and time
+     Below the target name, total time adds up the exposures. A 10 s
+     exposure collects light for ten seconds.
+
+Layers
+     Adjust the background, photos, sky lines and horizon separately.
+
+?
+     Open the handbook, report, licences or About panel. The About
+     panel shows the software version.
+
+Keyboard
+     Tab reaches the next control. Space selects a checkbox. Escape
+     closes the catalogue list.
+   
+
+
+File: atlas.info,  Node: files,  Next: cli-atlas,  Prev: controls,  Up: group-3
+
+3.3 Accepted files and targets
+==============================
+
+   Use this list when preparing your observation folder.
+JPEG and FITS
+     The importer pairs final files with matching names. With a final
+     FITS file alone, it can generate a display image.
+
+Calibration
+     The importer looks in the FITS file, a matching .wcs file or the
+     site/data/solved folder.
+
+Targets
+     Stars and deep-sky objects qualify. The importer skips unknown
+     targets and Solar System objects.
+
+Import output
+     Prepared photos and their index go in web/atlas. The importer
+     skips sub-exposures, thumbnails and videos.
+   
+
+
+File: atlas.info,  Node: cli-atlas,  Next: cli-launcher,  Prev: files,  Up: group-3
+
+3.4 atlas.py
+============
+
+   Read final observations, build their index and start the atlas
+server.
+
+Synopsis
+--------
+
+
+     python atlas.py [--source FOLDER] [--index-only] [--no-browser] [--port PORT] [--lang {fr,en}] [--version] [-h]
+   
+
+Options
+-------
+
+
+`-h, --help'
+     Show help and exit.
+
+`--source FOLDER'
+     Set the observation folder. The default is E:\MyWorks.
+
+`--index-only'
+     Build the index and exit before starting the server.
+
+`--no-browser'
+     Start the server without opening the browser.
+
+`--port PORT'
+     Set the local server port. The default is 8765.
+
+`--version'
+     Show the version and exit.
+
+`--lang {fr,en}'
+     Set the console language. The default is French.
+   
+
+Example
+-------
+
+
+     python atlas.py --version
+     The command shows the project version and exits. 
+
+See also
+--------
+
+  *note Import my observations: import. 
+
+
+File: atlas.info,  Node: cli-launcher,  Next: cli-quest,  Prev: cli-atlas,  Up: group-3
+
+3.5 Lancer.cmd
+==============
+
+   On Windows, install missing dependencies and run atlas.py.
+
+Synopsis
+--------
+
+
+     Lancer.cmd [options]
+   
+
+Options
+-------
+
+
+`-h, --help'
+     Show help and exit.
+
+`--source FOLDER'
+     Set the observation folder. The default is E:\MyWorks.
+
+`--index-only'
+     Build the index and exit before starting the server.
+
+`--no-browser'
+     Start the server without opening the browser.
+
+`--port PORT'
+     Set the local server port. The default is 8765.
+
+`--version'
+     Show the version and exit.
+
+`--lang {fr,en}'
+     Set the console language. The default is French.
+   
+
+Example
+-------
+
+
+     .\Lancer.cmd --version
+     In PowerShell, the launcher checks dependencies and shows the
+atlas version. 
+
+See also
+--------
+
+  *note atlas.py: cli-atlas. 
+
+
+File: atlas.info,  Node: cli-quest,  Prev: cli-launcher,  Up: group-3
+
+3.6 Connecter-Quest.cmd
+=======================
+
+   On Windows, connect the port on a Meta Quest headset to the
+local PC server over USB.
+
+Synopsis
+--------
+
+
+     Connecter-Quest.cmd
+   
+
+Options
+-------
+
+  This command has no options. 
+
+Example
+-------
+
+
+     .\Connecter-Quest.cmd
+     Start the server on port 8765. Connect the headset and
+authorize USB debugging. The script runs adb reverse tcp:8765 tcp:8765.
+Then open http://localhost:8765 in the headset browser. 
+
+See also
+--------
+
+  *note Connect the headset by USB: quest-usb. 
+
+
+File: atlas.info,  Node: group-4,  Next: group-5,  Prev: group-3,  Up: Top
+
+4 Understand
+************
+
+
+
+* Menu:
+
+* How does the atlas place my photo?: placement.
+* Where does the sky background come from?: background.
+   
+
+
+File: atlas.info,  Node: placement,  Next: background,  Up: group-4
+
+4.1 How does the atlas place my photo?
+======================================
+
+   Calibration links a point in the photo to a direction in the
+sky. This link is called WCS. It gives the position, scale and
+orientation of the photo. Two exposures from different dates can
+overlap even if the frame has turned.   The atlas looks for
+calibration in the FITS file and then in an associated solution.
+Markers use the same geometry as the photo. A faint object can have a
+marker even if you cannot see it.   The ruler shows objects
+within the photo. In the demo, the M 13 and NGC 6207 exposures cover
+neighbouring fields. IC 4617 lies in their shared area. 
+
+
+File: atlas.info,  Node: background,  Prev: placement,  Up: group-4
+
+4.2 Where does the sky background come from?
+============================================
+
+   The background shows where your observations fit in the
+surrounding sky. The local panorama appears first. Zoom in to see
+fainter stars. Turquoise borders mark the regions photographed by the
+Seestar.   Online DSS2 images add photographic detail. The
+browser loads small tiles for your field of view. When you are offline,
+use the local panorama.   The horizon shows the sky in Laval at
+the current time on the PC. Constellation lines connect selected stars.
+A line appears on your photo if it crosses the field. 
+
+
+File: atlas.info,  Node: group-5,  Next: group-6,  Prev: group-4,  Up: Top
+
+5 Troubleshooting
+*****************
+
+
+
+* Menu:
+
+* My photo is missing from the sky map: help.
+* A marker or line is missing: missing-markers.
+* My photo is missing in Cardboard: cardboard-help.
+   
+
+
+File: atlas.info,  Node: help,  Next: missing-markers,  Up: group-5
+
+5.1 My photo is missing from the sky map
+========================================
+
+ You see the sky but cannot find your photo. Possible cause 
+The selected catalogue includes objects you have never photographed.
+ What to try 
+  1. Under *Catalogue*, select *My observations*. 
+
+  2. Clear the search box. 
+
+  3. Choose one of your exposures. 
+
+  4. Choose *Centre on target* and check the target name.
+        Possible cause  The photo layer is transparent.  What
+to try 
+  1. Under *Layers*, set *S50 photo opacity* to 100%. 
+
+  2. Check that details from the exposure appear.
+        Possible cause  The importer skipped the exposure. 
+What to try 
+  1. Under *?*, open *Import report*. 
+
+  2. Check the target name and the calibration of the final FITS file.
+     
+
+  3. After correcting the file, run the launcher again and check the
+     observation list.
+        Possible cause  The Windows launcher cannot find Python.
+ What to try 
+  1. Install Python 3.11 or later and select Add python.exe to PATH.
+     
+
+  2. Open Lancer.cmd again from the extracted project folder. 
+
+  3. Check that the atlas opens in your browser.
+        
+
+
+File: atlas.info,  Node: missing-markers,  Next: cardboard-help,  Prev: help,  Up: group-5
+
+5.2 A marker or line is missing
+===============================
+
+ You see the photo but cannot find a name or a line. Possible
+cause  The label has too little space, or the object lies outside
+the field.  What to try 
+  1. Select the ruler on the chosen exposure. 
+
+  2. Zoom in. 
+
+  3. For NGC 6207, choose the exposure named NGC 6207 in the demo. 
+
+  4. Open the marker details to check the name.
+        Possible cause  Constellation lines have their own
+control.  What to try 
+  1. Open *Layers*. 
+
+  2. Select *Constellation lines*. 
+
+  3. Check the line on a photo of M 13.
+        Possible cause  The message “Astrometric solution required”
+indicates missing calibration.  What to try 
+  1. Check the WCS in the FITS file or its matching solution. 
+
+  2. After adding calibration, run the import again. 
+
+  3. Check the report and open the exposure again.
+        
+
+
+File: atlas.info,  Node: cardboard-help,  Prev: missing-markers,  Up: group-5
+
+5.3 My photo is missing in Cardboard
+====================================
+
+ Both eyes show the sky but the photo has left the field. Possible
+cause  The phone moved after you chose the target.  What to
+try 
+  1. Tap *Centre on target*. 
+
+  2. Check that the photo returns in both views.
+        Possible cause  The photo or its markers were hidden before
+you opened Cardboard.  What to try 
+  1. Tap *Exit Cardboard*. 
+
+  2. Choose the exposure under *My observations*. 
+
+  3. Set photo opacity to 100%. 
+
+  4. Select the ruler if you want annotations. 
+
+  5. Open Cardboard and compare the two views.
+        
+
+
+File: atlas.info,  Node: group-6,  Prev: group-5,  Up: Top
+
+6 Glossary
+**********
+
+
+
+* Menu:
+
+* Field of view: field.
+* Exposure: exposure.
+* WCS: wcs.
+* Opacity: opacity.
+   
+
+
+File: atlas.info,  Node: field,  Next: exposure,  Up: group-6
+
+6.1 Field of view
+=================
+
+ Region of the sky visible on the screen or captured in a photo. 
+
+
+File: atlas.info,  Node: exposure,  Next: wcs,  Prev: field,  Up: group-6
+
+6.2 Exposure
+============
+
+ Time during which the telescope collects light for one image. 
+
+
+File: atlas.info,  Node: wcs,  Next: opacity,  Prev: exposure,  Up: group-6
+
+6.3 WCS
+=======
+
+ System that links pixels in an image to coordinates in the sky. 
+
+
+File: atlas.info,  Node: opacity,  Prev: wcs,  Up: group-6
+
+6.4 Opacity
+===========
+
+ Setting that determines how much a photo hides what lies behind it.
+
+
+
+
+Tag Table:
+Node: Top0
+Node: group-1363
+Node: first-photo517
+Node: group-21075
+Node: import1718
+Node: navigation2713
+Node: polaris3315
+Node: m313838
+Node: layers4673
+Node: grid5385
+Node: messier6107
+Node: annotations6711
+Node: cardboard7622
+Node: vr8835
+Node: quest-usb9514
+Node: report10406
+Node: group-310958
+Node: catalogues11297
+Node: controls12017
+Node: files12772
+Node: cli-atlas13488
+Node: cli-launcher14477
+Node: cli-quest15385
+Node: group-416021
+Node: placement16251
+Node: background16987
+Node: group-517679
+Node: help17961
+Node: missing-markers19219
+Node: cardboard-help20228
+Node: group-620948
+Node: field21133
+Node: exposure21305
+Node: wcs21477
+Node: opacity21643
+
+End Tag Table
+
+
+Local Variables:
+coding: utf-8
+End:

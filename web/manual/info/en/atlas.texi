@@ -1,0 +1,801 @@
+\input texinfo
+@setfilename atlas.info
+@documentencoding UTF-8
+@documentlanguage en
+@settitle Explore the sky with your Seestar
+@node Top
+@top Explore the sky with your Seestar
+
+@menu
+* Learn: group-1.
+* How-to guides: group-2.
+* Reference: group-3.
+* Understand: group-4.
+* Troubleshooting: group-5.
+* Glossary: group-6.
+@end menu
+
+@node group-1
+@chapter Learn
+
+@menu
+* Show my first Seestar photo: first-photo.
+@end menu
+
+@node first-photo
+@section Show my first Seestar photo
+
+
+
+Explore the demo with M 13, a cluster of many stars.
+@enumerate
+@item Open the atlas in English.
+
+@item Open @strong{Catalogue}.
+
+@item Select @strong{My observations}.
+
+@item Close the menu with Escape or the @strong{Catalogue} button.
+
+@item Type M 13 in the search box.
+
+@item Choose M 13 in the observation list.
+@end enumerate
+
+Check your result
+
+A turquoise border outlines the photo. Below the target name, you can see the date and exposure time.
+
+@node group-2
+@chapter How-to guides
+
+@menu
+* Import my own observations: import.
+* Move around the map and zoom: navigation.
+* Find the North Star: polaris.
+* Compare two photos of M 31: m31.
+* Show my photos against a black sky: layers.
+* Read the grid and constellation lines: grid.
+* Search more than one catalogue: messier.
+* Identify an object in my photo: annotations.
+* Explore with Google Cardboard: cardboard.
+* Explore with a Meta Quest headset: vr.
+* View photos from my PC on Meta Quest: quest-usb.
+* Read the import report: report.
+@end menu
+
+@node import
+@section Import my own observations
+
+
+
+Build an atlas on your Windows PC from the final images taken by your telescope.
+Before you start
+
+Download the complete project from GitHub to your PC. If you have a ZIP archive, extract its contents before opening the launcher.
+
+
+Install Python 3.11 or later. The launcher needs an internet connection to install missing software on first use. For another drive, use a command such as @code{Lancer.cmd --source "F:\MyWorks"}.
+
+@enumerate
+@item Put the final exposures in @code{E:\MyWorks}. Keep each JPEG with its matching FITS file.
+
+@item Open @code{Lancer.cmd} in the project folder.
+
+@item Keep the server window open.
+
+@item Open @code{http://localhost:8765} in your browser.
+
+@item Choose a target in @strong{My observations}.
+@end enumerate
+
+Check your result
+
+The name and date match your exposure. After adding photos, run the launcher again and refresh the page.
+
+@node navigation
+@section Move around the map and zoom
+
+
+
+Explore the sky around a target.
+@enumerate
+@item Drag the map with the mouse or one finger.
+
+@item Zoom in with @strong{+}, the mouse wheel or two fingers moving apart.
+
+@item Zoom out with @strong{−} or pinch two fingers together.
+
+@item For keyboard control, press Tab until the map has focus.
+
+@item Press an arrow key to turn the sky.
+
+@item Choose @strong{Centre on target}.
+@end enumerate
+
+Check your result
+
+The last selected target returns to the centre.
+
+@node polaris
+@section Find the North Star
+
+
+
+See how the position of Polaris differs from the celestial pole.
+Before you start
+
+Use the demo or a collection with a photo of Polaris.
+
+@enumerate
+@item Open @strong{Layers}.
+
+@item Choose @strong{Find Polaris}.
+
+@item Select @strong{Meridians}.
+
+@item Zoom in near the star.
+@end enumerate
+
+Check your result
+
+A gold ring marks Polaris. The nearby point where the meridians meet marks the celestial pole.
+
+@node m31
+@section Compare two photos of M 31
+
+
+
+Compare exposures of the Andromeda galaxy from two dates.
+@enumerate
+@item Under @strong{Catalogue}, select @strong{My observations}.
+
+@item Search for M 31.
+
+@item Choose the galaxy in the observation list.
+
+@item Below its name, choose a date in the exposure list.
+
+@item Choose the other date.
+
+@item Click repeatedly where the images overlap to bring each photo to the front.
+@end enumerate
+
+Check your result
+
+The date and frame change. The bright centre of the galaxy stays at the same position on the sky.
+
+
+M 31 captured by Steve Prud’Homme with a Seestar S50.
+Bright core and elongated disc of M 31.
+
+
+Two exposures of the Andromeda galaxy.
+Two turquoise frames overlap on M 31.
+
+@node layers
+@section Show my photos against a black sky
+
+
+
+Isolate the regions your telescope has photographed.
+@enumerate
+@item Open @strong{Layers}.
+
+@item Set @strong{Reference sky} to 0%.
+
+@item Clear @strong{Online high-resolution DSS2 images}.
+
+@item Set @strong{S50 photo opacity} to 100%.
+
+@item To compare photos with the background, increase the background brightness and reduce photo opacity.
+@end enumerate
+
+Check your result
+
+At 100% opacity the photos remain visible against the black sky. The opacity slider affects all exposures.
+
+
+Controls in the Layers menu.
+Separate sliders control the background and the photos.
+
+@node grid
+@section Read the grid and constellation lines
+
+
+
+Add lines to find your way around the map.
+@enumerate
+@item Open @strong{Layers}.
+
+@item Select @strong{Meridians} to show lines that meet at the poles.
+
+@item Select @strong{Parallels} to read declination in degrees.
+
+@item To see lines connecting constellation stars, select @strong{Constellation lines}.
+
+@item To locate the target relative to the sky in Laval, select @strong{Horizon}.
+@end enumerate
+
+Check your result
+
+Meridians are 15° apart and parallels are 10° apart. The horizon uses the current time and the location of Laval. You can still explore photos below it.
+
+@node messier
+@section Search more than one catalogue
+
+
+
+A catalogue object may lie in a region you have photographed.
+@enumerate
+@item Open @strong{Catalogue}.
+
+@item Select Messier and NGC.
+
+@item Press Escape to close the list.
+
+@item Type M 13 in the search box.
+
+@item Choose the result.
+
+@item To include your exposures in the list, select @strong{My observations}.
+@end enumerate
+
+Check your result
+
+The map centres on the chosen object. A catalogue entry marks its position even if you have no photo of it.
+
+@node annotations
+@section Identify an object in my photo
+
+
+
+Show objects with known positions inside the photo.
+Before you start
+
+Use a calibrated photo. Try M 13 in the demo.
+
+@enumerate
+@item Choose an exposure in @strong{My observations}.
+
+@item Select @strong{Astrometry}, the ruler in the lower-left corner of the photo.
+
+@item Select a marker to open its details. On a keyboard, use Tab and then Enter.
+
+@item Read the name, other designations, type, coordinates and source catalogue.
+
+@item Close the details.
+
+@item Zoom in to give the labels more space.
+
+@item Select the ruler again to hide the markers for this exposure.
+@end enumerate
+
+Check your result
+
+Rings follow the stars as you zoom. An outline shows the known size of an extended object. M 13 and NGC 6205 name the same cluster.
+
+@node cardboard
+@section Explore with Google Cardboard
+
+
+
+Display two views of the same field, one for each eye.
+Before you start
+
+On a phone, open the HTTPS demo. If motion tracking is unavailable, drag with one finger.
+
+@enumerate
+@item Choose a photo.
+
+@item To identify stars, turn on @strong{Astrometry} for that photo.
+
+@item Turn the phone sideways.
+
+@item Select the Google Cardboard viewer icon Google Cardboard.
+Open Cardboard in landscape mode.
+Cardboard viewer icon in the top bar.
+
+@item Check that both views show the photo.
+Check both views before inserting the phone.
+Two sky views with an exit button.
+
+@item To look around, tap @strong{Track motion} when the phone is in position.
+
+@item If the browser asks for motion access, allow it.
+
+@item Put the phone in the viewer.
+
+@item If you lose the photo, take out the phone and tap @strong{Centre on target}.
+
+@item Tap @strong{Exit Cardboard} to return to the map.
+@end enumerate
+
+Check your result
+
+The usual map appears again. On a computer, you can also drag with the mouse in Cardboard. Use the wheel to zoom and Escape to exit.
+
+@node vr
+@section Explore with a Meta Quest headset
+
+
+
+Look around the sky by turning your head in the headset.
+@enumerate
+@item Open the online demo in the headset browser.
+
+@item Choose a target.
+
+@item Select the Meta Quest headset icon Meta Quest.
+
+@item Turn your head to explore.
+
+@item Point the controller at a photo.
+
+@item Press the select control.
+
+@item Leave the immersive view through the headset menu.
+@end enumerate
+
+Check your result
+
+The chosen photo comes to the front. After leaving the immersive view, you can choose another target in the list.
+
+@node quest-usb
+@section View photos from my PC on Meta Quest
+
+
+
+Connect the headset to the server that displays your own atlas.
+Before you start
+
+Install Android SDK Platform-Tools on the PC. If the launcher cannot find @code{adb.exe}, add its folder to the Windows PATH.
+
+@enumerate
+@item Start the atlas on the PC.
+
+@item Enable developer mode on the headset.
+
+@item Connect the headset to the PC with a USB data cable.
+
+@item In the headset, allow USB debugging for this PC.
+
+@item On the PC, open @code{Connecter-Quest.cmd}.
+
+@item Open @code{http://localhost:8765} in the headset browser.
+
+@item Choose a photo and then the headset icon.
+@end enumerate
+
+Check your result
+
+Your local collection appears in the headset. Keep the server running and the USB cable connected during the session.
+
+@node report
+@section Read the import report
+
+
+
+Find out why an exposure was skipped.
+@enumerate
+@item Open the @strong{?} menu.
+
+@item Choose @strong{Import report}.
+
+@item Find the exposure name in the results.
+
+@item Read the message for that exposure.
+@end enumerate
+
+Check your result
+
+You can distinguish a file or calibration problem from an excluded target. After a correction, run the import again.
+
+
+Open the report from the help menu.
+The Help menu includes Import report.
+
+@node group-3
+@chapter Reference
+
+@menu
+* Catalogues and identifiers: catalogues.
+* Controls and information on screen: controls.
+* Accepted files and targets: files.
+* atlas.py: cli-atlas.
+* Lancer.cmd: cli-launcher.
+* Connecter-Quest.cmd: cli-quest.
+@end menu
+
+@node catalogues
+@section Catalogues and identifiers
+
+
+
+Use these prefixes when searching.
+@table @asis
+@item My observations
+Targets in your collection and the dates of your exposures.
+@item Messier (M)
+Clusters, galaxies and nebulae. Example: M 31.
+@item NGC and IC
+Two deep-sky catalogues. Examples: NGC 6207 and IC 4617.
+@item Caldwell (C)
+A selection of deep-sky objects. Example: C 27.
+@item LDN
+Dark nebulae. Example: LDN 1235.
+@item Sh2 or Sh 2
+Regions of glowing hydrogen. Sh2-155 and Sh 2-155 both find the same object.
+@item HD
+Henry Draper numbers identify stars. Look for their markers with Astrometry on a photo.
+@end table
+
+@node controls
+@section Controls and information on screen
+
+
+
+Use this list to identify a control.
+@table @asis
+@item Français / English
+Choose the language at the top of the atlas. The browser remembers your choice.
+@item Date and time
+Below the target name, total time adds up the exposures. A 10 s exposure collects light for ten seconds.
+@item Layers
+Adjust the background, photos, sky lines and horizon separately.
+@item ?
+Open the handbook, report, licences or About panel. The About panel shows the software version.
+@item Keyboard
+Tab reaches the next control. Space selects a checkbox. Escape closes the catalogue list.
+@end table
+
+@node files
+@section Accepted files and targets
+
+
+
+Use this list when preparing your observation folder.
+@table @asis
+@item JPEG and FITS
+The importer pairs final files with matching names. With a final FITS file alone, it can generate a display image.
+@item Calibration
+The importer looks in the FITS file, a matching .wcs file or the site/data/solved folder.
+@item Targets
+Stars and deep-sky objects qualify. The importer skips unknown targets and Solar System objects.
+@item Import output
+Prepared photos and their index go in web/atlas. The importer skips sub-exposures, thumbnails and videos.
+@end table
+
+@node cli-atlas
+@section atlas.py
+
+
+
+Read final observations, build their index and start the atlas server.
+@subheading Synopsis
+
+@example
+python atlas.py [--source FOLDER] [--index-only] [--no-browser] [--port PORT] [--lang @{fr,en@}] [--version] [-h]
+@end example
+
+@subheading Options
+
+@table @asis
+@item @code{-h, --help}
+Show help and exit.
+@item @code{--source FOLDER}
+Set the observation folder. The default is E:\MyWorks.
+@item @code{--index-only}
+Build the index and exit before starting the server.
+@item @code{--no-browser}
+Start the server without opening the browser.
+@item @code{--port PORT}
+Set the local server port. The default is 8765.
+@item @code{--version}
+Show the version and exit.
+@item @code{--lang @{fr,en@}}
+Set the console language. The default is French.
+@end table
+
+@subheading Example
+
+@example
+python atlas.py --version
+@end example
+
+
+The command shows the project version and exits.
+
+@subheading See also
+
+
+@ref{import,,Import my observations}
+
+@node cli-launcher
+@section Lancer.cmd
+
+
+
+On Windows, install missing dependencies and run atlas.py.
+@subheading Synopsis
+
+@example
+Lancer.cmd [options]
+@end example
+
+@subheading Options
+
+@table @asis
+@item @code{-h, --help}
+Show help and exit.
+@item @code{--source FOLDER}
+Set the observation folder. The default is E:\MyWorks.
+@item @code{--index-only}
+Build the index and exit before starting the server.
+@item @code{--no-browser}
+Start the server without opening the browser.
+@item @code{--port PORT}
+Set the local server port. The default is 8765.
+@item @code{--version}
+Show the version and exit.
+@item @code{--lang @{fr,en@}}
+Set the console language. The default is French.
+@end table
+
+@subheading Example
+
+@example
+.\Lancer.cmd --version
+@end example
+
+
+In PowerShell, the launcher checks dependencies and shows the atlas version.
+
+@subheading See also
+
+
+@ref{cli-atlas,,atlas.py}
+
+@node cli-quest
+@section Connecter-Quest.cmd
+
+
+
+On Windows, connect the port on a Meta Quest headset to the local PC server over USB.
+@subheading Synopsis
+
+@example
+Connecter-Quest.cmd
+@end example
+
+@subheading Options
+
+
+This command has no options.
+
+@subheading Example
+
+@example
+.\Connecter-Quest.cmd
+@end example
+
+
+Start the server on port 8765. Connect the headset and authorize USB debugging. The script runs adb reverse tcp:8765 tcp:8765. Then open http://localhost:8765 in the headset browser.
+
+@subheading See also
+
+
+@ref{quest-usb,,Connect the headset by USB}
+
+@node group-4
+@chapter Understand
+
+@menu
+* How does the atlas place my photo?: placement.
+* Where does the sky background come from?: background.
+@end menu
+
+@node placement
+@section How does the atlas place my photo?
+
+
+
+Calibration links a point in the photo to a direction in the sky.
+This link is called WCS. It gives the position, scale and orientation of the photo. Two exposures from different dates can overlap even if the frame has turned.
+
+
+The atlas looks for calibration in the FITS file and then in an associated solution. Markers use the same geometry as the photo. A faint object can have a marker even if you cannot see it.
+
+
+The ruler shows objects within the photo. In the demo, the M 13 and NGC 6207 exposures cover neighbouring fields. IC 4617 lies in their shared area.
+
+@node background
+@section Where does the sky background come from?
+
+
+
+The background shows where your observations fit in the surrounding sky.
+The local panorama appears first. Zoom in to see fainter stars. Turquoise borders mark the regions photographed by the Seestar.
+
+
+Online DSS2 images add photographic detail. The browser loads small tiles for your field of view. When you are offline, use the local panorama.
+
+
+The horizon shows the sky in Laval at the current time on the PC. Constellation lines connect selected stars. A line appears on your photo if it crosses the field.
+
+@node group-5
+@chapter Troubleshooting
+
+@menu
+* My photo is missing from the sky map: help.
+* A marker or line is missing: missing-markers.
+* My photo is missing in Cardboard: cardboard-help.
+@end menu
+
+@node help
+@section My photo is missing from the sky map
+
+You see the sky but cannot find your photo.
+Possible cause
+
+The selected catalogue includes objects you have never photographed.
+
+What to try
+
+@enumerate
+@item Under @strong{Catalogue}, select @strong{My observations}.
+
+@item Clear the search box.
+
+@item Choose one of your exposures.
+
+@item Choose @strong{Centre on target} and check the target name.
+@end enumerate
+Possible cause
+
+The photo layer is transparent.
+
+What to try
+
+@enumerate
+@item Under @strong{Layers}, set @strong{S50 photo opacity} to 100%.
+
+@item Check that details from the exposure appear.
+@end enumerate
+Possible cause
+
+The importer skipped the exposure.
+
+What to try
+
+@enumerate
+@item Under @strong{?}, open @strong{Import report}.
+
+@item Check the target name and the calibration of the final FITS file.
+
+@item After correcting the file, run the launcher again and check the observation list.
+@end enumerate
+Possible cause
+
+The Windows launcher cannot find Python.
+
+What to try
+
+@enumerate
+@item Install Python 3.11 or later and select Add python.exe to PATH.
+
+@item Open Lancer.cmd again from the extracted project folder.
+
+@item Check that the atlas opens in your browser.
+@end enumerate
+
+@node missing-markers
+@section A marker or line is missing
+
+You see the photo but cannot find a name or a line.
+Possible cause
+
+The label has too little space, or the object lies outside the field.
+
+What to try
+
+@enumerate
+@item Select the ruler on the chosen exposure.
+
+@item Zoom in.
+
+@item For NGC 6207, choose the exposure named NGC 6207 in the demo.
+
+@item Open the marker details to check the name.
+@end enumerate
+Possible cause
+
+Constellation lines have their own control.
+
+What to try
+
+@enumerate
+@item Open @strong{Layers}.
+
+@item Select @strong{Constellation lines}.
+
+@item Check the line on a photo of M 13.
+@end enumerate
+Possible cause
+
+The message “Astrometric solution required” indicates missing calibration.
+
+What to try
+
+@enumerate
+@item Check the WCS in the FITS file or its matching solution.
+
+@item After adding calibration, run the import again.
+
+@item Check the report and open the exposure again.
+@end enumerate
+
+@node cardboard-help
+@section My photo is missing in Cardboard
+
+Both eyes show the sky but the photo has left the field.
+Possible cause
+
+The phone moved after you chose the target.
+
+What to try
+
+@enumerate
+@item Tap @strong{Centre on target}.
+
+@item Check that the photo returns in both views.
+@end enumerate
+Possible cause
+
+The photo or its markers were hidden before you opened Cardboard.
+
+What to try
+
+@enumerate
+@item Tap @strong{Exit Cardboard}.
+
+@item Choose the exposure under @strong{My observations}.
+
+@item Set photo opacity to 100%.
+
+@item Select the ruler if you want annotations.
+
+@item Open Cardboard and compare the two views.
+@end enumerate
+
+@node group-6
+@chapter Glossary
+
+@menu
+* Field of view: field.
+* Exposure: exposure.
+* WCS: wcs.
+* Opacity: opacity.
+@end menu
+
+@node field
+@section Field of view
+
+Region of the sky visible on the screen or captured in a photo.
+
+@node exposure
+@section Exposure
+
+Time during which the telescope collects light for one image.
+
+@node wcs
+@section WCS
+
+System that links pixels in an image to coordinates in the sky.
+
+@node opacity
+@section Opacity
+
+Setting that determines how much a photo hides what lies behind it.
+
+@bye

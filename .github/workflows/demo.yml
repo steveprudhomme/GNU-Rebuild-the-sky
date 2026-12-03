@@ -2,7 +2,14 @@ name: Démonstration / Sky demo
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'demo/atlas/**', '.github/workflows/demo.yml']
+    paths:
+      - 'web/**'
+      - 'demo/atlas/**'
+      - 'docs/manual/**'
+      - 'scripts/*handbook*'
+      - 'scripts/ValidateHandbook.java'
+      - 'VERSION'
+      - '.github/workflows/demo.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,11 +29,33 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install handbook tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y texinfo
+          python -m pip install pypdf playwright
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/dita.zip" https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip
+          echo "9b2b2a1d883cf25eb690eb7fa2386d37c04ce4fd55f606dd853660c45d18c3a3  $RUNNER_TEMP/dita.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/dita.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dita-ot-4.4.2/bin" >> "$GITHUB_PATH"
+      - name: Build and verify both handbooks
+        run: |
+          python scripts/build_handbook.py --output "$RUNNER_TEMP/handbook"
+          python scripts/build_handbook.py --output "$RUNNER_TEMP/handbook" --check
+          python scripts/verify_handbook_release.py "$RUNNER_TEMP/handbook"
       - uses: actions/configure-pages@v5
       - name: Préparer le site / Assemble site
         run: |
           mkdir public
-          cp -r web/manual web/catalog-data web/icons web/stars web/index.html web/style.css web/i18n.js web/annotations.js web/sky.js web/messier.json web/ngc.json web/caldwell.json web/field-stars.json public/
+          cp -r web/catalog-data web/icons web/stars web/index.html web/style.css web/i18n.js web/annotations.js web/sky.js web/messier.json web/ngc.json web/caldwell.json web/field-stars.json public/
+          cp -r "$RUNNER_TEMP/handbook" public/manual
           cp -r demo/atlas public/atlas
       - uses: actions/upload-pages-artifact@v3
         with:

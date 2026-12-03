@@ -1,0 +1,19 @@
+.TH "Connecter-Quest.cmd" "1" "" "GNU Rebuild The Sky 0.6.1"
+.SH NAME
+Connecter\-Quest.cmd \- On Windows, connect the port on a Meta Quest headset to the local PC server over USB.
+.SH "SYNOPSIS"
+.nf
+Connecter\-Quest.cmd
+.fi
+.SH "OPTIONS"
+.PP
+This command has no options.
+.SH "EXAMPLE"
+.nf
+\&.\eConnecter\-Quest.cmd
+.fi
+.PP
+Start the server on port 8765. Connect the headset and authorize USB debugging. The script runs adb reverse tcp:8765 tcp:8765. Then open http://localhost:8765 in the headset browser.
+.SH "SEE ALSO"
+.PP
+Connect the headset by USB

@@ -1,0 +1,38 @@
+.TH "atlas.py" "1" "" "GNU Rebuild The Sky 0.6.1"
+.SH NOM
+atlas.py \- Lire les observations finales, créer leur index et démarrer le serveur de l’atlas.
+.SH "SYNTAXE"
+.nf
+python atlas.py [\-\-source DOSSIER] [\-\-index\-only] [\-\-no\-browser] [\-\-port PORT] [\-\-lang {fr,en}] [\-\-version] [\-h]
+.fi
+.SH "OPTIONS"
+.TP
+\-h, \-\-help
+Afficher l’aide et quitter.
+.TP
+\-\-source DOSSIER
+Choisir le dossier des observations. Par défaut, la commande lit E:\eMyWorks.
+.TP
+\-\-index\-only
+Créer l’index, puis quitter avant de démarrer le serveur.
+.TP
+\-\-no\-browser
+Démarrer le serveur sans ouvrir le navigateur.
+.TP
+\-\-port PORT
+Choisir le port du serveur local. Le port par défaut est 8765.
+.TP
+\-\-version
+Afficher la version et quitter.
+.TP
+\-\-lang {fr,en}
+Choisir la langue des messages de la console. Le français est utilisé par défaut.
+.SH "EXEMPLE"
+.nf
+python atlas.py \-\-version
+.fi
+.PP
+La version du projet s’affiche, puis la commande se termine.
+.SH "VOIR AUSSI"
+.PP
+Importer mes propres observations

@@ -52,4 +52,6 @@ class HandbookTests(unittest.TestCase):
         entry = next(a for a in app.attrs("a") if a.get("id") == "manual-link")
         self.assertTrue((WEB / entry["href"]).is_file())
         workflow = WEB.parent / ".github/workflows/demo.yml"
-        self.assertIn("web/manual", workflow.read_text("utf8"))
+        steps = workflow.read_text("utf8")
+        self.assertIn('python scripts/build_handbook.py --output "$RUNNER_TEMP/handbook"', steps)
+        self.assertIn('cp -r "$RUNNER_TEMP/handbook" public/manual', steps)

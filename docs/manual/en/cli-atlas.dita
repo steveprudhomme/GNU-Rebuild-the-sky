@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="cli-atlas" xml:lang="en-CA" outputclass="cli">
+  <title>atlas.py</title>
+  <shortdesc>Read final observations, build their index and start the atlas server.</shortdesc>
+  <refbody>
+    <section outputclass="synopsis">
+      <title>Synopsis</title>
+      <codeblock>python atlas.py [--source FOLDER] [--index-only] [--no-browser] [--port PORT] [--lang {fr,en}] [--version] [-h]</codeblock>
+    </section>
+    <section outputclass="options">
+      <title>Options</title>
+      <dl>
+        <dlentry><dt><codeph>-h, --help</codeph></dt><dd>Show help and exit.</dd></dlentry>
+        <dlentry><dt><codeph>--source FOLDER</codeph></dt><dd>Set the observation folder. The default is E:\MyWorks.</dd></dlentry>
+        <dlentry><dt><codeph>--index-only</codeph></dt><dd>Build the index and exit before starting the server.</dd></dlentry>
+        <dlentry><dt><codeph>--no-browser</codeph></dt><dd>Start the server without opening the browser.</dd></dlentry>
+        <dlentry><dt><codeph>--port PORT</codeph></dt><dd>Set the local server port. The default is 8765.</dd></dlentry>
+        <dlentry><dt><codeph>--version</codeph></dt><dd>Show the version and exit.</dd></dlentry>
+        <dlentry><dt><codeph>--lang {fr,en}</codeph></dt><dd>Set the console language. The default is French.</dd></dlentry>
+      </dl>
+    </section>
+    <section outputclass="example">
+      <title>Example</title>
+      <codeblock>python atlas.py --version</codeblock>
+      <p>The command shows the project version and exits.</p>
+    </section>
+    <section outputclass="related">
+      <title>See also</title>
+      <p><xref href="import.dita">Import my observations</xref></p>
+    </section>
+  </refbody>
+</reference>

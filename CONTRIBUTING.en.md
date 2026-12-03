@@ -37,3 +37,11 @@ VERSION is the source for `python atlas.py --version`. Update VERSION and both c
 The public interfaces include launchers, command-line options and the documented index structure. From 1.0.0 onward, use a major version for breaking changes, a minor version for compatible features and a patch version for compatible fixes. During 0.y.z, increase the minor version for a breaking change and document it explicitly.
 
 [Semantic Versioning 2.0.0](https://semver.org/) · [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+
+## Rebuild the handbook
+
+Edit the topic in both languages. From the repository root, rebuild the PDF, HTML5, man pages and GNU Info manual. The writing guide lists the tools, image locations, output paths and checks. [Publish the handbook](docs/redaction/README.en.md#publish-the-handbook)
+
+```sh
+python scripts/build_handbook.py
+```

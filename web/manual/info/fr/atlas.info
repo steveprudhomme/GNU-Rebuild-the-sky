@@ -1,0 +1,890 @@
+This is atlas.info, produced by makeinfo version 4.13 from atlas.texi.
+
+
+File: atlas.info,  Node: Top,  Next: group-1,  Up: (dir)
+
+Explore le ciel avec ton Seestar
+********************************
+
+
+
+* Menu:
+
+* Apprendre: group-1.
+* Guides pratiques: group-2.
+* Référence: group-3.
+* Comprendre: group-4.
+* Dépannage: group-5.
+* Glossaire: group-6.
+   
+
+
+File: atlas.info,  Node: group-1,  Next: group-2,  Prev: Top,  Up: Top
+
+1 Apprendre
+***********
+
+
+
+* Menu:
+
+* Afficher ma première photo du Seestar: first-photo.
+   
+
+
+File: atlas.info,  Node: first-photo,  Up: group-1
+
+1.1 Afficher ma première photo du Seestar
+==========================================
+
+   Explore la démonstration avec M 13, un amas où de nombreuses
+étoiles se regroupent.
+  1. Ouvre l’atlas en français. 
+
+  2. Ouvre *Catalogue*. 
+
+  3. Coche *Mes observations*. 
+
+  4. Ferme le menu avec Échap ou le bouton *Catalogue*. 
+
+  5. Écris M 13 dans la recherche. 
+
+  6. Choisis M 13 dans la liste des observations.
+         Résultat à vérifier  Un cadre turquoise entoure la
+photo. Sous le nom de la cible, tu vois sa date et son temps de pose.
+
+
+
+File: atlas.info,  Node: group-2,  Next: group-3,  Prev: group-1,  Up: Top
+
+2 Guides pratiques
+******************
+
+
+
+* Menu:
+
+* Importer mes propres observations: import.
+* Déplacer la carte et changer le zoom: navigation.
+* Repérer l’étoile Polaire: polaris.
+* Comparer deux photos de M 31: m31.
+* Voir mes photos sur un fond noir: layers.
+* Lire la grille et les lignes de constellation: grid.
+* Chercher un objet dans plusieurs catalogues: messier.
+* Identifier un objet sur ma photo: annotations.
+* Explorer avec Google Cardboard: cardboard.
+* Explorer avec un casque Meta Quest: vr.
+* Voir les photos du PC dans un Meta Quest: quest-usb.
+* Consulter le rapport d’importation: report.
+   
+
+
+File: atlas.info,  Node: import,  Next: navigation,  Up: group-2
+
+2.1 Importer mes propres observations
+=====================================
+
+   Construis un atlas sur ton PC Windows avec les images finales
+de ton télescope. Avant de commencer  Télécharge le projet
+complet depuis GitHub sur ton PC. Si tu as une archive ZIP, extrais son
+contenu avant d’ouvrir le lanceur.   Installe Python 3.11 ou une
+version plus récente. Au premier lancement, une connexion permet au
+lanceur d’installer les logiciels nécessaires. Pour un autre disque,
+utilise par exemple `Lancer.cmd --source "F:\MyWorks"'. 
+  1. Place les prises finales dans `E:\MyWorks'. Garde ensemble les
+     fichiers JPEG et FITS de chaque prise. 
+
+  2. Dans le dossier du projet, ouvre `Lancer.cmd'. 
+
+  3. Laisse la fenêtre du serveur ouverte. 
+
+  4. Dans le navigateur, ouvre `http://localhost:8765'. 
+
+  5. Choisis une cible dans *Mes observations*.
+         Résultat à vérifier  Le nom et la date correspondent à
+ta prise. Après un ajout de photos, relance le programme et actualise
+la page. 
+
+
+File: atlas.info,  Node: navigation,  Next: polaris,  Prev: import,  Up: group-2
+
+2.2 Déplacer la carte et changer le zoom
+=========================================
+
+   Explore le ciel autour d’une cible.
+  1. Fais glisser la carte avec la souris ou un doigt. 
+
+  2. Pour agrandir la vue, utilise *+*, la molette ou deux doigts qui
+     s’écartent. 
+
+  3. Pour élargir le champ, utilise *−* ou rapproche deux doigts. 
+
+  4. Au clavier, place le focus sur la carte avec Tab. 
+
+  5. Appuie sur une flèche pour tourner la voûte. 
+
+  6. Choisis *Recentrer*.
+         Résultat à vérifier  La dernière cible sélectionnée
+revient au centre. 
+
+
+File: atlas.info,  Node: polaris,  Next: m31,  Prev: navigation,  Up: group-2
+
+2.3 Repérer l’étoile Polaire
+================================
+
+   Observe la différence entre Polaris et le pôle céleste.
+Avant de commencer  Utilise la démonstration ou une collection qui
+contient une prise de Polaris. 
+  1. Ouvre *Calques*. 
+
+  2. Choisis *Repérer Polaris*. 
+
+  3. Active *Méridiens*. 
+
+  4. Agrandis la vue près de l’étoile.
+         Résultat à vérifier  Un cercle doré indique Polaris. Le
+point où les méridiens se rejoignent marque le pôle céleste voisin. 
+
+
+File: atlas.info,  Node: m31,  Next: layers,  Prev: polaris,  Up: group-2
+
+2.4 Comparer deux photos de M 31
+================================
+
+   Compare des prises de la galaxie d’Andromède à deux dates.
+  1. Dans *Catalogue*, coche *Mes observations*. 
+
+  2. Cherche M 31. 
+
+  3. Choisis la galaxie dans la liste des observations. 
+
+  4. Sous son nom, choisis une date dans la liste des prises. 
+
+  5. Choisis l’autre date. 
+
+  6. Dans la zone de recouvrement, clique plusieurs fois pour faire
+     passer chaque photo au premier plan.
+         Résultat à vérifier  La date et le cadre de la prise
+changent. Le centre lumineux de la galaxie garde sa position sur la
+voûte.   M 31 au Seestar S50, par Steve Prud’Homme. Cœur
+lumineux et disque allongé de M 31.   Deux prises de la galaxie
+d’Andromède. Deux cadres turquoise se croisent sur M 31. 
+
+
+File: atlas.info,  Node: layers,  Next: grid,  Prev: m31,  Up: group-2
+
+2.5 Voir mes photos sur un fond noir
+====================================
+
+   Isole les zones du ciel que ton télescope a photographiées.
+  1. Ouvre *Calques*. 
+
+  2. Règle *Fond de référence* à 0 %. 
+
+  3. Décoche *Photographies HD DSS2 en ligne*. 
+
+  4. Règle *Opacité des photos S50* à 100 %. 
+
+  5. Pour comparer les photos au fond, augmente la luminosité du fond
+     et réduis l’opacité des photos.
+         Résultat à vérifier  À 100 % d’opacité, les photos
+restent visibles sur le fond noir. Le curseur d’opacité agit sur toutes
+les prises.   Les commandes du menu Calques. Deux curseurs
+règlent séparément le fond et les photos. 
+
+
+File: atlas.info,  Node: grid,  Next: messier,  Prev: layers,  Up: group-2
+
+2.6 Lire la grille et les lignes de constellation
+=================================================
+
+   Ajoute des lignes pour situer une photo sur la carte.
+  1. Ouvre *Calques*. 
+
+  2. Coche *Méridiens* pour afficher les lignes qui se rejoignent aux
+     pôles. 
+
+  3. Coche *Parallèles* pour lire la déclinaison en degrés. 
+
+  4. Pour voir les traits reliant les étoiles d’une constellation,
+     coche *Lignes de constellation*. 
+
+  5. Pour situer la cible par rapport au ciel de Laval, coche
+     *Horizon*.
+         Résultat à vérifier  Les méridiens sont espacés de 15°
+et les parallèles de 10°. L’horizon dépend de l’heure et de la position
+de Laval. Les photos sous l’horizon restent accessibles. 
+
+
+File: atlas.info,  Node: messier,  Next: annotations,  Prev: grid,  Up: group-2
+
+2.7 Chercher un objet dans plusieurs catalogues
+===============================================
+
+   Un objet du catalogue peut se trouver dans une zone que tu as
+déjà photographiée.
+  1. Ouvre *Catalogue*. 
+
+  2. Coche Messier et NGC. 
+
+  3. Ferme la liste avec Échap. 
+
+  4. Écris M 13 dans la recherche. 
+
+  5. Choisis le résultat. 
+
+  6. Pour afficher aussi tes prises dans la liste, coche *Mes
+     observations*.
+         Résultat à vérifier  La carte se centre sur l’objet
+choisi. Une entrée dans le catalogue indique sa position, même si ta
+collection ne contient aucune photo. 
+
+
+File: atlas.info,  Node: annotations,  Next: cardboard,  Prev: messier,  Up: group-2
+
+2.8 Identifier un objet sur ma photo
+====================================
+
+   Affiche les objets dont la position est connue dans le champ
+de ta photo. Avant de commencer  Utilise une photo calibrée.
+Essaie M 13 dans la démonstration. 
+  1. Choisis une prise dans *Mes observations*. 
+
+  2. Choisis *Astrométrie*, la règle dans le coin inférieur gauche de
+     la photo. 
+
+  3. Choisis un repère pour ouvrir sa fiche. Au clavier, utilise Tab
+     puis Entrée. 
+
+  4. Lis le nom, les autres désignations, le type, les coordonnées et
+     le catalogue source. 
+
+  5. Ferme la fiche. 
+
+  6. Agrandis la photo pour séparer les étiquettes. 
+
+  7. Choisis de nouveau la règle pour masquer les repères de cette
+     prise.
+         Résultat à vérifier  Les anneaux suivent les étoiles au
+zoom. Un contour indique la taille connue d’un objet étendu. M 13 et
+NGC 6205 désignent le même amas. 
+
+
+File: atlas.info,  Node: cardboard,  Next: vr,  Prev: annotations,  Up: group-2
+
+2.9 Explorer avec Google Cardboard
+==================================
+
+   Affiche deux vues du même champ, une pour chaque œil. Avant
+de commencer  Sur téléphone, ouvre la démonstration en HTTPS. Si le
+suivi des mouvements est indisponible, fais glisser la carte avec un
+doigt. 
+  1. Choisis une photo. 
+
+  2. Pour identifier les étoiles, active *Astrométrie* sur cette
+     photo. 
+
+  3. Tourne le téléphone à l’horizontale. 
+
+  4. Choisis l’icône de la visionneuse Google Cardboard Google
+     Cardboard. Ouvre Cardboard en mode paysage. Icône de la
+     visionneuse Cardboard dans la barre du haut. 
+
+  5. Vérifie que les deux vues montrent la photo. Vérifie les deux
+     vues avant d’insérer le téléphone. Deux vues du ciel avec un
+     bouton pour quitter. 
+
+  6. Pour regarder autour de toi, touche *Suivre les mouvements* quand
+     le téléphone est en position. 
+
+  7. Si le navigateur demande accès aux mouvements, autorise-le. 
+
+  8. Place le téléphone dans la visionneuse. 
+
+  9. Si tu perds la photo, retire le téléphone et touche *Recentrer*.
+     
+
+ 10. Pour revenir à la carte, touche *Quitter Cardboard*.
+         Résultat à vérifier  La carte retrouve son affichage
+habituel. Sur ordinateur, tu peux aussi explorer Cardboard en faisant
+glisser la souris. La molette règle le zoom et Échap ferme Cardboard.
+
+
+
+File: atlas.info,  Node: vr,  Next: quest-usb,  Prev: cardboard,  Up: group-2
+
+2.10 Explorer avec un casque Meta Quest
+=======================================
+
+   Observe la voûte en tournant la tête dans le casque.
+  1. Ouvre la démonstration en ligne dans le navigateur du casque. 
+
+  2. Choisis une cible. 
+
+  3. Choisis l’icône du casque Meta Quest Meta Quest. 
+
+  4. Tourne la tête pour explorer le ciel. 
+
+  5. Vise une photo avec la manette. 
+
+  6. Appuie sur la commande de sélection. 
+
+  7. Quitte la vue immersive par le menu du casque.
+         Résultat à vérifier  La photo visée passe au premier
+plan. Après la sortie, tu peux choisir une autre cible dans la liste.
+
+
+
+File: atlas.info,  Node: quest-usb,  Next: report,  Prev: vr,  Up: group-2
+
+2.11 Voir les photos du PC dans un Meta Quest
+=============================================
+
+   Relie le casque au serveur qui affiche ton atlas personnel.
+Avant de commencer  Installe Android SDK Platform-Tools sur le PC.
+Si le lanceur ne trouve pas `adb.exe', ajoute son dossier au PATH de
+Windows. 
+  1. Démarre l’atlas sur le PC. 
+
+  2. Active le mode développeur du casque. 
+
+  3. Branche le casque au PC avec un câble USB de données. 
+
+  4. Dans le casque, autorise le débogage USB pour ce PC. 
+
+  5. Sur le PC, ouvre `Connecter-Quest.cmd'. 
+
+  6. Dans le navigateur du casque, ouvre `http://localhost:8765'. 
+
+  7. Choisis une photo puis l’icône du casque.
+         Résultat à vérifier  Tu vois ta collection locale dans
+le casque. Garde le serveur et la connexion USB actifs pendant la
+visite. 
+
+
+File: atlas.info,  Node: report,  Prev: quest-usb,  Up: group-2
+
+2.12 Consulter le rapport d’importation
+=========================================
+
+   Retrouve la raison pour laquelle une prise a été écartée.
+  1. Ouvre le menu *?*. 
+
+  2. Choisis *Rapport d’importation*. 
+
+  3. Repère le nom de la prise dans les résultats. 
+
+  4. Lis le message associé à la prise.
+         Résultat à vérifier  Tu peux distinguer un problème de
+lecture ou de calibration d’une cible exclue. Après une correction,
+relance l’importation.   Ouvre le rapport depuis le menu d’aide.
+Le menu Aide contient Rapport d’importation. 
+
+
+File: atlas.info,  Node: group-3,  Next: group-4,  Prev: group-2,  Up: Top
+
+3 Référence
+*************
+
+
+
+* Menu:
+
+* Catalogues et identifiants: catalogues.
+* Commandes et informations à l’écran: controls.
+* Fichiers et cibles acceptés: files.
+* atlas.py: cli-atlas.
+* Lancer.cmd: cli-launcher.
+* Connecter-Quest.cmd: cli-quest.
+   
+
+
+File: atlas.info,  Node: catalogues,  Next: controls,  Up: group-3
+
+3.1 Catalogues et identifiants
+==============================
+
+   Utilise ces préfixes dans la recherche.
+Mes observations
+     Cibles de ta collection, avec les dates de tes prises.
+
+Messier (M)
+     Amas, galaxies et nébuleuses. Exemple : M 31.
+
+NGC et IC
+     Deux catalogues du ciel profond. Exemples : NGC 6207 et IC 4617.
+
+Caldwell (C)
+     Sélection d’objets du ciel profond. Exemple : C 27.
+
+LDN
+     Nébuleuses obscures. Exemple : LDN 1235.
+
+Sh2 ou Sh 2
+     Régions d’hydrogène lumineux. Sh2-155 et Sh 2-155 mènent au même
+     objet.
+
+HD
+     Numéros du catalogue Henry Draper pour les étoiles. Cherche leurs
+     repères avec Astrométrie sur une photo.
+   
+
+
+File: atlas.info,  Node: controls,  Next: files,  Prev: catalogues,  Up: group-3
+
+3.2 Commandes et informations à l’écran
+===========================================
+
+   Consulte cette liste pour reconnaître une commande.
+Français / English
+     Choisis la langue en haut de l’atlas. Le navigateur mémorise ce
+     choix.
+
+Date et durée
+     Sous le nom de la cible, la durée totale additionne les poses. Une
+     pose de 10 s recueille la lumière pendant dix secondes.
+
+Calques
+     Règle séparément le fond, les photos, les lignes du ciel et
+     l’horizon.
+
+?
+     Ouvre le manuel, le rapport, les licences ou la fiche À propos. La
+     fiche indique la version du logiciel.
+
+Clavier
+     Tab atteint la commande suivante. Espace coche une case. Échap
+     ferme la liste des catalogues.
+   
+
+
+File: atlas.info,  Node: files,  Next: cli-atlas,  Prev: controls,  Up: group-3
+
+3.3 Fichiers et cibles acceptés
+================================
+
+   Consulte cette liste pour préparer ton dossier
+d’observations.
+JPEG et FITS
+     Le logiciel associe les fichiers finaux du même nom. Avec un FITS
+     final seul, il peut produire une image pour l’affichage.
+
+Calibration
+     Le logiciel cherche une solution dans le FITS, un fichier .wcs
+     associé ou le dossier site/data/solved.
+
+Cibles
+     Les étoiles et les objets du ciel profond sont admis. Les cibles
+     inconnues et les objets du système solaire sont écartés.
+
+Résultat de l’importation
+     Les images préparées et leur index sont enregistrés dans
+     web/atlas. Les sous-poses, vignettes et vidéos sont exclues.
+   
+
+
+File: atlas.info,  Node: cli-atlas,  Next: cli-launcher,  Prev: files,  Up: group-3
+
+3.4 atlas.py
+============
+
+   Lire les observations finales, créer leur index et démarrer le
+serveur de l’atlas.
+
+Syntaxe
+-------
+
+
+     python atlas.py [--source DOSSIER] [--index-only] [--no-browser] [--port PORT] [--lang {fr,en}] [--version] [-h]
+   
+
+Options
+-------
+
+
+`-h, --help'
+     Afficher l’aide et quitter.
+
+`--source DOSSIER'
+     Choisir le dossier des observations. Par défaut, la commande lit
+     E:\MyWorks.
+
+`--index-only'
+     Créer l’index, puis quitter avant de démarrer le serveur.
+
+`--no-browser'
+     Démarrer le serveur sans ouvrir le navigateur.
+
+`--port PORT'
+     Choisir le port du serveur local. Le port par défaut est 8765.
+
+`--version'
+     Afficher la version et quitter.
+
+`--lang {fr,en}'
+     Choisir la langue des messages de la console. Le français est
+     utilisé par défaut.
+   
+
+Exemple
+-------
+
+
+     python atlas.py --version
+     La version du projet s’affiche, puis la commande se termine.
+
+
+Voir aussi
+----------
+
+  *note Importer mes propres observations: import. 
+
+
+File: atlas.info,  Node: cli-launcher,  Next: cli-quest,  Prev: cli-atlas,  Up: group-3
+
+3.5 Lancer.cmd
+==============
+
+   Sous Windows, installer les dépendances manquantes et lancer
+atlas.py.
+
+Syntaxe
+-------
+
+
+     Lancer.cmd [options]
+   
+
+Options
+-------
+
+
+`-h, --help'
+     Afficher l’aide et quitter.
+
+`--source DOSSIER'
+     Choisir le dossier des observations. Par défaut, la commande lit
+     E:\MyWorks.
+
+`--index-only'
+     Créer l’index, puis quitter avant de démarrer le serveur.
+
+`--no-browser'
+     Démarrer le serveur sans ouvrir le navigateur.
+
+`--port PORT'
+     Choisir le port du serveur local. Le port par défaut est 8765.
+
+`--version'
+     Afficher la version et quitter.
+
+`--lang {fr,en}'
+     Choisir la langue des messages de la console. Le français est
+     utilisé par défaut.
+   
+
+Exemple
+-------
+
+
+     .\Lancer.cmd --version
+     Dans PowerShell, le lanceur vérifie les dépendances puis
+affiche la version de l’atlas. 
+
+Voir aussi
+----------
+
+  *note atlas.py: cli-atlas. 
+
+
+File: atlas.info,  Node: cli-quest,  Prev: cli-launcher,  Up: group-3
+
+3.6 Connecter-Quest.cmd
+=======================
+
+   Sous Windows, relier le port du casque Meta Quest au serveur
+local du PC par USB.
+
+Syntaxe
+-------
+
+
+     Connecter-Quest.cmd
+   
+
+Options
+-------
+
+  Cette commande ne prend aucune option. 
+
+Exemple
+-------
+
+
+     .\Connecter-Quest.cmd
+     Démarre le serveur sur le port 8765. Branche le casque et
+autorise le débogage USB. Le script exécute adb reverse tcp:8765
+tcp:8765. Ouvre ensuite http://localhost:8765 dans le navigateur du
+casque. 
+
+Voir aussi
+----------
+
+  *note Relier le casque par USB: quest-usb. 
+
+
+File: atlas.info,  Node: group-4,  Next: group-5,  Prev: group-3,  Up: Top
+
+4 Comprendre
+************
+
+
+
+* Menu:
+
+* Comment l’atlas place-t-il ma photo ?: placement.
+* D’où vient le fond du ciel ?: background.
+   
+
+
+File: atlas.info,  Node: placement,  Next: background,  Up: group-4
+
+4.1 Comment l’atlas place-t-il ma photo ?
+=============================================
+
+   La calibration relie un point de la photo à une direction dans
+le ciel. Cette correspondance s’appelle WCS. Elle donne la position,
+l’échelle et l’orientation de la photo. Deux prises de dates
+différentes peuvent donc se superposer même si le cadre a tourné. 
+ L’atlas cherche la calibration dans le FITS, puis dans une solution
+associée. Les repères utilisent la même géométrie que la photo. Un
+objet très faible peut avoir un repère même si tu ne le distingues
+pas.   La règle affiche uniquement les objets du champ. Dans la
+démonstration, les prises de M 13 et de NGC 6207 couvrent des zones
+voisines. IC 4617 apparaît dans leur zone commune. 
+
+
+File: atlas.info,  Node: background,  Prev: placement,  Up: group-4
+
+4.2 D’où vient le fond du ciel ?
+=====================================
+
+   Le fond aide à situer tes observations dans le reste du ciel.
+Le panorama local apparaît d’abord. En zoomant, tu vois des étoiles
+plus faibles. Les cadres turquoise indiquent les régions photographiées
+par le Seestar.   Les images DSS2 ajoutent des détails
+photographiques en ligne. Le navigateur charge de petites zones selon
+ton champ de vision. Hors ligne, utilise le panorama local.  
+L’horizon représente le ciel de Laval à l’heure actuelle du PC. Les
+lignes de constellation relient certaines étoiles. Une ligne apparaît
+sur ta photo si elle traverse son champ. 
+
+
+File: atlas.info,  Node: group-5,  Next: group-6,  Prev: group-4,  Up: Top
+
+5 Dépannage
+************
+
+
+
+* Menu:
+
+* Ma photo n’apparaît pas sur la voûte: help.
+* Un repère ou une ligne manque: missing-markers.
+* Ma photo manque dans Cardboard: cardboard-help.
+   
+
+
+File: atlas.info,  Node: help,  Next: missing-markers,  Up: group-5
+
+5.1 Ma photo n’apparaît pas sur la voûte
+============================================
+
+ Tu vois le ciel, mais tu ne trouves pas ta photo. Cause possible
+ Le catalogue sélectionné contient aussi des objets que tu n’as pas
+photographiés.  À essayer 
+  1. Dans *Catalogue*, coche *Mes observations*. 
+
+  2. Efface la recherche. 
+
+  3. Choisis une de tes prises. 
+
+  4. Choisis *Recentrer* et vérifie son nom sous le champ observé.
+        Cause possible  Le calque des photos est transparent. 
+À essayer 
+  1. Dans *Calques*, règle *Opacité des photos S50* à 100 %. 
+
+  2. Vérifie que les détails de ta prise apparaissent.
+        Cause possible  Le logiciel a écarté la prise pendant
+l’importation.  À essayer 
+  1. Dans *?*, ouvre *Rapport d’importation*. 
+
+  2. Vérifie le nom de la cible et la calibration du FITS final. 
+
+  3. Après correction, relance le lanceur et vérifie la liste des
+     observations.
+        Cause possible  Le lanceur Windows indique qu’il ne trouve
+pas Python.  À essayer 
+  1. Installe Python 3.11 ou plus récent avec l’option Add python.exe
+     to PATH. 
+
+  2. Relance Lancer.cmd depuis le dossier extrait du projet. 
+
+  3. Vérifie que l’atlas s’ouvre dans ton navigateur.
+        
+
+
+File: atlas.info,  Node: missing-markers,  Next: cardboard-help,  Prev: help,  Up: group-5
+
+5.2 Un repère ou une ligne manque
+==================================
+
+ Tu vois la photo, mais un nom ou un trait manque. Cause possible
+ Le nom manque de place, ou l’objet est en dehors du champ.  À
+essayer 
+  1. Active la règle sur la prise choisie. 
+
+  2. Agrandis la photo. 
+
+  3. Pour NGC 6207, choisis la prise nommée NGC 6207 dans la
+     démonstration. 
+
+  4. Vérifie le nom en ouvrant la fiche du repère.
+        Cause possible  Les lignes de constellation ont leur propre
+commande.  À essayer 
+  1. Ouvre *Calques*. 
+
+  2. Coche *Lignes de constellation*. 
+
+  3. Vérifie le trait sur une photo de M 13.
+        Cause possible  Le message « Résolution astrométrique
+requise » indique une calibration manquante.  À essayer 
+  1. Vérifie le WCS du FITS ou la solution associée à cette prise. 
+
+  2. Relance l’importation après avoir ajouté la calibration. 
+
+  3. Vérifie le rapport et ouvre de nouveau la prise.
+        
+
+
+File: atlas.info,  Node: cardboard-help,  Prev: missing-markers,  Up: group-5
+
+5.3 Ma photo manque dans Cardboard
+==================================
+
+ Les deux vues montrent le ciel, mais la photo est sortie du champ.
+Cause possible  Le téléphone a bougé depuis le choix de la cible.
+ À essayer 
+  1. Touche *Recentrer*. 
+
+  2. Vérifie que la photo revient dans les deux vues.
+        Cause possible  La photo ou ses repères étaient masqués
+avant l’ouverture de Cardboard.  À essayer 
+  1. Touche *Quitter Cardboard*. 
+
+  2. Choisis ta prise dans *Mes observations*. 
+
+  3. Règle l’opacité des photos à 100 %. 
+
+  4. Active la règle si tu veux les annotations. 
+
+  5. Ouvre Cardboard et compare les deux vues.
+        
+
+
+File: atlas.info,  Node: group-6,  Prev: group-5,  Up: Top
+
+6 Glossaire
+***********
+
+
+
+* Menu:
+
+* Champ de vision: field.
+* Pose: exposure.
+* WCS: wcs.
+* Opacité: opacity.
+   
+
+
+File: atlas.info,  Node: field,  Next: exposure,  Up: group-6
+
+6.1 Champ de vision
+===================
+
+ Région du ciel visible à l’écran ou couverte par une photo. 
+
+
+File: atlas.info,  Node: exposure,  Next: wcs,  Prev: field,  Up: group-6
+
+6.2 Pose
+========
+
+ Intervalle pendant lequel le télescope recueille la lumière pour une
+image. 
+
+
+File: atlas.info,  Node: wcs,  Next: opacity,  Prev: exposure,  Up: group-6
+
+6.3 WCS
+=======
+
+ Système qui relie les pixels d’une image à des coordonnées dans le
+ciel. 
+
+
+File: atlas.info,  Node: opacity,  Prev: wcs,  Up: group-6
+
+6.4 Opacité
+============
+
+ Réglage qui détermine à quel point une photo cache ce qui se trouve
+derrière elle. 
+
+
+
+Tag Table:
+Node: Top0
+Node: group-1366
+Node: first-photo539
+Node: group-21168
+Node: import1885
+Node: navigation2989
+Node: polaris3664
+Node: m314267
+Node: layers5161
+Node: grid5925
+Node: messier6752
+Node: annotations7455
+Node: cardboard8476
+Node: vr9957
+Node: quest-usb10675
+Node: report11596
+Node: group-312255
+Node: catalogues12605
+Node: controls13381
+Node: files14208
+Node: cli-atlas15023
+Node: cli-launcher16168
+Node: cli-quest17218
+Node: group-417879
+Node: placement18109
+Node: background18960
+Node: group-519709
+Node: help19986
+Node: missing-markers21356
+Node: cardboard-help22440
+Node: group-623206
+Node: field23392
+Node: exposure23569
+Node: wcs23749
+Node: opacity23929
+
+End Tag Table
+
+
+Local Variables:
+coding: utf-8
+End:

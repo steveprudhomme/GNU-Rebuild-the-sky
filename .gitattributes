@@ -6,3 +6,7 @@
 *.bin binary
 *.jpg binary
 *.wcs binary
+# Info node indexes use byte offsets. Keep terminal formats portable.
+*.info binary
+*.1 text eol=lf
+*.texi text eol=lf

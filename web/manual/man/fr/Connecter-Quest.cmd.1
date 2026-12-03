@@ -1,0 +1,19 @@
+.TH "Connecter-Quest.cmd" "1" "" "GNU Rebuild The Sky 0.6.1"
+.SH NOM
+Connecter\-Quest.cmd \- Sous Windows, relier le port du casque Meta Quest au serveur local du PC par USB.
+.SH "SYNTAXE"
+.nf
+Connecter\-Quest.cmd
+.fi
+.SH "OPTIONS"
+.PP
+Cette commande ne prend aucune option.
+.SH "EXEMPLE"
+.nf
+\&.\eConnecter\-Quest.cmd
+.fi
+.PP
+Démarre le serveur sur le port 8765. Branche le casque et autorise le débogage USB. Le script exécute adb reverse tcp:8765 tcp:8765. Ouvre ensuite http://localhost:8765 dans le navigateur du casque.
+.SH "VOIR AUSSI"
+.PP
+Relier le casque par USB
