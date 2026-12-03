@@ -62,3 +62,19 @@ Example instruction: “Under **Catalogue**, choose **My observations**.” Revi
 Give readers four ways in. A tutorial guides a first success. A how-to guide helps complete a task. Reference material lists controls and catalogues. An explanation shows how the atlas works. Add a direct link to troubleshooting by symptom. Check each entry in both languages before release. The project uses Diátaxis as its practical method. A full review against ISO/IEC/IEEE 26514:2022 remains open.
 
 [Diátaxis guide](https://diataxis.fr/start-here/)
+
+## Structure handbook topics with OASIS DITA 1.3
+
+Apply the DITA 1.3 content model whenever you add or revise a handbook topic in French and English. Diátaxis organizes the reading paths. DITA guides the structure of each topic.
+
+| DITA topic type | Project instruction | Atlas example |
+| --- | --- | --- |
+| Task | Give the goal, any useful prerequisites, the steps in order and the result to check. | Show your first Seestar photo |
+| Concept | Explain one idea and how it relates to an observation. | How WCS places a photo |
+| Reference | Organize facts for quick lookup. | Catalogue prefixes and object types |
+| Troubleshooting | Give the symptom, a possible cause, a remedy and a way to check the result. | My photo is missing in Cardboard |
+| Glossary entry (glossentry) | Give the term and define it in everyday words. | Field of view |
+
+During review, check the topic type, title and position in both tables of contents. The current handbook is published in HTML. A claim of XML conformance requires validating the DITA sources against the applicable 1.3 grammar.
+
+[OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)

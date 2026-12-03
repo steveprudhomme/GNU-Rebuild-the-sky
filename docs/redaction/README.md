@@ -64,3 +64,19 @@ Exemple de consigne : « Dans **Catalogue**, choisis **Mes observations**. » 
 Prévoir quatre portes d’entrée selon le besoin du lecteur. Le tutoriel guide une première réussite. Un guide pratique mène à un résultat précis. La référence présente les commandes et les catalogues. Une explication montre comment fonctionne l’atlas. Ajouter un accès direct au dépannage par symptôme. Vérifier que chaque entrée existe dans les deux langues avant la publication. Le projet utilise Diátaxis comme méthode pratique. La vérification intégrale selon ISO/IEC/IEEE 26514:2022 reste ouverte.
 
 [Guide Diátaxis](https://diataxis.fr/start-here/)
+
+## Structurer les rubriques du manuel avec OASIS DITA 1.3
+
+Pour chaque ajout ou révision du manuel, appliquez le modèle de contenu DITA 1.3 en français et en anglais. Diátaxis organise les parcours de lecture. DITA guide la structure de chaque rubrique.
+
+| Type de rubrique DITA | Consigne du projet | Exemple dans l’atlas |
+| --- | --- | --- |
+| Procédure (task) | Donnez le but, les prérequis utiles, les étapes dans l’ordre et le résultat à vérifier. | Afficher sa première photo du Seestar |
+| Concept (concept) | Expliquez une idée et son lien avec l’observation. | Comment le WCS place une photo |
+| Référence (reference) | Organisez les données pour permettre une consultation rapide. | Préfixes des catalogues et objets répertoriés |
+| Dépannage (troubleshooting) | Décrivez le symptôme, la cause possible, la solution et le moyen de vérifier le résultat. | Ma photo manque dans Cardboard |
+| Entrée de glossaire (glossentry) | Donnez le terme et sa définition en mots courants. | Champ de vision |
+
+Lors de la revue, vérifiez le type, le titre et la place de chaque rubrique dans les deux sommaires. Le manuel actuel est publié en HTML. Une déclaration de conformité XML exige une validation des sources DITA avec la grammaire 1.3 applicable.
+
+[OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
