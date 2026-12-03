@@ -1,42 +1,47 @@
 # GNU Rebuild The Sky
 
-[English](README.en.md)
+Transformez les photos finales de votre Seestar S50 en un atlas du ciel en 3D. Comparez vos observations d’une nuit à l’autre en conservant la position, l’orientation et l’échelle de chaque image calibrée.
 
-Pour découvrir les photos du télescope, ouvrez **?**, puis choisissez **Manuel**. Commencez par l’activité sur Polaris. [Lire le manuel pour débuter](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html)
+Logiciel libre et gratuit sous [GNU GPL version 3 uniquement (GPL-3.0-only)](LICENSE). L’atlas couvre les étoiles et les objets du ciel profond. Le Soleil, la Lune et les planètes sont exclus de l’importation.
 
-[![Vérifications](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
+[Explorer la démo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) · [Lire le manuel](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/fr.html) · [Manuel PDF](web/manual/manual-fr.pdf) · [English](README.en.md)
 
-GNU Rebuild The Sky replace vos photos du ciel profond sur une voûte 3D en respectant le champ et l’orientation de chaque prise du Seestar S50. Explore the sky on screen or in a Meta Quest headset, find your way with Polaris and the Messier catalogue, and adjust photo opacity to see how your observations overlap against the detailed sky background.
+![Deux observations de la galaxie d’Andromède (M 31) se recouvrent dans l’atlas. Les cadres turquoise délimitent chaque prise.](web/manual/m31-atlas-fr.jpg)
 
-## Explorer la démo en ligne
+## Essayer la démo
 
-[Ouvrez l’atlas céleste interactif](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=fr) dans votre navigateur. Explorez les 136 photographies de l’atlas, réparties entre 92 cibles et prises par Steve Prud’Homme avec son Seestar S50. Partez de Polaris, puis choisissez M 31 pour comparer deux prises. Dans le navigateur Meta Quest, ouvrez le même lien et choisissez **Mode VR**.
+Explorez les 136 photos de Steve Prud’Homme, réparties entre 92 cibles. Partez de Polaris, puis choisissez **M 31** dans **Mes observations**. Cliquez dans la zone où les photos se recouvrent pour faire passer chaque prise au premier plan. Dans **Calques**, réglez l’opacité pour comparer les deux champs.
 
-## Démarrer
+## Fonctionnalités
 
-Sous Windows, installez Python 3.11 ou plus récent et double-cliquez sur **Lancer.cmd**. Par défaut, le programme lit `E:\MyWorks`. Pour choisir un autre dossier, utilisez la ligne de commande.
+- Importez les photos finales de votre dossier Seestar. Leur calibration astrométrique (WCS) relie les pixels à leur position dans le ciel.
+- Lisez la date et le temps de pose. Affichez les repères sur une photo calibrée pour identifier les étoiles et les objets du champ.
+- Combinez les catalogues Messier, NGC, IC, Caldwell, LDN et Sharpless (Sh2). Affichez la grille, l’horizon de Laval ou les lignes de constellation.
+- Explorez le ciel à la souris, au toucher ou avec les modes Google Cardboard et Meta Quest. Affichez le fond photographique DSS2 en ligne ou masquez les fonds pour retrouver un ciel noir hors des prises.
 
-```sh
-python -m pip install -r requirements.txt
-python atlas.py --source "F:/MyWorks"
-```
+## Démarrer avec vos photos
 
-Ouvrez http://localhost:8765. Choisissez Français ou English dans l’en-tête, puis sélectionnez une observation. Le navigateur mémorise la langue. Le curseur d’opacité et les clics sur les zones communes permettent de comparer les prises. Dans **Catalogue**, cochez Messier, NGC ou Caldwell. Vous pouvez combiner les trois. Le fond photographique DSS2 utilise Internet et peut être désactivé dans Calques.
+**Prérequis.** Pour la démo, utilisez un navigateur avec WebGL et une connexion Internet. Pour l’importation sous Windows, installez Python 3.11 ou plus récent et préparez le dossier des observations finales. Le lanceur installe NumPy, Astropy et Pillow. Prévoyez de l’espace dans le dossier du projet pour les images de l’atlas. Le volume dépend de votre collection. [Versions des dépendances](requirements.txt)
 
-## Documentation
+1. [Téléchargez le projet au format ZIP](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/archive/refs/heads/main.zip) et extrayez-le.
+2. Si vos observations sont dans `E:\MyWorks`, double-cliquez sur **Lancer.cmd**. Pour un autre dossier, ouvrez PowerShell dans le dossier du projet et adaptez cette commande.
 
-- [Règles de rédaction et ressources](docs/redaction/README.md)
+   ```powershell
+   .\Lancer.cmd --source "F:\MyWorks"
+   ```
 
-- [Utilisation, commandes et connexion du Meta Quest](docs/utilisation.md)
-- [Architecture, données et chaîne de rendu](docs/architecture.md)
-- [Proposer une contribution et exécuter les tests](CONTRIBUTING.md)
-- [Versions](CHANGELOG.md) · [Feuille de route](ROADMAP.md) · [Équipe](MAINTAINERS.md)
-- [Code de conduite](CODE_OF_CONDUCT.md) · [Signaler un problème de sécurité](SECURITY.md)
+3. Gardez la fenêtre du lanceur ouverte. Dans l’atlas, choisissez une cible sous **Mes observations**. Si le navigateur ne s’ouvre pas, [ouvrez l’atlas local](http://localhost:8765).
 
-## Licence
+Dans l’en-tête, choisissez **Français** ou **English**. Le navigateur mémorise la langue. Pour découvrir les commandes, ouvrez **?**, puis **Manuel**. [Guide d’utilisation et connexion du Meta Quest par USB](docs/utilisation.md)
 
-Le code original est distribué sous **GPL-3.0-only**. Le fichier VERSION contient la version courante. Les données astronomiques et images de référence sont attribuées séparément. Les photographies importées appartiennent à leurs titulaires. [Présentation française de la licence](LICENSE.fr.md) · [Licence intégrale](LICENSE.md) · [Crédits et données tierces](docs/donnees-tierces.md)
+## État du développement
 
-## Aide et signalements
+La version **0.6.1** fait partie de la série de développement 0.x. Les jalons suivent les fonctionnalités validées, sans calendrier fixe annoncé. Le zoom et le suivi des mouvements ont été vérifiés par simulation. **Essais prévus** sur casque Meta Quest et visionneuse Cardboard physiques. Une prise sans calibration ne peut pas être placée à l’échelle. Consultez **?** puis **Rapport d’importation** si une photo manque. [Version courante](VERSION) · [Journal des modifications](CHANGELOG.md) · [Feuille de route](ROADMAP.md)
 
-Pour une question sur l’importation ou l’atlas, ouvrez un [ticket du projet](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues). Indiquez la version du logiciel et le nom de la commande ou le message d’importation. Pour un signalement confidentiel, suivez la [procédure de sécurité](SECURITY.md).
+## Documentation et communauté
+
+- Pour poser une question ou signaler un bogue, indiquez la version et la commande utilisée ou le message d’importation. [Tickets du projet](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues)
+- Pour proposer un correctif ou une amélioration, consultez le [guide de contribution](CONTRIBUTING.md), les [règles de rédaction](docs/redaction/README.md) et le [code de conduite](CODE_OF_CONDUCT.md).
+- Pour un signalement confidentiel, suivez la [procédure de sécurité](SECURITY.md). [Équipe de maintenance](MAINTAINERS.md)
+- Pour comprendre le placement des photos et la chaîne de rendu, consultez l’[architecture](docs/architecture.md). [Vérifications automatiques](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
+- Les photos importées appartiennent à leurs titulaires. Les images de référence et les catalogues ont leurs propres conditions. [Présentation française de la licence](LICENSE.fr.md) · [Crédits et données tierces](docs/donnees-tierces.md)

@@ -50,6 +50,7 @@ def build(lang):
     skip, atlas, other, switch, contents = (
         ("Aller au manuel", "Ouvrir l’atlas", "en", "English", "Sommaire") if fr else
         ("Skip to handbook", "Open the atlas", "fr", "Français", "Contents"))
+    pdf = "Télécharger le manuel (PDF)" if fr else "Download the handbook (PDF)"
     navigation, sections = [], []
     for group in book.findall("topichead"):
         links = []
@@ -66,7 +67,7 @@ def build(lang):
                           f'<ul>{"".join(links)}</ul></li>')
     return f'''<!doctype html>
 <html lang="{lang}-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · GNU Rebuild The Sky</title><link rel="stylesheet" href="manual.css"></head>
-<body><a class="skip" href="#content">{skip}</a><header><a href="../?lang={lang}">{atlas}</a><a lang="{other}" href="{other}.html">{switch}</a></header>
+<body><a class="skip" href="#content">{skip}</a><header><a href="../?lang={lang}">{atlas}</a><a lang="{other}" href="{other}.html">{switch}</a><a href="manual-{lang}.pdf">{pdf}</a></header>
 <main id="content" tabindex="-1"><h1>{title}</h1><nav aria-label="{contents}"><ul>{"".join(navigation)}</ul></nav>
 {chr(10).join(sections)}</main></body></html>
 '''

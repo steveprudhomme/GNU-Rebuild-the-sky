@@ -80,3 +80,17 @@ During review, check the topic type, title and position in both tables of conten
 [OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
 
 The [English handbook sources](../manual/en/atlas.ditamap) use DITA topics. Also update the [French map](../manual/fr/atlas.ditamap) and its topics. From the project root, run `python scripts/build_handbook.py` to publish both HTML pages. With DITA-OT installed, validate the XML files in PowerShell with `./scripts/validate_handbook.ps1 -DtdDirectory "PATH/DITA-OT/plugins/org.oasis-open.dita.v1_3/dtd/technicalContent/dtd"`. Use the path to your installation.
+
+## Maintain the project README
+
+The documentation agent uses scaled presentation in both root README files. Within 30 seconds, a visitor should be able to say what the project does, who it serves and how to try it. Keep detailed procedures in the handbook.
+
+1. Open with the project name and a concrete mission in one or two sentences. State the scope and its relevant exclusions.
+2. Say in the header that the software is free and open source. Name the exact licence and link to its full text.
+3. Show the result near the top. For the atlas, use a screenshot in the reader’s language with alternative text and link to the demo. For a command-line tool, show representative output.
+4. List available features. Mark each future addition “planned” or “in progress.” State hardware and software requirements, minimum versions and disk space when known.
+5. Give one simple way to obtain and run the software. Include a minimal command the reader can reuse, its working directory and the expected result. Link to an installation guide for other setups.
+6. State the version, development stage, announced release cadence and known limitations. Check these facts in the repository. Identify any pending tests or lack of a fixed schedule.
+7. Link to the project site, issue tracker, contribution guide, code of conduct and changelog. Include other communication channels when available.
+
+At each revision, compare both languages, the interface labels and the screenshot. Check commands, links, demo counts and the distinction between shipped features and roadmap work.

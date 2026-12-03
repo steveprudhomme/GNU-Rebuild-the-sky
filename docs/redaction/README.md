@@ -82,3 +82,17 @@ Lors de la revue, vérifiez le type, le titre et la place de chaque rubrique dan
 [OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
 
 Les [sources du manuel français](../manual/fr/atlas.ditamap) sont organisées en rubriques DITA. Modifiez aussi la [carte anglaise](../manual/en/atlas.ditamap) et ses rubriques. Depuis la racine, exécutez `python scripts/build_handbook.py` pour publier les deux pages HTML. Avec DITA-OT, validez les fichiers XML en lançant `./scripts/validate_handbook.ps1 -DtdDirectory "CHEMIN/DITA-OT/plugins/org.oasis-open.dita.v1_3/dtd/technicalContent/dtd"` dans PowerShell. Remplacez le chemin par celui de votre installation.
+
+## Maintenir le README du projet
+
+L’agent documentation applique la présentation graduée aux deux README de la racine. En moins de 30 secondes, un visiteur doit pouvoir expliquer à quoi sert le projet, à qui il s’adresse et comment l’essayer. Gardez les procédures détaillées dans le manuel.
+
+1. Ouvrez avec le nom du projet et une mission concrète en une ou deux phrases. Indiquez le périmètre et les exclusions utiles.
+2. Annoncez la gratuité et le caractère libre dès l’en-tête. Nommez la licence exacte et reliez-la à son texte intégral.
+3. Montrez le résultat près du début. Pour l’atlas, utilisez une capture dans la langue du lecteur, avec un texte de remplacement, et donnez accès à la démo. Pour un outil en ligne de commande, montrez une sortie représentative.
+4. Listez les fonctions disponibles. Marquez chaque ajout futur « prévu » ou « en cours ». Précisez les prérequis matériels et logiciels, les versions minimales et l’espace disque lorsque cette valeur est connue.
+5. Donnez un moyen simple d’obtenir et de lancer le logiciel. Incluez une commande minimale réutilisable, le dossier depuis lequel l’exécuter et le résultat attendu. Renvoyez à un guide d’installation pour les variantes.
+6. Indiquez la version, le stade de développement, la cadence annoncée et les limites connues. Vérifiez ces informations dans le dépôt. Signalez l’absence de calendrier ou les essais encore à faire.
+7. Reliez le site, les tickets, le guide de contribution, le code de conduite et le journal des modifications. Indiquez les autres canaux de communication lorsqu’ils existent.
+
+À chaque révision, comparez les deux langues, les libellés de l’interface et la capture. Vérifiez les commandes, les liens, les chiffres de la démo et la distinction entre les fonctions livrées et les travaux de la feuille de route.

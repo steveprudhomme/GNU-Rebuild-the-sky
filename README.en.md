@@ -1,38 +1,47 @@
 # GNU Rebuild The Sky
 
-[Français](README.md)
+Turn the final images from your Seestar S50 into a 3D sky atlas. Compare observations from different nights at the position, orientation and scale of each calibrated image.
 
-Want to try the telescope photos? Open **?**, then choose **Handbook**. Start with the activity about Polaris. [Read the handbook for beginners](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html)
+Free, open-source software under the [GNU General Public License version 3 only (GPL-3.0-only)](LICENSE). The atlas covers stars and deep-sky objects. The importer excludes the Sun, the Moon and planets.
 
-[![Verification checks](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml/badge.svg)](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
+[Explore the demo](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=en) · [Read the handbook](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/manual/en.html) · [PDF handbook](web/manual/manual-en.pdf) · [Français](README.md)
 
-Rebuild the part of the sky you photographed with a Seestar S50. The atlas uses each image’s sky coordinates, scale and orientation. Explore on a screen or in a VR headset.
+![Two observations of the Andromeda Galaxy (M 31) overlap in the atlas. Turquoise outlines mark the field of each image.](web/manual/m31-atlas-en.jpg)
 
-## Explore the online demo
+## Try the demo
 
-[Open the interactive sky atlas](https://steveprudhomme.github.io/GNU-Rebuild-the-sky/?lang=en) in your browser. Explore all 136 Seestar S50 photographs in Steve Prud’Homme’s atlas, covering 92 targets. Start at Polaris, then select M 31 to compare two exposures. In Meta Quest Browser, open the same link and select **VR mode**.
+Explore Steve Prud’Homme’s 136 photographs of 92 targets. Start at Polaris, then choose **M 31** under **My observations**. Click where the images overlap to bring each exposure to the front. Open **Layers** and adjust the photo opacity to compare their fields.
 
-## Start on Windows
+## Features
 
-Install Python 3.11 or later. Double-click **Lancer.cmd** to import your final images from `E:\MyWorks`. For a different folder, run the following commands from the project directory.
+- Import final images from your Seestar folder. Their sky calibration (WCS) gives the sky position of each pixel.
+- Read the date and exposure time. Show markers on a calibrated image to identify stars and other objects in its field.
+- Combine the Messier, NGC, IC, Caldwell, LDN and Sharpless (Sh2) catalogues. Show the grid, the horizon for Laval or the constellation lines.
+- Explore with a mouse, a touchscreen, Google Cardboard or Meta Quest. Show online DSS2 sky imagery or turn off the backgrounds to leave unphotographed areas black.
 
-```sh
-python -m pip install -r requirements.txt
-python atlas.py --source "F:/MyWorks" --lang en
-```
+## Start with your own photos
 
-Open http://localhost:8765. Select **English** in the header. The browser remembers your choice. Choose a target, then adjust **S50 photo opacity** to compare overlapping images. Under **Catalogue**, select Messier, NGC or Caldwell. You can combine all three. Online DSS2 imagery uses an Internet connection. You can disable it in **Layers**.
+**Requirements.** For the demo, use a browser with WebGL and an Internet connection. To import images on Windows, install Python 3.11 or later and locate your final observations. The launcher installs NumPy, Astropy and Pillow. Allow room in the project folder for the atlas images. The space you need depends on your collection. [Dependency versions](requirements.txt)
 
-## Documentation
+1. [Download the project ZIP](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/archive/refs/heads/main.zip) and extract it.
+2. If your observations are in `E:\MyWorks`, double-click **Lancer.cmd**. For a different folder, open PowerShell in the project folder and adapt this command.
 
-- [User guide and Meta Quest setup](docs/utilisation.en.md)
-- [Architecture](docs/architecture.en.md) and [data credits](docs/donnees-tierces.en.md)
-- [Contribution guide](CONTRIBUTING.en.md) and [writing standards](docs/redaction/README.en.md)
-- [Release notes](CHANGELOG.en.md), [roadmap](ROADMAP.en.md) and [maintainers](MAINTAINERS.en.md)
-- [Code of conduct](CODE_OF_CONDUCT.en.md) and [security reports](SECURITY.en.md)
+   ```powershell
+   .\Lancer.cmd --source "F:\MyWorks" --lang en
+   ```
 
-The original code uses GPL-3.0-only. Imported photographs belong to their rights holders. The VERSION file gives the current release number. [Full licence](LICENSE.md)
+3. Keep the launcher window open. In the atlas, choose a target under **My observations**. If your browser does not open, [open the local atlas](http://localhost:8765).
 
-## Help and feedback
+Choose **English** or **Français** in the header. The browser remembers your choice. To learn the controls, open **?**, then choose **Handbook**. [User guide and Meta Quest USB setup](docs/utilisation.en.md)
 
-For questions about importing images or using the atlas, open a [project issue](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues). Include the software version and the name of the control or import message. For confidential reports, follow the [security policy](SECURITY.en.md).
+## Development status
+
+Version **0.6.1** is part of the 0.x development series. Milestones follow verified features, with no announced release schedule. Zoom and motion tracking have been tested in simulation. **Planned tests** cover physical Meta Quest headsets and Cardboard viewers. An image needs sky calibration before it can be placed to scale. If a photo is missing, open **?** and choose **Import report**. [Current version](VERSION) · [Changelog](CHANGELOG.en.md) · [Roadmap](ROADMAP.en.md)
+
+## Documentation and community
+
+- To ask a question or report a bug, include the version and the command you used or the import message. [Project issues](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/issues)
+- To propose a fix or an improvement, read the [contribution guide](CONTRIBUTING.en.md), [writing standards](docs/redaction/README.en.md) and [code of conduct](CODE_OF_CONDUCT.en.md).
+- For a confidential report, follow the [security policy](SECURITY.en.md). [Maintainers](MAINTAINERS.en.md)
+- For image placement and rendering details, see the [architecture guide](docs/architecture.en.md). [Automated checks](https://github.com/steveprudhomme/GNU-Rebuild-the-sky/actions/workflows/ci.yml)
+- Imported photographs belong to their rights holders. Reference images and catalogues have their own terms. [Data credits and third-party terms](docs/donnees-tierces.en.md)
