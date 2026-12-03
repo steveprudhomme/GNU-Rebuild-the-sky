@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA 1.3 Map//EN" "map.dtd">
+<map xml:lang="fr-CA">
+<title>Explore le ciel avec ton Seestar</title>
+<topichead navtitle="Apprendre">
+<topicref href="first-photo.dita"/>
+</topichead>
+<topichead navtitle="Guides pratiques">
+<topicref href="import.dita"/>
+<topicref href="navigation.dita"/>
+<topicref href="polaris.dita"/>
+<topicref href="m31.dita"/>
+<topicref href="layers.dita"/>
+<topicref href="grid.dita"/>
+<topicref href="messier.dita"/>
+<topicref href="annotations.dita"/>
+<topicref href="cardboard.dita"/>
+<topicref href="vr.dita"/>
+<topicref href="quest-usb.dita"/>
+<topicref href="report.dita"/>
+</topichead>
+<topichead navtitle="Référence">
+<topicref href="catalogues.dita"/>
+<topicref href="controls.dita"/>
+<topicref href="files.dita"/>
+</topichead>
+<topichead navtitle="Comprendre">
+<topicref href="placement.dita"/>
+<topicref href="background.dita"/>
+</topichead>
+<topichead navtitle="Dépannage">
+<topicref href="help.dita"/>
+<topicref href="missing-markers.dita"/>
+<topicref href="cardboard-help.dita"/>
+</topichead>
+<topichead navtitle="Glossaire">
+<topicref href="field.dita"/>
+<topicref href="exposure.dita"/>
+<topicref href="wcs.dita"/>
+<topicref href="opacity.dita"/>
+</topichead>
+</map>

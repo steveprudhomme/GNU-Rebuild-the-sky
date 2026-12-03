@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glossentry PUBLIC "-//OASIS//DTD DITA 1.3 Glossary Entry//EN" "glossentry.dtd">
+<glossentry id="wcs" xml:lang="fr-CA">
+<glossterm>WCS</glossterm>
+<glossdef>
+<p>Système qui relie les pixels d’une image à des coordonnées dans le ciel.</p>
+</glossdef>
+</glossentry>

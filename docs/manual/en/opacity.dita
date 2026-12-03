@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glossentry PUBLIC "-//OASIS//DTD DITA 1.3 Glossary Entry//EN" "glossentry.dtd">
+<glossentry id="opacity" xml:lang="en-CA">
+<glossterm>Opacity</glossterm>
+<glossdef>
+<p>Setting that determines how much a photo hides what lies behind it.</p>
+</glossdef>
+</glossentry>

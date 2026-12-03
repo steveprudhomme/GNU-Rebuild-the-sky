@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="m31" xml:lang="en-CA">
+<title>Compare two photos of M 31</title>
+<shortdesc>Compare exposures of the Andromeda galaxy from two dates.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Under <uicontrol>Catalogue</uicontrol>, select <uicontrol>My observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Search for M 31.</cmd>
+</step>
+<step>
+<cmd>Choose the galaxy in the observation list.</cmd>
+</step>
+<step>
+<cmd>Below its name, choose a date in the exposure list.</cmd>
+</step>
+<step>
+<cmd>Choose the other date.</cmd>
+</step>
+<step>
+<cmd>Click repeatedly where the images overlap to bring each photo to the front.</cmd>
+</step>
+</steps>
+<result>
+<p>The date and frame change. The bright centre of the galaxy stays at the same position on the sky.</p>
+<fig>
+<title>M 31 captured by Steve Prud’Homme with a Seestar S50.</title>
+<image href="../../../web/manual/m31.jpg">
+<alt>Bright core and elongated disc of M 31.</alt>
+</image>
+</fig>
+<fig>
+<title>Two exposures of the Andromeda galaxy.</title>
+<image href="../../../web/manual/m31-atlas-en.jpg">
+<alt>Two turquoise frames overlap on M 31.</alt>
+</image>
+</fig>
+</result>
+</taskbody>
+</task>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="layers" xml:lang="fr-CA">
+<title>Voir mes photos sur un fond noir</title>
+<shortdesc>Isole les zones du ciel que ton télescope a photographiées.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Ouvre <uicontrol>Calques</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Règle <uicontrol>Fond de référence</uicontrol> à 0 %.</cmd>
+</step>
+<step>
+<cmd>Décoche <uicontrol>Photographies HD DSS2 en ligne</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Règle <uicontrol>Opacité des photos S50</uicontrol> à 100 %.</cmd>
+</step>
+<step>
+<cmd>Pour comparer les photos au fond, augmente la luminosité du fond et réduis l’opacité des photos.</cmd>
+</step>
+</steps>
+<result>
+<p>À 100 % d’opacité, les photos restent visibles sur le fond noir. Le curseur d’opacité agit sur toutes les prises.</p>
+<fig>
+<title>Les commandes du menu Calques.</title>
+<image href="../../../web/manual/layers-fr.jpg">
+<alt>Deux curseurs règlent séparément le fond et les photos.</alt>
+</image>
+</fig>
+</result>
+</taskbody>
+</task>

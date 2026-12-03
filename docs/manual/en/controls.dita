@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="controls" xml:lang="en-CA">
+<title>Controls and information on screen</title>
+<shortdesc>Use this list to identify a control.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>Français / English</dt>
+<dd>
+<p>Choose the language at the top of the atlas. The browser remembers your choice.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Date and time</dt>
+<dd>
+<p>Below the target name, total time adds up the exposures. A 10 s exposure collects light for ten seconds.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Layers</dt>
+<dd>
+<p>Adjust the background, photos, sky lines and horizon separately.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>?</dt>
+<dd>
+<p>Open the handbook, report, licences or About panel. The About panel shows the software version.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Keyboard</dt>
+<dd>
+<p>Tab reaches the next control. Space selects a checkbox. Escape closes the catalogue list.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>

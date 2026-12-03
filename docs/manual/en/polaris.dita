@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="polaris" xml:lang="en-CA">
+<title>Find the North Star</title>
+<shortdesc>See how the position of Polaris differs from the celestial pole.</shortdesc>
+<taskbody>
+<prereq>
+<p>Use the demo or a collection with a photo of Polaris.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Open <uicontrol>Layers</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Choose <uicontrol>Find Polaris</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>Meridians</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Zoom in near the star.</cmd>
+</step>
+</steps>
+<result>
+<p>A gold ring marks Polaris. The nearby point where the meridians meet marks the celestial pole.</p>
+</result>
+</taskbody>
+</task>

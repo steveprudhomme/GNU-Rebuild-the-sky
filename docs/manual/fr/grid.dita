@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="grid" xml:lang="fr-CA">
+<title>Lire la grille et les lignes de constellation</title>
+<shortdesc>Ajoute des lignes pour situer une photo sur la carte.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Ouvre <uicontrol>Calques</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Coche <uicontrol>Méridiens</uicontrol> pour afficher les lignes qui se rejoignent aux pôles.</cmd>
+</step>
+<step>
+<cmd>Coche <uicontrol>Parallèles</uicontrol> pour lire la déclinaison en degrés.</cmd>
+</step>
+<step>
+<cmd>Pour voir les traits reliant les étoiles d’une constellation, coche <uicontrol>Lignes de constellation</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Pour situer la cible par rapport au ciel de Laval, coche <uicontrol>Horizon</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>Les méridiens sont espacés de 15° et les parallèles de 10°. L’horizon dépend de l’heure et de la position de Laval. Les photos sous l’horizon restent accessibles.</p>
+</result>
+</taskbody>
+</task>

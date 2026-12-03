@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="grid" xml:lang="en-CA">
+<title>Read the grid and constellation lines</title>
+<shortdesc>Add lines to find your way around the map.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Open <uicontrol>Layers</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>Meridians</uicontrol> to show lines that meet at the poles.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>Parallels</uicontrol> to read declination in degrees.</cmd>
+</step>
+<step>
+<cmd>To see lines connecting constellation stars, select <uicontrol>Constellation lines</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>To locate the target relative to the sky in Laval, select <uicontrol>Horizon</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>Meridians are 15° apart and parallels are 10° apart. The horizon uses the current time and the location of Laval. You can still explore photos below it.</p>
+</result>
+</taskbody>
+</task>

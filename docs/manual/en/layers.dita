@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="layers" xml:lang="en-CA">
+<title>Show my photos against a black sky</title>
+<shortdesc>Isolate the regions your telescope has photographed.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Open <uicontrol>Layers</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Set <uicontrol>Reference sky</uicontrol> to 0%.</cmd>
+</step>
+<step>
+<cmd>Clear <uicontrol>Online high-resolution DSS2 images</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Set <uicontrol>S50 photo opacity</uicontrol> to 100%.</cmd>
+</step>
+<step>
+<cmd>To compare photos with the background, increase the background brightness and reduce photo opacity.</cmd>
+</step>
+</steps>
+<result>
+<p>At 100% opacity the photos remain visible against the black sky. The opacity slider affects all exposures.</p>
+<fig>
+<title>Controls in the Layers menu.</title>
+<image href="../../../web/manual/layers-en.jpg">
+<alt>Separate sliders control the background and the photos.</alt>
+</image>
+</fig>
+</result>
+</taskbody>
+</task>

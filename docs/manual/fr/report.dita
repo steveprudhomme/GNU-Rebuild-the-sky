@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="report" xml:lang="fr-CA">
+<title>Consulter le rapport d’importation</title>
+<shortdesc>Retrouve la raison pour laquelle une prise a été écartée.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Ouvre le menu <uicontrol>?</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Choisis <uicontrol>Rapport d’importation</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Repère le nom de la prise dans les résultats.</cmd>
+</step>
+<step>
+<cmd>Lis le message associé à la prise.</cmd>
+</step>
+</steps>
+<result>
+<p>Tu peux distinguer un problème de lecture ou de calibration d’une cible exclue. Après une correction, relance l’importation.</p>
+<fig>
+<title>Ouvre le rapport depuis le menu d’aide.</title>
+<image href="../../../web/manual/help-fr.jpg">
+<alt>Le menu Aide contient Rapport d’importation.</alt>
+</image>
+</fig>
+</result>
+</taskbody>
+</task>

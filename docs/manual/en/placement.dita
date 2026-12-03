@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "concept.dtd">
+<concept id="placement" xml:lang="en-CA">
+<title>How does the atlas place my photo?</title>
+<shortdesc>Calibration links a point in the photo to a direction in the sky.</shortdesc>
+<conbody>
+<p>This link is called WCS. It gives the position, scale and orientation of the photo. Two exposures from different dates can overlap even if the frame has turned.</p>
+<p>The atlas looks for calibration in the FITS file and then in an associated solution. Markers use the same geometry as the photo. A faint object can have a marker even if you cannot see it.</p>
+<p>The ruler shows objects within the photo. In the demo, the M 13 and NGC 6207 exposures cover neighbouring fields. IC 4617 lies in their shared area.</p>
+</conbody>
+</concept>

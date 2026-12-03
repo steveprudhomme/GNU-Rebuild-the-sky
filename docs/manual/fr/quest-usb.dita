@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="quest-usb" xml:lang="fr-CA">
+<title>Voir les photos du PC dans un Meta Quest</title>
+<shortdesc>Relie le casque au serveur qui affiche ton atlas personnel.</shortdesc>
+<taskbody>
+<prereq>
+<p>Installe Android SDK Platform-Tools sur le PC. Si le lanceur ne trouve pas <codeph>adb.exe</codeph>, ajoute son dossier au PATH de Windows.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Démarre l’atlas sur le PC.</cmd>
+</step>
+<step>
+<cmd>Active le mode développeur du casque.</cmd>
+</step>
+<step>
+<cmd>Branche le casque au PC avec un câble USB de données.</cmd>
+</step>
+<step>
+<cmd>Dans le casque, autorise le débogage USB pour ce PC.</cmd>
+</step>
+<step>
+<cmd>Sur le PC, ouvre <codeph>Connecter-Quest.cmd</codeph>.</cmd>
+</step>
+<step>
+<cmd>Dans le navigateur du casque, ouvre <codeph>http://localhost:8765</codeph>.</cmd>
+</step>
+<step>
+<cmd>Choisis une photo puis l’icône du casque.</cmd>
+</step>
+</steps>
+<result>
+<p>Tu vois ta collection locale dans le casque. Garde le serveur et la connexion USB actifs pendant la visite.</p>
+</result>
+</taskbody>
+</task>

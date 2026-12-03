@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="annotations" xml:lang="en-CA">
+<title>Identify an object in my photo</title>
+<shortdesc>Show objects with known positions inside the photo.</shortdesc>
+<taskbody>
+<prereq>
+<p>Use a calibrated photo. Try M 13 in the demo.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Choose an exposure in <uicontrol>My observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>Astrometry</uicontrol>, the ruler in the lower-left corner of the photo.</cmd>
+</step>
+<step>
+<cmd>Select a marker to open its details. On a keyboard, use Tab and then Enter.</cmd>
+</step>
+<step>
+<cmd>Read the name, other designations, type, coordinates and source catalogue.</cmd>
+</step>
+<step>
+<cmd>Close the details.</cmd>
+</step>
+<step>
+<cmd>Zoom in to give the labels more space.</cmd>
+</step>
+<step>
+<cmd>Select the ruler again to hide the markers for this exposure.</cmd>
+</step>
+</steps>
+<result>
+<p>Rings follow the stars as you zoom. An outline shows the known size of an extended object. M 13 and NGC 6205 name the same cluster.</p>
+</result>
+</taskbody>
+</task>

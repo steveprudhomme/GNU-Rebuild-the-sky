@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="quest-usb" xml:lang="en-CA">
+<title>View photos from my PC on Meta Quest</title>
+<shortdesc>Connect the headset to the server that displays your own atlas.</shortdesc>
+<taskbody>
+<prereq>
+<p>Install Android SDK Platform-Tools on the PC. If the launcher cannot find <codeph>adb.exe</codeph>, add its folder to the Windows PATH.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Start the atlas on the PC.</cmd>
+</step>
+<step>
+<cmd>Enable developer mode on the headset.</cmd>
+</step>
+<step>
+<cmd>Connect the headset to the PC with a USB data cable.</cmd>
+</step>
+<step>
+<cmd>In the headset, allow USB debugging for this PC.</cmd>
+</step>
+<step>
+<cmd>On the PC, open <codeph>Connecter-Quest.cmd</codeph>.</cmd>
+</step>
+<step>
+<cmd>Open <codeph>http://localhost:8765</codeph> in the headset browser.</cmd>
+</step>
+<step>
+<cmd>Choose a photo and then the headset icon.</cmd>
+</step>
+</steps>
+<result>
+<p>Your local collection appears in the headset. Keep the server running and the USB cable connected during the session.</p>
+</result>
+</taskbody>
+</task>

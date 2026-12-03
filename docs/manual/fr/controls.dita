@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="controls" xml:lang="fr-CA">
+<title>Commandes et informations à l’écran</title>
+<shortdesc>Consulte cette liste pour reconnaître une commande.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>Français / English</dt>
+<dd>
+<p>Choisis la langue en haut de l’atlas. Le navigateur mémorise ce choix.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Date et durée</dt>
+<dd>
+<p>Sous le nom de la cible, la durée totale additionne les poses. Une pose de 10 s recueille la lumière pendant dix secondes.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Calques</dt>
+<dd>
+<p>Règle séparément le fond, les photos, les lignes du ciel et l’horizon.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>?</dt>
+<dd>
+<p>Ouvre le manuel, le rapport, les licences ou la fiche À propos. La fiche indique la version du logiciel.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Clavier</dt>
+<dd>
+<p>Tab atteint la commande suivante. Espace coche une case. Échap ferme la liste des catalogues.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>

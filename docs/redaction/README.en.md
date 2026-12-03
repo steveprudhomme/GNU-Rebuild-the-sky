@@ -78,3 +78,5 @@ Apply the DITA 1.3 content model whenever you add or revise a handbook topic in 
 During review, check the topic type, title and position in both tables of contents. The current handbook is published in HTML. A claim of XML conformance requires validating the DITA sources against the applicable 1.3 grammar.
 
 [OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
+
+The [English handbook sources](../manual/en/atlas.ditamap) use DITA topics. Also update the [French map](../manual/fr/atlas.ditamap) and its topics. From the project root, run `python scripts/build_handbook.py` to publish both HTML pages. With DITA-OT installed, validate the XML files in PowerShell with `./scripts/validate_handbook.ps1 -DtdDirectory "PATH/DITA-OT/plugins/org.oasis-open.dita.v1_3/dtd/technicalContent/dtd"`. Use the path to your installation.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "concept.dtd">
+<concept id="placement" xml:lang="fr-CA">
+<title>Comment l’atlas place-t-il ma photo ?</title>
+<shortdesc>La calibration relie un point de la photo à une direction dans le ciel.</shortdesc>
+<conbody>
+<p>Cette correspondance s’appelle WCS. Elle donne la position, l’échelle et l’orientation de la photo. Deux prises de dates différentes peuvent donc se superposer même si le cadre a tourné.</p>
+<p>L’atlas cherche la calibration dans le FITS, puis dans une solution associée. Les repères utilisent la même géométrie que la photo. Un objet très faible peut avoir un repère même si tu ne le distingues pas.</p>
+<p>La règle affiche uniquement les objets du champ. Dans la démonstration, les prises de M 13 et de NGC 6207 couvrent des zones voisines. IC 4617 apparaît dans leur zone commune.</p>
+</conbody>
+</concept>

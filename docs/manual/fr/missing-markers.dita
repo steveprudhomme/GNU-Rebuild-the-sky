@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="missing-markers" xml:lang="fr-CA">
+<title>Un repère ou une ligne manque</title>
+<troublebody>
+<condition>
+<p>Tu vois la photo, mais un nom ou un trait manque.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>Le nom manque de place, ou l’objet est en dehors du champ.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Active la règle sur la prise choisie.</cmd>
+</step>
+<step>
+<cmd>Agrandis la photo.</cmd>
+</step>
+<step>
+<cmd>Pour NGC 6207, choisis la prise nommée NGC 6207 dans la démonstration.</cmd>
+</step>
+<step>
+<cmd>Vérifie le nom en ouvrant la fiche du repère.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>Les lignes de constellation ont leur propre commande.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Ouvre <uicontrol>Calques</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Coche <uicontrol>Lignes de constellation</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Vérifie le trait sur une photo de M 13.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>Le message « Résolution astrométrique requise » indique une calibration manquante.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Vérifie le WCS du FITS ou la solution associée à cette prise.</cmd>
+</step>
+<step>
+<cmd>Relance l’importation après avoir ajouté la calibration.</cmd>
+</step>
+<step>
+<cmd>Vérifie le rapport et ouvre de nouveau la prise.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+</troublebody>
+</troubleshooting>

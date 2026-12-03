@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="navigation" xml:lang="fr-CA">
+<title>Déplacer la carte et changer le zoom</title>
+<shortdesc>Explore le ciel autour d’une cible.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Fais glisser la carte avec la souris ou un doigt.</cmd>
+</step>
+<step>
+<cmd>Pour agrandir la vue, utilise <uicontrol>+</uicontrol>, la molette ou deux doigts qui s’écartent.</cmd>
+</step>
+<step>
+<cmd>Pour élargir le champ, utilise <uicontrol>−</uicontrol> ou rapproche deux doigts.</cmd>
+</step>
+<step>
+<cmd>Au clavier, place le focus sur la carte avec Tab.</cmd>
+</step>
+<step>
+<cmd>Appuie sur une flèche pour tourner la voûte.</cmd>
+</step>
+<step>
+<cmd>Choisis <uicontrol>Recentrer</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>La dernière cible sélectionnée revient au centre.</p>
+</result>
+</taskbody>
+</task>

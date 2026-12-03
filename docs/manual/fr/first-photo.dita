@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="first-photo" xml:lang="fr-CA">
+<title>Afficher ma première photo du Seestar</title>
+<shortdesc>Explore la démonstration avec M 13, un amas où de nombreuses étoiles se regroupent.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Ouvre l’atlas en français.</cmd>
+</step>
+<step>
+<cmd>Ouvre <uicontrol>Catalogue</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Coche <uicontrol>Mes observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Ferme le menu avec Échap ou le bouton <uicontrol>Catalogue</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Écris M 13 dans la recherche.</cmd>
+</step>
+<step>
+<cmd>Choisis M 13 dans la liste des observations.</cmd>
+</step>
+</steps>
+<result>
+<p>Un cadre turquoise entoure la photo. Sous le nom de la cible, tu vois sa date et son temps de pose.</p>
+</result>
+</taskbody>
+</task>

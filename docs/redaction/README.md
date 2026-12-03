@@ -80,3 +80,5 @@ Pour chaque ajout ou révision du manuel, appliquez le modèle de contenu DITA 1
 Lors de la revue, vérifiez le type, le titre et la place de chaque rubrique dans les deux sommaires. Le manuel actuel est publié en HTML. Une déclaration de conformité XML exige une validation des sources DITA avec la grammaire 1.3 applicable.
 
 [OASIS DITA 1.3 — Technical content](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/archSpec/technicalContent/dita-technicalContent-InformationTypes.html)
+
+Les [sources du manuel français](../manual/fr/atlas.ditamap) sont organisées en rubriques DITA. Modifiez aussi la [carte anglaise](../manual/en/atlas.ditamap) et ses rubriques. Depuis la racine, exécutez `python scripts/build_handbook.py` pour publier les deux pages HTML. Avec DITA-OT, validez les fichiers XML en lançant `./scripts/validate_handbook.ps1 -DtdDirectory "CHEMIN/DITA-OT/plugins/org.oasis-open.dita.v1_3/dtd/technicalContent/dtd"` dans PowerShell. Remplacez le chemin par celui de votre installation.

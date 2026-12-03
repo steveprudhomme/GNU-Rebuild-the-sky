@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="cardboard" xml:lang="en-CA">
+<title>Explore with Google Cardboard</title>
+<shortdesc>Display two views of the same field, one for each eye.</shortdesc>
+<taskbody>
+<prereq>
+<p>On a phone, open the HTTPS demo. If motion tracking is unavailable, drag with one finger.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Choose a photo.</cmd>
+</step>
+<step>
+<cmd>To identify stars, turn on <uicontrol>Astrometry</uicontrol> for that photo.</cmd>
+</step>
+<step>
+<cmd>Turn the phone sideways.</cmd>
+</step>
+<step>
+<cmd>Select the Google Cardboard viewer icon <image width="32px" href="../../../web/icons/googlecardboard.svg"><alt>Google Cardboard</alt></image>.</cmd><info><fig>
+<title>Open Cardboard in landscape mode.</title>
+<image href="../../../web/manual/cardboard-start-en.jpg">
+<alt>Cardboard viewer icon in the top bar.</alt>
+</image>
+</fig></info>
+</step>
+<step>
+<cmd>Check that both views show the photo.</cmd><info><fig>
+<title>Check both views before inserting the phone.</title>
+<image href="../../../web/manual/cardboard-eyes-en.jpg">
+<alt>Two sky views with an exit button.</alt>
+</image>
+</fig></info>
+</step>
+<step>
+<cmd>To look around, tap <uicontrol>Track motion</uicontrol> when the phone is in position.</cmd>
+</step>
+<step>
+<cmd>If the browser asks for motion access, allow it.</cmd>
+</step>
+<step>
+<cmd>Put the phone in the viewer.</cmd>
+</step>
+<step>
+<cmd>If you lose the photo, take out the phone and tap <uicontrol>Centre on target</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Tap <uicontrol>Exit Cardboard</uicontrol> to return to the map.</cmd>
+</step>
+</steps>
+<result>
+<p>The usual map appears again. On a computer, you can also drag with the mouse in Cardboard. Use the wheel to zoom and Escape to exit.</p>
+
+
+</result>
+</taskbody>
+</task>

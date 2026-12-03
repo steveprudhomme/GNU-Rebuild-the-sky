@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="cardboard" xml:lang="fr-CA">
+<title>Explorer avec Google Cardboard</title>
+<shortdesc>Affiche deux vues du même champ, une pour chaque œil.</shortdesc>
+<taskbody>
+<prereq>
+<p>Sur téléphone, ouvre la démonstration en HTTPS. Si le suivi des mouvements est indisponible, fais glisser la carte avec un doigt.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Choisis une photo.</cmd>
+</step>
+<step>
+<cmd>Pour identifier les étoiles, active <uicontrol>Astrométrie</uicontrol> sur cette photo.</cmd>
+</step>
+<step>
+<cmd>Tourne le téléphone à l’horizontale.</cmd>
+</step>
+<step>
+<cmd>Choisis l’icône de la visionneuse Google Cardboard <image width="32px" href="../../../web/icons/googlecardboard.svg"><alt>Google Cardboard</alt></image>.</cmd><info><fig>
+<title>Ouvre Cardboard en mode paysage.</title>
+<image href="../../../web/manual/cardboard-start-fr.jpg">
+<alt>Icône de la visionneuse Cardboard dans la barre du haut.</alt>
+</image>
+</fig></info>
+</step>
+<step>
+<cmd>Vérifie que les deux vues montrent la photo.</cmd><info><fig>
+<title>Vérifie les deux vues avant d’insérer le téléphone.</title>
+<image href="../../../web/manual/cardboard-eyes-fr.jpg">
+<alt>Deux vues du ciel avec un bouton pour quitter.</alt>
+</image>
+</fig></info>
+</step>
+<step>
+<cmd>Pour regarder autour de toi, touche <uicontrol>Suivre les mouvements</uicontrol> quand le téléphone est en position.</cmd>
+</step>
+<step>
+<cmd>Si le navigateur demande accès aux mouvements, autorise-le.</cmd>
+</step>
+<step>
+<cmd>Place le téléphone dans la visionneuse.</cmd>
+</step>
+<step>
+<cmd>Si tu perds la photo, retire le téléphone et touche <uicontrol>Recentrer</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Pour revenir à la carte, touche <uicontrol>Quitter Cardboard</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>La carte retrouve son affichage habituel. Sur ordinateur, tu peux aussi explorer Cardboard en faisant glisser la souris. La molette règle le zoom et Échap ferme Cardboard.</p>
+
+
+</result>
+</taskbody>
+</task>

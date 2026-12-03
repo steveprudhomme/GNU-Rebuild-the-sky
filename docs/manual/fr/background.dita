@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "concept.dtd">
+<concept id="background" xml:lang="fr-CA">
+<title>D’où vient le fond du ciel ?</title>
+<shortdesc>Le fond aide à situer tes observations dans le reste du ciel.</shortdesc>
+<conbody>
+<p>Le panorama local apparaît d’abord. En zoomant, tu vois des étoiles plus faibles. Les cadres turquoise indiquent les régions photographiées par le Seestar.</p>
+<p>Les images DSS2 ajoutent des détails photographiques en ligne. Le navigateur charge de petites zones selon ton champ de vision. Hors ligne, utilise le panorama local.</p>
+<p>L’horizon représente le ciel de Laval à l’heure actuelle du PC. Les lignes de constellation relient certaines étoiles. Une ligne apparaît sur ta photo si elle traverse son champ.</p>
+</conbody>
+</concept>

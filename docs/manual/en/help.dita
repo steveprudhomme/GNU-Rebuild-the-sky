@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="help" xml:lang="en-CA">
+<title>My photo is missing from the sky map</title>
+<troublebody>
+<condition>
+<p>You see the sky but cannot find your photo.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>The selected catalogue includes objects you have never photographed.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Under <uicontrol>Catalogue</uicontrol>, select <uicontrol>My observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Clear the search box.</cmd>
+</step>
+<step>
+<cmd>Choose one of your exposures.</cmd>
+</step>
+<step>
+<cmd>Choose <uicontrol>Centre on target</uicontrol> and check the target name.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>The photo layer is transparent.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Under <uicontrol>Layers</uicontrol>, set <uicontrol>S50 photo opacity</uicontrol> to 100%.</cmd>
+</step>
+<step>
+<cmd>Check that details from the exposure appear.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>The importer skipped the exposure.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Under <uicontrol>?</uicontrol>, open <uicontrol>Import report</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Check the target name and the calibration of the final FITS file.</cmd>
+</step>
+<step>
+<cmd>After correcting the file, run the launcher again and check the observation list.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution><cause><p>The Windows launcher cannot find Python.</p></cause><remedy><steps><step><cmd>Install Python 3.11 or later and select Add python.exe to PATH.</cmd></step><step><cmd>Open Lancer.cmd again from the extracted project folder.</cmd></step><step><cmd>Check that the atlas opens in your browser.</cmd></step></steps></remedy></troubleSolution>
+</troublebody>
+</troubleshooting>

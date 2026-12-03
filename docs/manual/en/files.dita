@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="files" xml:lang="en-CA">
+<title>Accepted files and targets</title>
+<shortdesc>Use this list when preparing your observation folder.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>JPEG and FITS</dt>
+<dd>
+<p>The importer pairs final files with matching names. With a final FITS file alone, it can generate a display image.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Calibration</dt>
+<dd>
+<p>The importer looks in the FITS file, a matching .wcs file or the site/data/solved folder.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Targets</dt>
+<dd>
+<p>Stars and deep-sky objects qualify. The importer skips unknown targets and Solar System objects.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Import output</dt>
+<dd>
+<p>Prepared photos and their index go in web/atlas. The importer skips sub-exposures, thumbnails and videos.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>

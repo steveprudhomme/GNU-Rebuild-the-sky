@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA 1.3 Concept//EN" "concept.dtd">
+<concept id="background" xml:lang="en-CA">
+<title>Where does the sky background come from?</title>
+<shortdesc>The background shows where your observations fit in the surrounding sky.</shortdesc>
+<conbody>
+<p>The local panorama appears first. Zoom in to see fainter stars. Turquoise borders mark the regions photographed by the Seestar.</p>
+<p>Online DSS2 images add photographic detail. The browser loads small tiles for your field of view. When you are offline, use the local panorama.</p>
+<p>The horizon shows the sky in Laval at the current time on the PC. Constellation lines connect selected stars. A line appears on your photo if it crosses the field.</p>
+</conbody>
+</concept>

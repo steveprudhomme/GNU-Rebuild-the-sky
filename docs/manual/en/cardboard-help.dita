@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="cardboard-help" xml:lang="en-CA">
+<title>My photo is missing in Cardboard</title>
+<troublebody>
+<condition>
+<p>Both eyes show the sky but the photo has left the field.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>The phone moved after you chose the target.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Tap <uicontrol>Centre on target</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Check that the photo returns in both views.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>The photo or its markers were hidden before you opened Cardboard.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Tap <uicontrol>Exit Cardboard</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Choose the exposure under <uicontrol>My observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Set photo opacity to 100%.</cmd>
+</step>
+<step>
+<cmd>Select the ruler if you want annotations.</cmd>
+</step>
+<step>
+<cmd>Open Cardboard and compare the two views.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+</troublebody>
+</troubleshooting>

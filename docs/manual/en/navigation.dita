@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="navigation" xml:lang="en-CA">
+<title>Move around the map and zoom</title>
+<shortdesc>Explore the sky around a target.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Drag the map with the mouse or one finger.</cmd>
+</step>
+<step>
+<cmd>Zoom in with <uicontrol>+</uicontrol>, the mouse wheel or two fingers moving apart.</cmd>
+</step>
+<step>
+<cmd>Zoom out with <uicontrol>−</uicontrol> or pinch two fingers together.</cmd>
+</step>
+<step>
+<cmd>For keyboard control, press Tab until the map has focus.</cmd>
+</step>
+<step>
+<cmd>Press an arrow key to turn the sky.</cmd>
+</step>
+<step>
+<cmd>Choose <uicontrol>Centre on target</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>The last selected target returns to the centre.</p>
+</result>
+</taskbody>
+</task>

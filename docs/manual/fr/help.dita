@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="help" xml:lang="fr-CA">
+<title>Ma photo n’apparaît pas sur la voûte</title>
+<troublebody>
+<condition>
+<p>Tu vois le ciel, mais tu ne trouves pas ta photo.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>Le catalogue sélectionné contient aussi des objets que tu n’as pas photographiés.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Dans <uicontrol>Catalogue</uicontrol>, coche <uicontrol>Mes observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Efface la recherche.</cmd>
+</step>
+<step>
+<cmd>Choisis une de tes prises.</cmd>
+</step>
+<step>
+<cmd>Choisis <uicontrol>Recentrer</uicontrol> et vérifie son nom sous le champ observé.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>Le calque des photos est transparent.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Dans <uicontrol>Calques</uicontrol>, règle <uicontrol>Opacité des photos S50</uicontrol> à 100 %.</cmd>
+</step>
+<step>
+<cmd>Vérifie que les détails de ta prise apparaissent.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>Le logiciel a écarté la prise pendant l’importation.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Dans <uicontrol>?</uicontrol>, ouvre <uicontrol>Rapport d’importation</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Vérifie le nom de la cible et la calibration du FITS final.</cmd>
+</step>
+<step>
+<cmd>Après correction, relance le lanceur et vérifie la liste des observations.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution><cause><p>Le lanceur Windows indique qu’il ne trouve pas Python.</p></cause><remedy><steps><step><cmd>Installe Python 3.11 ou plus récent avec l’option Add python.exe to PATH.</cmd></step><step><cmd>Relance Lancer.cmd depuis le dossier extrait du projet.</cmd></step><step><cmd>Vérifie que l’atlas s’ouvre dans ton navigateur.</cmd></step></steps></remedy></troubleSolution>
+</troublebody>
+</troubleshooting>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="catalogues" xml:lang="fr-CA">
+<title>Catalogues et identifiants</title>
+<shortdesc>Utilise ces préfixes dans la recherche.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>Mes observations</dt>
+<dd>
+<p>Cibles de ta collection, avec les dates de tes prises.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Messier (M)</dt>
+<dd>
+<p>Amas, galaxies et nébuleuses. Exemple : M 31.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>NGC et IC</dt>
+<dd>
+<p>Deux catalogues du ciel profond. Exemples : NGC 6207 et IC 4617.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Caldwell (C)</dt>
+<dd>
+<p>Sélection d’objets du ciel profond. Exemple : C 27.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>LDN</dt>
+<dd>
+<p>Nébuleuses obscures. Exemple : LDN 1235.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Sh2 ou Sh 2</dt>
+<dd>
+<p>Régions d’hydrogène lumineux. Sh2-155 et Sh 2-155 mènent au même objet.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>HD</dt>
+<dd>
+<p>Numéros du catalogue Henry Draper pour les étoiles. Cherche leurs repères avec Astrométrie sur une photo.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>

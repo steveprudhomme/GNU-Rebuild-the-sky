@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="missing-markers" xml:lang="en-CA">
+<title>A marker or line is missing</title>
+<troublebody>
+<condition>
+<p>You see the photo but cannot find a name or a line.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>The label has too little space, or the object lies outside the field.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Select the ruler on the chosen exposure.</cmd>
+</step>
+<step>
+<cmd>Zoom in.</cmd>
+</step>
+<step>
+<cmd>For NGC 6207, choose the exposure named NGC 6207 in the demo.</cmd>
+</step>
+<step>
+<cmd>Open the marker details to check the name.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>Constellation lines have their own control.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Open <uicontrol>Layers</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>Constellation lines</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Check the line on a photo of M 13.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>The message “Astrometric solution required” indicates missing calibration.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Check the WCS in the FITS file or its matching solution.</cmd>
+</step>
+<step>
+<cmd>After adding calibration, run the import again.</cmd>
+</step>
+<step>
+<cmd>Check the report and open the exposure again.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+</troublebody>
+</troubleshooting>

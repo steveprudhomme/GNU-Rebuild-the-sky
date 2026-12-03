@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="first-photo" xml:lang="en-CA">
+<title>Show my first Seestar photo</title>
+<shortdesc>Explore the demo with M 13, a cluster of many stars.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Open the atlas in English.</cmd>
+</step>
+<step>
+<cmd>Open <uicontrol>Catalogue</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Select <uicontrol>My observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Close the menu with Escape or the <uicontrol>Catalogue</uicontrol> button.</cmd>
+</step>
+<step>
+<cmd>Type M 13 in the search box.</cmd>
+</step>
+<step>
+<cmd>Choose M 13 in the observation list.</cmd>
+</step>
+</steps>
+<result>
+<p>A turquoise border outlines the photo. Below the target name, you can see the date and exposure time.</p>
+</result>
+</taskbody>
+</task>

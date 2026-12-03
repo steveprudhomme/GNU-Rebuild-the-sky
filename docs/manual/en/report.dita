@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="report" xml:lang="en-CA">
+<title>Read the import report</title>
+<shortdesc>Find out why an exposure was skipped.</shortdesc>
+<taskbody>
+<steps>
+<step>
+<cmd>Open the <uicontrol>?</uicontrol> menu.</cmd>
+</step>
+<step>
+<cmd>Choose <uicontrol>Import report</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Find the exposure name in the results.</cmd>
+</step>
+<step>
+<cmd>Read the message for that exposure.</cmd>
+</step>
+</steps>
+<result>
+<p>You can distinguish a file or calibration problem from an excluded target. After a correction, run the import again.</p>
+<fig>
+<title>Open the report from the help menu.</title>
+<image href="../../../web/manual/help-en.jpg">
+<alt>The Help menu includes Import report.</alt>
+</image>
+</fig>
+</result>
+</taskbody>
+</task>

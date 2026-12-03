@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="polaris" xml:lang="fr-CA">
+<title>Repérer l’étoile Polaire</title>
+<shortdesc>Observe la différence entre Polaris et le pôle céleste.</shortdesc>
+<taskbody>
+<prereq>
+<p>Utilise la démonstration ou une collection qui contient une prise de Polaris.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Ouvre <uicontrol>Calques</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Choisis <uicontrol>Repérer Polaris</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Active <uicontrol>Méridiens</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Agrandis la vue près de l’étoile.</cmd>
+</step>
+</steps>
+<result>
+<p>Un cercle doré indique Polaris. Le point où les méridiens se rejoignent marque le pôle céleste voisin.</p>
+</result>
+</taskbody>
+</task>

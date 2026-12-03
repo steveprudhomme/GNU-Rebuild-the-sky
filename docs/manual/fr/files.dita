@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="files" xml:lang="fr-CA">
+<title>Fichiers et cibles acceptés</title>
+<shortdesc>Consulte cette liste pour préparer ton dossier d’observations.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>JPEG et FITS</dt>
+<dd>
+<p>Le logiciel associe les fichiers finaux du même nom. Avec un FITS final seul, il peut produire une image pour l’affichage.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Calibration</dt>
+<dd>
+<p>Le logiciel cherche une solution dans le FITS, un fichier .wcs associé ou le dossier site/data/solved.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Cibles</dt>
+<dd>
+<p>Les étoiles et les objets du ciel profond sont admis. Les cibles inconnues et les objets du système solaire sont écartés.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Résultat de l’importation</dt>
+<dd>
+<p>Les images préparées et leur index sont enregistrés dans web/atlas. Les sous-poses, vignettes et vidéos sont exclues.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA 1.3 Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="cardboard-help" xml:lang="fr-CA">
+<title>Ma photo manque dans Cardboard</title>
+<troublebody>
+<condition>
+<p>Les deux vues montrent le ciel, mais la photo est sortie du champ.</p>
+</condition>
+<troubleSolution>
+<cause>
+<p>Le téléphone a bougé depuis le choix de la cible.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Touche <uicontrol>Recentrer</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Vérifie que la photo revient dans les deux vues.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+<troubleSolution>
+<cause>
+<p>La photo ou ses repères étaient masqués avant l’ouverture de Cardboard.</p>
+</cause>
+<remedy>
+<steps>
+<step>
+<cmd>Touche <uicontrol>Quitter Cardboard</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Choisis ta prise dans <uicontrol>Mes observations</uicontrol>.</cmd>
+</step>
+<step>
+<cmd>Règle l’opacité des photos à 100 %.</cmd>
+</step>
+<step>
+<cmd>Active la règle si tu veux les annotations.</cmd>
+</step>
+<step>
+<cmd>Ouvre Cardboard et compare les deux vues.</cmd>
+</step>
+</steps>
+</remedy>
+</troubleSolution>
+</troublebody>
+</troubleshooting>

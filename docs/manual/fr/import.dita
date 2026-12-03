@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA 1.3 Task//EN" "task.dtd">
+<task id="import" xml:lang="fr-CA">
+<title>Importer mes propres observations</title>
+<shortdesc>Construis un atlas sur ton PC Windows avec les images finales de ton télescope.</shortdesc>
+<taskbody>
+<prereq>
+<p>Télécharge le projet complet depuis GitHub sur ton PC. Si tu as une archive ZIP, extrais son contenu avant d’ouvrir le lanceur.</p>
+<p>Installe Python 3.11 ou une version plus récente. Au premier lancement, une connexion permet au lanceur d’installer les logiciels nécessaires. Pour un autre disque, utilise par exemple <codeph>Lancer.cmd --source "F:\MyWorks"</codeph>.</p>
+</prereq>
+<steps>
+<step>
+<cmd>Place les prises finales dans <codeph>E:\MyWorks</codeph>. Garde ensemble les fichiers JPEG et FITS de chaque prise.</cmd>
+</step>
+<step>
+<cmd>Dans le dossier du projet, ouvre <codeph>Lancer.cmd</codeph>.</cmd>
+</step>
+<step>
+<cmd>Laisse la fenêtre du serveur ouverte.</cmd>
+</step>
+<step>
+<cmd>Dans le navigateur, ouvre <codeph>http://localhost:8765</codeph>.</cmd>
+</step>
+<step>
+<cmd>Choisis une cible dans <uicontrol>Mes observations</uicontrol>.</cmd>
+</step>
+</steps>
+<result>
+<p>Le nom et la date correspondent à ta prise. Après un ajout de photos, relance le programme et actualise la page.</p>
+</result>
+</taskbody>
+</task>

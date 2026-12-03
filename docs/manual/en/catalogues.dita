@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA 1.3 Reference//EN" "reference.dtd">
+<reference id="catalogues" xml:lang="en-CA">
+<title>Catalogues and identifiers</title>
+<shortdesc>Use these prefixes when searching.</shortdesc>
+<refbody>
+<section>
+<dl>
+<dlentry>
+<dt>My observations</dt>
+<dd>
+<p>Targets in your collection and the dates of your exposures.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Messier (M)</dt>
+<dd>
+<p>Clusters, galaxies and nebulae. Example: M 31.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>NGC and IC</dt>
+<dd>
+<p>Two deep-sky catalogues. Examples: NGC 6207 and IC 4617.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Caldwell (C)</dt>
+<dd>
+<p>A selection of deep-sky objects. Example: C 27.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>LDN</dt>
+<dd>
+<p>Dark nebulae. Example: LDN 1235.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>Sh2 or Sh 2</dt>
+<dd>
+<p>Regions of glowing hydrogen. Sh2-155 and Sh 2-155 both find the same object.</p>
+</dd>
+</dlentry>
+<dlentry>
+<dt>HD</dt>
+<dd>
+<p>Henry Draper numbers identify stars. Look for their markers with Astrometry on a photo.</p>
+</dd>
+</dlentry>
+</dl>
+</section>
+</refbody>
+</reference>
